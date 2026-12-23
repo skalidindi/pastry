@@ -85,7 +85,7 @@ cat > "$APP/Contents/Info.plist" <<EOF
     <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
     <key>LSUIElement</key><true/>
-    <key>NSHumanReadableCopyright</key><string>Copyright © 2026 Pastry contributors. MIT License.</string>
+    <key>NSHumanReadableCopyright</key><string>Copyright © 2026 Santosh Kalidindi. MIT License.</string>
 </dict>
 </plist>
 EOF
