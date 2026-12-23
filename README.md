@@ -18,25 +18,19 @@ Copies from your iPhone still show up: Apple's Universal Clipboard puts them on 
 ![Pastry strip, dark](docs/dark.png)
 ![Search with filter chips](docs/search.png)
 
-## Status
+## Features
 
 Early, but usable. Press ⇧⌘V to open the strip.
 
-- Cards for text, code (syntax colored), links (title and preview image), images (full resolution, with size), files (Finder previews), and colors
-- Each card shows the app you copied from, tinted with that app's color, and where the clip came from
-- Search with filter chips for type, app, and date
-- Shelves with colors, plus right-click Add to Shelf, Rename, Edit, Delete, Share
-- Quick actions below the selected cards: paste, copy, open, edit, and smart actions like Open in Maps
-- Quick Look on Space, link preview in a built-in browser
-- Keyboard: arrows, Return to paste, Shift-Return as plain text, ⌘1–⌘9 quick paste, ⌘Z undo
-- Skips password managers, items marked concealed, and apps you choose; copies from apps you pick (banking, one-time codes) leave history after a few minutes
-- Text in images is searchable, using on-device text recognition
-- Paste several clips in order (paste stack), or merge selected cards into one block with a separator
-- Quick transforms before pasting: change case, trim, sort lines, format or minify JSON, URL or Base64 encode
-- Snippets: give a card a keyword (⌘K); typing it in search puts that card first
-- Show a text clip or link as a QR code; strip tracking parameters from copied links (Labs)
-- Import and export history, and keep pictures for less time than everything else (Settings → History)
-- AI search: a read-only `pastry` command and an MCP server, off by default ([design](docs/ai-search.md))
+- **Rich cards:** text, syntax-colored code, links with previews, full-resolution images, files, and colors, each tinted by the app it came from
+- **Fast search:** filter chips for type, app, and date; text inside images is searchable (on-device recognition)
+- **Shelves:** colored collections for clips that never expire
+- **Paste your way:** plain text or formatted, as a stack in order, or merged into one block; quick transforms (case, trim, sort, JSON, URL, Base64)
+- **Snippets:** give a card a keyword (⌘K) and type it in search to jump to it
+- **Smart actions:** open addresses in Maps, add dates to Calendar, call numbers, track packages, show a QR code
+- **Keyboard first:** arrows, Return to paste, ⇧Return as plain text, ⌘1–⌘9 quick paste, Space for Quick Look
+- **Private by default:** skips password managers and concealed items, forgets chosen apps quickly, and keeps everything on your Mac
+- **AI search:** a read-only `pastry` command and MCP server, off by default ([design](docs/ai-search.md))
 
 Not planned: an iPhone app. Universal Clipboard already brings iPhone copies to the Mac, where Pastry records them.
 
