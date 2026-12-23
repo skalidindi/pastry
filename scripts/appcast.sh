@@ -16,11 +16,13 @@ SIGN=".build/artifacts/sparkle/Sparkle/bin/sign_update"
 [ -x "$SIGN" ] || { echo "Run 'swift package resolve' first: $SIGN is missing." >&2; exit 1; }
 
 if [ -n "${SPARKLE_KEY_FILE:-}" ]; then
-    SIGNATURE="$("$SIGN" --ed-key-file "$SPARKLE_KEY_FILE" "$ZIP")"
+    SIGNATURE="$("$SIGN" -p --ed-key-file "$SPARKLE_KEY_FILE" "$ZIP")"
 else
-    SIGNATURE="$("$SIGN" "$ZIP")"
+    SIGNATURE="$("$SIGN" -p "$ZIP")"
 fi
-# sign_update prints: sparkle:edSignature="…" length="…"
+PUBLIC_KEY="$(unzip -p "$ZIP" 'Pastry.app/Contents/Info.plist' | plutil -extract SUPublicEDKey raw -o - -)"
+swift scripts/verify-update.swift "$ZIP" "$PUBLIC_KEY" "$SIGNATURE"
+LENGTH="$(stat -f %z "$ZIP")"
 BUILD="$(unzip -p "$ZIP" 'Pastry.app/Contents/Info.plist' | plutil -extract CFBundleVersion raw -o - -)"
 URL="https://github.com/skalidindi/pastry/releases/download/v$VERSION/$(basename "$ZIP")"
 
@@ -36,7 +38,7 @@ cat > "$(dirname "$ZIP")/appcast.xml" <<XML
             <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:releaseNotesLink>https://github.com/skalidindi/pastry/releases/tag/v$VERSION</sparkle:releaseNotesLink>
-            <enclosure url="$URL" type="application/octet-stream" $SIGNATURE />
+            <enclosure url="$URL" type="application/octet-stream" sparkle:edSignature="$SIGNATURE" length="$LENGTH" />
         </item>
     </channel>
 </rss>

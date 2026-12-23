@@ -1,6 +1,6 @@
 # Releasing Pastry
 
-Pastry ships as a zip on GitHub Releases and as a Homebrew cask in
+The release workflow distributes Pastry as a zip on GitHub Releases and as a Homebrew cask in
 [skalidindi/homebrew-tap](https://github.com/skalidindi/homebrew-tap):
 
 ```sh
@@ -12,9 +12,9 @@ brew install --cask skalidindi/tap/pastry
 1. Make sure `main` is green and has what you want to ship.
 2. `git tag -a v0.2.0 -m "Pastry 0.2.0" && git push origin v0.2.0`
 
-`.github/workflows/release.yml` then lints, tests, builds `Pastry.app`, zips it, signs the Sparkle update feed
-(`appcast.xml`), creates the GitHub release with generated notes, and updates `Casks/pastry.rb` in the tap with the
-new version and sha256.
+`.github/workflows/release.yml` then lints, tests, builds `Pastry.app`, zips it, signs the ZIP and verifies its signature against the app’s bundled public key. It prepares the Homebrew cask and runs a dry-run push before publishing the ZIP and `appcast.xml` with generated notes. Both repository secrets are required.
+
+The final tap push runs after publication so the cask points to a live download. A dry run checks Git push access but can’t guarantee that branch rules or concurrent changes will allow the final push. If that push fails, update the tap manually using the published ZIP’s version and SHA-256. Keep the published ZIP unchanged.
 
 ## How updates reach users
 
@@ -39,16 +39,11 @@ To try it first on your Mac: `mise run release 0.2.0` tags, builds, zips, and ed
   lives in your login Keychain; the public half is `SPARKLE_PUBLIC_KEY` in `scripts/bundle.sh`. **Back the private
   key up** with `generate_keys -x sparkle.key` and keep the file in a password manager. If it is lost, installed
   copies can never verify another update. For CI, add the contents of that file as the secret
-  `SPARKLE_PRIVATE_KEY`. Without the secret, releases publish with no `appcast.xml` and the workflow warns.
+  `SPARKLE_PRIVATE_KEY`. A missing, invalid, or mismatched key stops publication.
 - **Tap token.** Create a fine-grained personal access token with Contents: read and write on
   `skalidindi/homebrew-tap` only, and add it to this repo as the secret `TAP_GITHUB_TOKEN`
-  (Settings → Secrets and variables → Actions). Without it the release still publishes, and the workflow warns
-  that the cask wasn't updated.
-- **Signing.** Builds are signed with `$PASTRY_SIGN_IDENTITY` if set, otherwise ad-hoc. An ad-hoc or Apple
-  Development build is not notarized, so macOS blocks its first launch on other Macs, and Accessibility access
-  resets after each update. Until there is a Developer ID certificate, tell users to run
-  `xattr -dr com.apple.quarantine /Applications/Pastry.app`. With a certificate, add it to the workflow as a
-  secret, sign in `scripts/bundle.sh`, then notarize with `xcrun notarytool` and staple the ticket.
+  (Settings → Secrets and variables → Actions). A missing token or failed tap push check stops publication.
+- **Signing.** The current release workflow uses ad-hoc signing. Sparkle authenticates updates independently of Apple notarization. For first launch, follow the [README](../README.md#first-launch). Accessibility permission may need to be granted again after updates. Developer ID distribution would require importing a certificate in CI, setting `PASTRY_SIGN_IDENTITY`, notarizing the app, and stapling the ticket before creating the final ZIP.
 
 ## Check a release
 

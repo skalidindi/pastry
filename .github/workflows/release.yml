@@ -18,6 +18,20 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
+          persist-credentials: false
+      - name: Check release tag and required secrets
+        env:
+          HAS_SIGNING_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY != '' }}
+          HAS_TAP_TOKEN: ${{ secrets.TAP_GITHUB_TOKEN != '' }}
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected a release tag like v0.1.0."
+            exit 1
+          fi
+          if [[ "$HAS_SIGNING_KEY" != true || "$HAS_TAP_TOKEN" != true ]]; then
+            echo "::error::Both SPARKLE_PRIVATE_KEY and TAP_GITHUB_TOKEN are required."
+            exit 1
+          fi
       - uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac # v2.4.4
       - name: Lint and test
         run: |
@@ -34,42 +48,43 @@ jobs:
           ditto -c -k --keepParent build/Pastry.app "build/release/Pastry-$VERSION.zip"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "sha=$(shasum -a 256 "build/release/Pastry-$VERSION.zip" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-      - name: Sign the update feed
-        # Needs a SPARKLE_PRIVATE_KEY secret: the output of `generate_keys -x`. Without it there is no feed, so
-        # Pastry's "Check for Updates" finds nothing.
+      - name: Sign and verify the update
         env:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+          VERSION: ${{ steps.zip.outputs.version }}
         run: |
-          if [ -z "$SPARKLE_PRIVATE_KEY" ]; then
-            echo "::warning::SPARKLE_PRIVATE_KEY isn't set, so this release has no appcast.xml."
-            exit 0
-          fi
-          export SPARKLE_KEY_FILE="$RUNNER_TEMP/sparkle.key"
-          printf '%s' "$SPARKLE_PRIVATE_KEY" > "$SPARKLE_KEY_FILE"
-          scripts/appcast.sh "build/release/Pastry-${{ steps.zip.outputs.version }}.zip" "${{ steps.zip.outputs.version }}"
-          rm -f "$SPARKLE_KEY_FILE"
+          key="$SPARKLE_PRIVATE_KEY"
+          unset SPARKLE_PRIVATE_KEY
+          printf '%s' "$key" | SPARKLE_KEY_FILE=- scripts/appcast.sh "build/release/Pastry-$VERSION.zip" "$VERSION"
+          xmllint --noout build/release/appcast.xml
+      - name: Prepare Homebrew update and check push access
+        env:
+          GH_TOKEN: ${{ secrets.TAP_GITHUB_TOKEN }}
+          VERSION: ${{ steps.zip.outputs.version }}
+          SHA: ${{ steps.zip.outputs.sha }}
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          git clone "https://github.com/$TAP_REPO.git" tap
+          cd tap
+          git config credential.helper ""
+          git config --add credential.helper '!gh auth git-credential'
+          sed -i '' -e "s/^  version \".*\"/  version \"$VERSION\"/" \
+            -e "s/^  sha256 \".*\"/  sha256 \"$SHA\"/" Casks/pastry.rb
+          grep -Fxq "  version \"$VERSION\"" Casks/pastry.rb
+          grep -Fxq "  sha256 \"$SHA\"" Casks/pastry.rb
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git commit -m "pastry $VERSION" -- Casks/pastry.rb
+          git push --dry-run origin HEAD
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.zip.outputs.version }}
         run: |
-          ASSETS="build/release/Pastry-${{ steps.zip.outputs.version }}.zip"
-          [ -f build/release/appcast.xml ] && ASSETS="$ASSETS build/release/appcast.xml"
-          gh release create "$GITHUB_REF_NAME" $ASSETS \
-            --title "Pastry ${{ steps.zip.outputs.version }}" --generate-notes
+          gh release create "$GITHUB_REF_NAME" "build/release/Pastry-$VERSION.zip" build/release/appcast.xml \
+            --verify-tag --title "Pastry $VERSION" --generate-notes
       - name: Update the Homebrew cask
-        # Needs a TAP_GITHUB_TOKEN secret: a fine-grained token with Contents read and write on the tap repo.
         env:
-          TAP_TOKEN: ${{ secrets.TAP_GITHUB_TOKEN }}
-        run: |
-          if [ -z "$TAP_TOKEN" ]; then
-            echo "::warning::TAP_GITHUB_TOKEN isn't set, so the cask wasn't updated."
-            exit 0
-          fi
-          git clone "https://x-access-token:${TAP_TOKEN}@github.com/${TAP_REPO}.git" tap
-          cd tap
-          sed -i '' -e 's/^  version ".*"/  version "${{ steps.zip.outputs.version }}"/' \
-            -e 's/^  sha256 ".*"/  sha256 "${{ steps.zip.outputs.sha }}"/' Casks/pastry.rb
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
-          git commit -am "pastry ${{ steps.zip.outputs.version }}"
-          git push
+          GH_TOKEN: ${{ secrets.TAP_GITHUB_TOKEN }}
+          GIT_TERMINAL_PROMPT: "0"
+        run: git -C tap push origin HEAD

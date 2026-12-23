@@ -24,7 +24,8 @@ mkdir -p build/release
 rm -f "$ZIP"
 ditto -c -k --keepParent build/Pastry.app "$ZIP"
 SHA="$(shasum -a 256 "$ZIP" | cut -d' ' -f1)"
-scripts/appcast.sh "$ZIP" "$VERSION" >/dev/null && echo "Wrote build/release/appcast.xml (upload it with the zip)"
+scripts/appcast.sh "$ZIP" "$VERSION" >/dev/null
+echo "Wrote build/release/appcast.xml (upload it with the zip)"
 
 if [ -f "$TAP_DIR/Casks/pastry.rb" ]; then
     sed -i '' -e "s/^  version \".*\"/  version \"$VERSION\"/" -e "s/^  sha256 \".*\"/  sha256 \"$SHA\"/" \

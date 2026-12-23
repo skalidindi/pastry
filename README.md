@@ -45,14 +45,36 @@ Text clips are joined in selection order. Links, images, and files are passed to
 
 ## Install
 
-Requires macOS 14 or later, Xcode, and [mise](https://mise.jdx.dev).
+Pastry requires macOS 14 Sonoma or later. If no release is available yet, use the source build below.
+
+### Download or install with Homebrew
+
+Download `Pastry-<version>.zip` from [GitHub Releases](https://github.com/skalidindi/pastry/releases), unzip it, and drag `Pastry.app` to Applications. Or install from the [Pastry Homebrew tap](https://github.com/skalidindi/homebrew-tap).
 
 ```sh
-mise run setup      # once: install pinned tools and git hooks
+brew install --cask skalidindi/tap/pastry
+```
+
+### First launch
+
+**Pastry releases are currently ad-hoc signed and haven’t been notarized by Apple.** macOS may block the first launch, including after a Homebrew install.
+
+1. Open Pastry from Applications. If macOS says it can’t verify the developer, dismiss the alert.
+2. If you trust the download and have confirmed its source, open **System Settings → Privacy & Security**. Under Security, click **Open Anyway** for Pastry and confirm. See [Apple’s instructions](https://support.apple.com/en-us/102445).
+3. Look for the croissant in the menu bar and press **⇧⌘V**. For direct pasting, grant Pastry Accessibility access when prompted. You may need to grant it again after an update.
+
+If macOS reports malware or a damaged app, stop and discard that copy. Don’t disable Gatekeeper.
+
+### Build from source
+
+Install Xcode and [mise](https://mise.jdx.dev), then run these commands in the repository.
+
+```sh
+mise run setup      # once, to install pinned tools and git hooks
 mise run install    # build Pastry.app, copy it to /Applications, and launch it
 ```
 
-Pastry lives in the menu bar. Press ⇧⌘V to open it. Run `mise run install` again to update.
+Run `mise run install` again to update a source build.
 
 ## Support
 
