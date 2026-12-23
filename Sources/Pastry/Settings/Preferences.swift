@@ -113,6 +113,9 @@ final class Preferences: ObservableObject {
     @Published var pasteDirectly: Bool {
         didSet { defaults.set(pasteDirectly, forKey: Key.pasteDirectly) }
     }
+    @Published var smartActions: Bool {
+        didSet { defaults.set(smartActions, forKey: Key.smartActions) }
+    }
     /// When on, Return pastes plain text and Shift-Return keeps formatting.
     @Published var plainTextByDefault: Bool {
         didSet { defaults.set(plainTextByDefault, forKey: Key.plainText) }
@@ -217,6 +220,7 @@ final class Preferences: ObservableObject {
         static let maxItems = "maxItems"
         static let ignored = "ignoredBundleIDs"
         static let pasteDirectly = "pasteDirectly"
+        static let smartActions = "smartActions"
         static let plainText = "plainTextByDefault"
         static let skipPasswords = "labs.skipLikelyPasswords"
         static let cleanLinks = "labs.cleanLinks"
@@ -246,6 +250,7 @@ final class Preferences: ObservableObject {
         maxItems = max > 0 ? max : 2000
         ignoredBundleIDs = defaults.stringArray(forKey: Key.ignored) ?? Self.defaultIgnoredApps
         pasteDirectly = defaults.object(forKey: Key.pasteDirectly) as? Bool ?? true
+        smartActions = defaults.object(forKey: Key.smartActions) as? Bool ?? true
         plainTextByDefault = defaults.bool(forKey: Key.plainText)
         skipLikelyPasswords = defaults.bool(forKey: Key.skipPasswords)
         cleanLinks = defaults.bool(forKey: Key.cleanLinks)

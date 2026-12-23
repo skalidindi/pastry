@@ -14,7 +14,7 @@ struct Command {
           pastry shelves [--json]
           pastry mcp                 Run as an MCP server over stdio, for Claude Desktop, Cursor, and others.
 
-        Turn on Settings → General → "Allow AI tools to read history" first.
+        Turn on Settings → Integrations → "Allow AI tools to read history" first.
         """
 
     enum Failure: Error, Equatable {
@@ -27,7 +27,7 @@ struct Command {
             switch self {
             case .usage(let detail): detail.isEmpty ? Command.usage : "\(detail)\n\n\(Command.usage)"
             case .notAllowed:
-                "Pastry history access is off. Turn on Settings → General → "
+                "Pastry history access is off. Turn on Settings → Integrations → "
                     + "\"Allow AI tools to read history\"."
             case .noHistory: "No Pastry history found. Is Pastry installed and running?"
             case .notFound(let id): "No clip with id \(id)."

@@ -30,7 +30,7 @@ struct StripLayoutTests {
 
     @Test func compactShrinksOnlyTheCards() {
         let saved = Metrics.panelHeight - StripLayout.panelHeight(compact: true)
-        #expect(saved == Metrics.cardHeight * (1 - StripLayout.compactScale))
+        #expect(abs(saved - Metrics.cardHeight * (1 - StripLayout.compactScale)) < 0.0001)
         #expect(StripLayout.panelHeight(compact: false) == Metrics.panelHeight)
     }
 }

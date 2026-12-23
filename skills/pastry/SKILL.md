@@ -28,5 +28,5 @@ Images print their file path, then any text Pastry recognized in them. Files pri
 
 - Search first, then `get` only the clips you need. Don't dump the whole history.
 - Clipboard history is private. Quote only what the task needs.
-- If the command says history access is off, tell the user to turn on Pastry Settings → General → "Allow AI tools to read history". Don't look for `history.json` another way.
+- If the command says history access is off, tell the user to turn on Pastry Settings → Integrations → "Allow AI tools to read history". Don't look for `history.json` another way.
 - If `pastry` isn't found, it's at `/Applications/Pastry.app/Contents/Helpers/pastry`.

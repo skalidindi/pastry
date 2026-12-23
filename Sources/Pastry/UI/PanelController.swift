@@ -274,7 +274,17 @@ final class PanelController: NSObject, NSWindowDelegate {
         let current = presentation
         let change = NSPasteboard.general.changeCount
         hide { [weak self] in
-            guard let self, self.prefs.pasteDirectly else { return }
+            guard let self else { return }
+            if target == ProcessInfo.processInfo.processIdentifier,
+                NSApp.mainWindow?.identifier == OnboardingWindowController.tourID
+            {
+                guard self.presentation == current, !self.isShown, NSApp.isActive,
+                    NSPasteboard.general.changeCount == change
+                else { return }
+                NotificationCenter.default.post(name: .pasteIntoTour, object: NSApp.mainWindow)
+                return
+            }
+            guard self.prefs.pasteDirectly else { return }
             guard PasteService.isTrusted else {
                 PasteService.requestTrust()
                 return

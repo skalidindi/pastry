@@ -3,6 +3,28 @@ import SwiftUI
 // MARK: Top bar
 
 struct TopBar: View {
+    @Environment(\.snapshotMode) private var snapshotMode
+
+    @ViewBuilder private var shelfTabs: some View {
+        if snapshotMode {
+            PinboardTabs(model: model)
+        } else {
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    PinboardTabs(model: model)
+                }
+                .contentMargins(.horizontal, 4, for: .scrollContent)
+                .frame(height: 38)
+                .onChange(of: model.editor) { _, editor in
+                    if editor?.isInline == true { withAnimation(Motion.ease(0.18)) { proxy.scrollTo("newShelf") } }
+                }
+                .onChange(of: model.tab) { _, tab in
+                    withAnimation(Motion.ease(0.18)) { proxy.scrollTo(tab) }
+                }
+            }
+        }
+    }
+
     @ObservedObject var model: StripModel
 
     var body: some View {
@@ -10,7 +32,7 @@ struct TopBar: View {
             Spacer(minLength: 0)
             SearchBar(model: model)
                 .frame(width: 440)
-            PinboardTabs(model: model)
+            shelfTabs.frame(maxWidth: 440, alignment: .leading)
             if model.isCapturePaused {
                 Label("Capture paused", systemImage: "pause.circle.fill")
                     .font(Typography.labelStrong)
@@ -53,7 +75,7 @@ struct SearchBar: View {
             FilterMenu(model: model)
         }
         .padding(.horizontal, Space.m)
-        .frame(height: 38)
+        .frame(height: 34)
         .glassCapsule()
         // The accent ring shows while a search is active.
         .overlay { if model.hasSearch { Capsule().strokeBorder(Palette.caramel(scheme), lineWidth: 2) } }
@@ -205,13 +227,14 @@ struct PinboardTabs: View {
             } action: {
                 model.tab = .history
             }
-
+            .id(StripTab.history)
             ForEach(model.store.pinboards) { board in
                 TabChip(title: board.name, selected: model.tab == .pinboard(board.id), pill: pill) {
                     Circle().fill(Palette.pinboardColor(board.colorIndex)).frame(width: 9, height: 9)
                 } action: {
                     model.tab = .pinboard(board.id)
                 }
+                .id(StripTab.pinboard(board.id))
                 .contextMenu {
                     Button("Rename…") { model.editor = .renamePinboard(board.id) }
                     Button("Delete Shelf", role: .destructive) {
@@ -222,14 +245,15 @@ struct PinboardTabs: View {
             }
 
             if let state = model.editor, state.isInline {
-                NewShelfField(model: model, state: state)
+                NewShelfField(model: model, state: state).id("newShelf").transition(
+                    .opacity.combined(with: .scale(scale: 0.9, anchor: .leading)))
             } else {
                 Button {
                     model.editor = .newPinboard(pinning: [])
                 } label: {
                     Image(systemName: "plus")
                         .font(Typography.icon)
-                        .frame(width: 26, height: 26)
+                        .frame(width: 34, height: 34)
                         .glassCapsule(interactive: true)
                         .contentShape(Circle())
                 }
@@ -258,7 +282,7 @@ private struct NewShelfField: View {
             .onSubmit { model.commitEditor(state, text: name.value) }
             .onExitCommand { model.editor = nil }
             .padding(.horizontal, Space.m)
-            .frame(width: 150, height: 28)
+            .frame(width: 150, height: 34)
             .glassCapsule()
             .accessibilityLabel("New Shelf")
             // The field isn't in the window yet right after appearing, so focus it on the next turn.
@@ -287,7 +311,7 @@ struct TabChip<Icon: View>: View {
                 Text(title).font(Typography.bodyMedium).lineLimit(1)
             }
             .padding(.horizontal, 11)
-            .frame(height: 28)
+            .frame(height: 34)
             // Plain text and a dot over the glass; only the selected chip gets a faint pill.
             .background {
                 if selected {

@@ -62,6 +62,7 @@ struct ConfigFileTests {
         config.forgetQuickly = []
         config.forgetAfter = .oneHour
         config.smartOrdering = true
+        config.smartActions = false
         config.optimizeImages = true
         config.animations = false
         config.soundEffects = true

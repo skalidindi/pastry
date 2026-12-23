@@ -67,9 +67,10 @@ struct EditorOverlay: View {
                 Spacer()
                 Button("Cancel") { model.editor = nil }
                     .keyboardShortcut(.cancelAction)
+                    .buttonStyle(PillButtonStyle(prominent: false))
                 Button(isMultiline ? "Save  ⌘↩" : "Save") { model.commitEditor(state, text: text) }
                     .keyboardShortcut(isMultiline ? KeyboardShortcut(.return, modifiers: .command) : .defaultAction)
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(PillButtonStyle(prominent: true))
             }
         }
         // Right after appearing the field isn't in the window yet, so focus it on the next turn. Without this the
@@ -143,7 +144,7 @@ struct QROverlay: View {
             HStack {
                 Button("Done") { model.editor = nil }
                     .keyboardShortcut(.cancelAction)
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(PillButtonStyle(prominent: true))
             }
         }
     }

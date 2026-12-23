@@ -53,7 +53,7 @@ Use the full path: in zsh, plain `log` is a builtin. Add `AND category == "stora
 - Reserve `mise run e2e` for one final run immediately before merging unless explicitly requested. Use `mise run verify` for routine checks. The UI suite interrupts the running app and changes the clipboard.
 
 - The strip panel is non-activating, so the app the user was in stays in front and receives the paste. Don't activate Pastry when showing it.
-- The `pastry` command stays read-only and refuses to run unless Settings → General → "Allow AI tools to read history" is on.
+- The `pastry` command stays read-only and refuses to run unless Settings → Integrations → "Allow AI tools to read history" is on.
 - Never record items marked `org.nspasteboard.ConcealedType` or `TransientType`, or anything from an ignored app.
 - Pastry stays free and serverless. No hosted backend, accounts, or paid services. Pastry has no sync of its own; Universal Clipboard brings iPhone copies to the Mac. Users who want history elsewhere can point Settings → History → Storage (`storage_path` in config.toml) at a folder in iCloud Drive or another service they already use. Don't build cloud features or a default cloud location.
 - View-local state uses `Box` with `@StateObject`, not `@State`, so the app builds with Command Line Tools alone. Revisit once CI and all contributors have Xcode.

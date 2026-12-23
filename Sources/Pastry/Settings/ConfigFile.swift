@@ -11,6 +11,7 @@ struct PastryConfig: Equatable {
     var compactCards = false
     var pasteDirectly = true
     var plainTextByDefault = false
+    var smartActions = true
     var keepFor = Retention.month
     var keepImagesFor = Retention.forever
     var maxItems = 2000
@@ -53,6 +54,7 @@ struct PastryConfig: Equatable {
             compact_cards = \(compactCards)
 
             [pasting]
+            smart_actions = \(smartActions)
             # Paste into the front app. When false, Pastry copies and you press cmd-V.
             paste_directly = \(pasteDirectly)
             # Shift-Return does the opposite.
@@ -139,6 +141,7 @@ struct PastryConfig: Equatable {
                     StripPosition(rawValue: v).map { config.stripPosition = $0 } != nil
                 }
             case "strip.compact_cards": bool { config.compactCards = $0 }
+            case "pasting.smart_actions": bool { config.smartActions = $0 }
             case "pasting.paste_directly": bool { config.pasteDirectly = $0 }
             case "pasting.plain_text_by_default": bool { config.plainTextByDefault = $0 }
             case "history.keep_for":
@@ -189,7 +192,8 @@ extension Preferences {
         PastryConfig(
             openShortcut: openShortcut, animations: animations, soundEffects: soundEffects,
             stripPosition: stripPosition, compactCards: compactStrip,
-            pasteDirectly: pasteDirectly, plainTextByDefault: plainTextByDefault, keepFor: retention,
+            pasteDirectly: pasteDirectly, plainTextByDefault: plainTextByDefault, smartActions: smartActions,
+            keepFor: retention,
             keepImagesFor: keepImagesFor,
             maxItems: maxItems, storagePath: storagePath, allowAITools: allowHistoryAccess,
             rememberSourcePages: saveSourcePages,
@@ -209,6 +213,7 @@ extension Preferences {
         set(\.soundEffects, c.soundEffects)
         set(\.stripPosition, c.stripPosition)
         set(\.compactStrip, c.compactCards)
+        set(\.smartActions, c.smartActions)
         set(\.pasteDirectly, c.pasteDirectly)
         set(\.plainTextByDefault, c.plainTextByDefault)
         set(\.retention, c.keepFor)

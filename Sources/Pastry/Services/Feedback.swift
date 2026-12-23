@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// Animation that follows Settings → General → Animations and macOS's Reduce Motion.
+/// Animation that follows Settings → Appearance → Animations and macOS's Reduce Motion.
 @MainActor
 enum Motion {
     static var isOn: Bool {

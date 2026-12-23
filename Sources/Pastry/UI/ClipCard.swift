@@ -36,7 +36,7 @@ struct ClipCard: View {
         .clipShape(RoundedRectangle(cornerRadius: Metrics.corner, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: Metrics.corner, style: .continuous)
-                .strokeBorder(borderColor, lineWidth: isSelected ? 2 : (isHovered ? 1.5 : 0.7))
+                .strokeBorder(borderColor, lineWidth: isSelected ? 3 : (isHovered ? 1.5 : 0.7))
         }
         .background {
             if showsLayers {
@@ -51,7 +51,7 @@ struct ClipCard: View {
         .elevation(isSelected ? .cardSelected : .card)
         // A soft glow in the accent color on hover, quieter than the selection ring.
         .shadow(color: isHovered && !isSelected ? Colors.hoverGlow : .clear, radius: 6)
-        .offset(y: isSelected ? -3 : 0)
+        .offset(y: isSelected ? -5 : 0)
         .overlay(alignment: .topLeading) {
             if let number { NumberBadge(number: number).offset(x: -8, y: -8) }
         }
@@ -80,7 +80,7 @@ struct CardHeader: View {
         HStack(spacing: Space.s) {
             Text(title).font(Typography.headline).fontDesign(.rounded).lineLimit(1)
             Spacer(minLength: 0)
-            Text(subtitle).font(Typography.caption).foregroundStyle(.secondary).lineLimit(1)
+            Text(subtitle).font(Typography.caption).foregroundStyle(Color.primary.opacity(0.72)).lineLimit(1)
             if expires { Image(systemName: "timer").help("Removed from history soon") }
             if let keyword {
                 Text(keyword)
@@ -168,7 +168,7 @@ struct CardFooter: View {
     var body: some View {
         Text(text)
             .font(Typography.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.primary.opacity(0.72))
             .lineLimit(1)
             .truncationMode(.middle)
             .frame(maxWidth: .infinity)
@@ -194,7 +194,7 @@ struct TextBody: View {
                 Text(parts.body)
                     .font(Typography.body)
                     .lineSpacing(2.5)
-                    .foregroundStyle(.primary.opacity(0.85))
+                    .foregroundStyle(Color.primary.opacity(0.85))
             }
             .fixedSize(horizontal: false, vertical: true)
             .frame(minHeight: 0, maxHeight: .infinity, alignment: .topLeading).frame(
@@ -311,7 +311,7 @@ struct LinkBody: View {
                     .lineLimit(1)
                 Text(displayURL)
                     .font(Typography.subtitle)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.primary.opacity(0.72))
                     .lineLimit(1)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -363,7 +363,7 @@ struct FileBody: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 
                 caption(urls)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.primary.opacity(0.72))
                     .padding(.horizontal, 14)
                     .padding(.top, Space.xs)
                     .padding(.bottom, 11)

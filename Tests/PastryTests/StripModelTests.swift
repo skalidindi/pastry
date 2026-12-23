@@ -28,6 +28,17 @@ struct StripModelTests {
         return model
     }
 
+    @Test func newShelfOpensWithoutOldSearch() throws {
+        let model = makeModel()
+        let id = try #require(model.selection.first)
+        model.query = "apple"
+        model.commitEditor(.newPinboard(pinning: [id]), text: "Travel")
+        let shelf = try #require(model.store.pinboards.first)
+        #expect(model.tab == .pinboard(shelf.id))
+        #expect(!model.hasSearch)
+        #expect(model.selection == [id])
+    }
+
     @Test("Opening selects the newest item")
     func selectsFirst() {
         let model = makeModel()

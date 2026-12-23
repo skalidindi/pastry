@@ -115,7 +115,7 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
         if demo {
             panel.show()
         } else if !prefs.hasCompletedOnboarding || args.contains("--onboarding") {
-            showOnboarding()
+            onboarding.show(firstLaunch: !prefs.hasCompletedOnboarding)
         }
     }
 

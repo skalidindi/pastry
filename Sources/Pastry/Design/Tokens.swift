@@ -26,14 +26,14 @@ enum Radius {
 /// `.fontDesign(.rounded)`.
 enum Typography {
     // Headings
-    static let display = Font.system(size: 30, weight: .bold)  // tour page titles
+    static let display = Font.system(size: 28, weight: .bold)  // tour page titles
     static let heading = Font.system(size: 20, weight: .bold)  // Settings pane titles
     static let title = Font.system(size: 15, weight: .semibold)  // dialog and tour row titles
     static let headline = Font.system(size: 14, weight: .semibold)  // card titles, button labels
 
     // Reading text
     static let lead = Font.system(size: 15)  // search field, tour introductions
-    static let body = Font.system(size: 13)  // the default for rows, inputs, and card text
+    static let body = Font.system(size: 14)  // the default for rows, inputs, and card text
     static let bodyMedium = Font.system(size: 13, weight: .medium)  // section headings, menu values, tabs
     static let bodyStrong = Font.system(size: 13, weight: .semibold)  // selected items, stack titles
     static let subtitle = Font.system(size: 12)  // the explanation under a title
@@ -57,15 +57,15 @@ enum Typography {
 }
 
 enum Colors {
-    static let sidebar = surface(light: 0.965, dark: 0.135)
-    static let page = surface(light: 0.995, dark: 0.155)
-    static let card = surface(light: 0.972, dark: 0.19)
-    static let border = Color.primary.opacity(0.08)
+    static let sidebar = surface(light: 0xF5F3F0, dark: 0x252220)
+    static let page = surface(light: 0xFCFBF9, dark: 0x211F1D)
+    static let card = surface(light: 0xFFFFFF, dark: 0x2C2926)
+    static let border = Color.primary.opacity(0.055)
     static let accent = Color(
         nsColor: NSColor(name: nil) { appearance in
             NSColor(Palette.caramel(appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? .dark : .light))
         })
-    static let selection = accent.opacity(0.12)
+    static let selection = surface(light: 0xF5E7D5, dark: 0x493522)
     static let warning = Color.orange
 
     // Fills for anything clickable. Chips and buttons share these so hover looks the same everywhere.
@@ -75,11 +75,13 @@ enum Colors {
     static let hoverBorder = accent.opacity(0.45)  // a hovered card's border
     static let hoverGlow = accent.opacity(0.28)
 
-    private static func surface(light: CGFloat, dark: CGFloat) -> Color {
+    private static func surface(light: Int, dark: Int) -> Color {
         Color(
             nsColor: NSColor(name: nil) { appearance in
                 let base = appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? dark : light
-                return NSColor(srgbRed: base, green: base - 0.012, blue: base - 0.03, alpha: 1)
+                return NSColor(
+                    srgbRed: CGFloat(base >> 16) / 255, green: CGFloat((base >> 8) & 255) / 255,
+                    blue: CGFloat(base & 255) / 255, alpha: 1)
             })
     }
 }

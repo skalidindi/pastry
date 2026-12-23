@@ -21,6 +21,21 @@ struct PastingPane: View {
                 SettingsToggle(isOn: $prefs.plainTextByDefault)
             }
         }
+        SettingsSection {
+            SettingsRow(
+                "Smart actions", icon: "wand.and.stars",
+                subtitle: "Suggest actions for dates, addresses, phone numbers and tracking numbers."
+            ) {
+                SettingsToggle(isOn: $prefs.smartActions)
+            }
+            SettingsRow(
+                "Smart ordering", icon: "arrow.up.arrow.down",
+                subtitle:
+                    "Clips that suit the app you're in come first: ones you've pasted there before, code in editors and terminals, colors in design apps. The newest clip always stays first."
+            ) {
+                SettingsToggle(isOn: $prefs.smartOrdering)
+            }
+        }
         SettingsSection("Permissions") {
             AccessibilityRow()
         }

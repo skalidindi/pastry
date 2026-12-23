@@ -8,6 +8,11 @@ struct SmartActionTests {
     // Wednesday, January 1, 2025, noon local time.
     let now = Calendar.current.date(from: DateComponents(year: 2025, month: 1, day: 1, hour: 12))!
 
+    @Test func ignoresVideoTimestamps() {
+        let actions = SmartAction.detect(in: "[hex-annotate 0:55 · Spaceman]", now: now)
+        #expect(!actions.contains { if case .addToCalendar = $0 { true } else { false } })
+    }
+
     @Test func findsDateWithTimeAndAddress() {
         let text = """
             Project kick-off

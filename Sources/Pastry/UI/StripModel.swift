@@ -325,8 +325,11 @@ final class StripModel: ObservableObject {
             tab = .history
             normalizeSelection(resetToFirst: true)
         case .newPinboard(let pinning):
-            let board = store.createPinboard(name: trimmed.isEmpty ? "Shelf" : trimmed)
+            guard !trimmed.isEmpty else { break }
+            let board = store.createPinboard(name: trimmed)
             if !pinning.isEmpty { store.togglePin(pinning, board: board.id) }
+            clearSearch()
+            tab = .pinboard(board.id)
         case .renamePinboard(let id):
             if !trimmed.isEmpty { store.renamePinboard(id, to: trimmed) }
         case .showQR:

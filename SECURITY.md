@@ -10,6 +10,6 @@ Include what you found, the steps to reproduce it, and the macOS and Pastry vers
 
 - History stays on your Mac, in the folder shown in Settings → History → Storage. Pastry has no server and no accounts.
 - Copies marked `org.nspasteboard.ConcealedType` or `TransientType`, and copies from ignored apps, are never recorded.
-- The `pastry` command is read-only and refuses to run unless Settings → General → "Allow AI tools to read history" is on.
+- The `pastry` command is read-only and refuses to run unless Settings → Integrations → "Allow AI tools to read history" is on.
 
 See [docs/ai-search.md](docs/ai-search.md) for what AI tools can read.

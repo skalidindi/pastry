@@ -44,6 +44,10 @@ enum SettingsSnapshot {
 
     /// Renders each page of the setup tour, light and dark, as `onboarding-<step>-<light|dark>.png`.
     static func renderOnboarding(to url: URL) {
+        // The unbundled SwiftPM executable otherwise inherits its build folder's icon.
+        if Bundle.main.bundleURL.pathExtension != "app", let icon = NSImage(contentsOfFile: "Resources/AppIcon.icns") {
+            NSApp.applicationIconImage = icon
+        }
         for step in OnboardingStep.allCases {
             for dark in [false, true] {
                 let window = NSWindow(

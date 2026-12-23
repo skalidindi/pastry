@@ -1,5 +1,12 @@
 import SwiftUI
 
+private struct CursorBounds: PreferenceKey {
+    static var defaultValue: Anchor<CGRect>? { nil }
+    static func reduce(value: inout Anchor<CGRect>?, nextValue: () -> Anchor<CGRect>?) {
+        if let next = nextValue() { value = next }
+    }
+}
+
 /// The bar that slides up from the bottom of the screen.
 struct StripView: View {
     @ObservedObject var model: StripModel
@@ -26,7 +33,7 @@ struct StripView: View {
                 } else {
                     Color.clear
                 }
-            }.frame(height: 34).padding(.bottom, suggestions.isEmpty ? 14 : 8)
+            }.frame(height: 38).padding(.bottom, suggestions.isEmpty ? 14 : 8)
         }
         .background(Palette.stripTint)
         .animation(Motion.ease(0.22), value: model.tab)
@@ -60,6 +67,9 @@ struct StripView: View {
                                 .padding(
                                     .horizontal, Metrics.cardSpacing * StripLayout.cardScale(compact: model.compact) / 2
                                 )
+                                .anchorPreference(key: CursorBounds.self, value: .bounds) {
+                                    clip.id == model.selection.last ? $0 : nil
+                                }
                                 .id(clip.id)
                         }
                     }
@@ -67,6 +77,25 @@ struct StripView: View {
                     // doesn't animate.
                     .animation(Motion.spring, value: model.store.clips.count)
                     .padding(.vertical, 10)
+                }
+                .overlayPreferenceValue(CursorBounds.self) { bounds in
+                    GeometryReader { geometry in
+                        if let id = model.selection.last,
+                            bounds.map({ geometry[$0].minX < -1 || geometry[$0].maxX > geometry.size.width + 1 })
+                                ?? true
+                        {
+                            Button {
+                                withAnimation(Motion.ease(0.18)) { proxy.scrollTo(id, anchor: .center) }
+                            } label: {
+                                Label("Show Selection", systemImage: "scope")
+                                    .font(Typography.labelStrong)
+                                    .padding(.horizontal, Space.m).padding(.vertical, Space.s)
+                                    .background(Colors.card, in: Capsule()).elevation(.glass)
+                            }
+                            .buttonStyle(.plain)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                        }
+                    }
                 }
                 .padding(.horizontal, Space.xl)
                 .onChange(of: model.focusRequest) { _, _ in

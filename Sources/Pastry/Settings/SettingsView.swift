@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The sections in the Settings sidebar.
 enum SettingsPane: String, CaseIterable, Identifiable {
-    case general, pasting, history, privacy, labs
+    case general, appearance, pasting, history, privacy, integrations, advanced
 
     var id: Self { self }
 
@@ -13,7 +13,9 @@ enum SettingsPane: String, CaseIterable, Identifiable {
         case .pasting: "Pasting"
         case .history: "History"
         case .privacy: "Privacy"
-        case .labs: "Labs"
+        case .appearance: "Appearance"
+        case .integrations: "Integrations"
+        case .advanced: "Advanced"
         }
     }
 
@@ -23,7 +25,9 @@ enum SettingsPane: String, CaseIterable, Identifiable {
         case .pasting: "doc.on.clipboard"
         case .history: "clock.arrow.circlepath"
         case .privacy: "hand.raised"
-        case .labs: "flask"
+        case .appearance: "paintpalette"
+        case .integrations: "puzzlepiece.extension"
+        case .advanced: "gearshape.2"
         }
     }
 }
@@ -71,10 +75,8 @@ struct SettingsView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .background(Colors.page)
         }
-        .tint(Colors.accent)
         .ignoresSafeArea()
         .frame(width: size.width, height: size.height)
-        .onAppear { if updates.status == .idle { updates.check() } }
     }
 
     private var sidebar: some View {
@@ -106,7 +108,9 @@ struct SettingsView: View {
         case .pasting: PastingPane(prefs: prefs)
         case .history: HistoryPane(prefs: prefs, controller: controller)
         case .privacy: PrivacyPane(prefs: prefs)
-        case .labs: LabsPane(prefs: prefs)
+        case .appearance: AppearancePane(prefs: prefs)
+        case .integrations: IntegrationsPane(prefs: prefs)
+        case .advanced: AdvancedPane(prefs: prefs, controller: controller)
         }
     }
 }
@@ -160,13 +164,35 @@ private struct SpinningRefresh: View {
     }
 }
 
-/// Update status, then the version with a button to check again.
+/// Keep detailed failures out of the narrow sidebar.
 private struct VersionFooter: View {
+    @StateObject private var details = Box(false)
     @ObservedObject var updates: Updater
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s) {
-            status
+            HStack {
+                if case .failed(let message) = updates.status {
+                    Button {
+                        details.value.toggle()
+                    } label: {
+                        Image(systemName: "exclamationmark.circle").foregroundStyle(Colors.warning)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text(message))
+                    .popover(isPresented: $details.value) {
+                        VStack(alignment: .leading, spacing: Space.m) {
+                            Text(message).fixedSize(horizontal: false, vertical: true)
+                            Button("Check for updates") {
+                                details.value = false
+                                updates.check()
+                            }
+                        }.padding().frame(width: 300)
+                    }
+                } else {
+                    status
+                }
+            }
             HStack {
                 Text(updates.version.display)
                 Spacer()
@@ -187,11 +213,10 @@ private struct VersionFooter: View {
 
     @ViewBuilder private var status: some View {
         switch updates.status {
-        case .idle: Text("Not checked yet")
         case .checking: Text("Checking for updates…")
         case .upToDate: Text("Pastry is up to date")
         case .available(let version): Text("\(version) is available")
-        case .failed(let message): Text(message).lineLimit(2)
+        case .failed, .idle: EmptyView()
         }
     }
 }

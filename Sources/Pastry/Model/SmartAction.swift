@@ -41,7 +41,10 @@ enum SmartAction: Hashable {
             let found = String(sample[swiftRange]).trimmingCharacters(in: .whitespacesAndNewlines)
             switch match.resultType {
             case .date where !seen.contains("date"):
-                guard let date = match.date, date > now.addingTimeInterval(-86_400) else { continue }
+                // Bare timestamps in logs and video annotations are not calendar events.
+                guard found.range(of: #"^\d{1,2}:\d{2}(:\d{2})?$"#, options: .regularExpression) == nil,
+                    let date = match.date, date > now.addingTimeInterval(-86_400)
+                else { continue }
                 seen.insert("date")
                 let allDay = !Self.mentionsTime(found)
                 actions.append(.addToCalendar(date: date, allDay: allDay, title: Self.eventTitle(sample)))

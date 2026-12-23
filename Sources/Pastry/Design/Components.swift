@@ -66,7 +66,10 @@ struct PillButtonStyle: ButtonStyle {
             .frame(height: 34)
             .background(
                 RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
-                    .fill(prominent ? Palette.caramel(scheme) : Colors.card)
+                    .fill(
+                        prominent
+                            ? (scheme == .dark ? Palette.caramel(scheme) : Color(red: 0.596, green: 0.314, blue: 0.051))
+                            : Colors.card)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: Radius.control, style: .continuous)

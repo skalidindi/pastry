@@ -48,7 +48,7 @@ Pastry lives in the menu bar. Press ⇧⌘V to open it. Run `mise run install` a
 ## Support
 
 - **Bug or idea:** [open an issue](https://github.com/skalidindi/pastry/issues). Include your macOS and Pastry versions (bottom of the Settings sidebar).
-- **⇧⌘V does nothing, or paste doesn't land:** Pastry needs Accessibility access to press ⌘V for you. Open Settings → General → Accessibility, or run the setup tour from Settings → General → Setup tour.
+- **⇧⌘V does nothing, or paste doesn't land:** Pastry needs Accessibility access to press ⌘V for you. Open Settings → Pasting → Accessibility, or run the setup tour from Settings → Advanced → Setup tour.
 - **Pastry is missing from the menu bar:** it may be hidden by a menu bar manager. Press ⇧⌘V to check it is running.
 - **Something broke:** attach the log. Run `/usr/bin/log show --last 1h --info --predicate 'subsystem == "dev.pastry.Pastry"'` in Terminal. It holds versions, counts, and errors, never what you copied.
 - **Security problem:** see [SECURITY.md](SECURITY.md).
@@ -59,7 +59,7 @@ Quit Pastry, then drag `Pastry.app` to the Trash. To remove its data as well, de
 
 ## Settings file
 
-Every setting is also in `~/Library/Application Support/Pastry/config.toml` (Settings → General → Configuration has Open and Show in Finder). Edit it in any editor and Pastry applies the change as soon as you save; change a setting in the app and Pastry rewrites the file. Keep it in your dotfiles to set up a new Mac the same way.
+Every setting is also in `~/Library/Application Support/Pastry/config.toml` (Settings → Advanced → Configuration has Open and Show in Finder). Edit it in any editor and Pastry applies the change as soon as you save; change a setting in the app and Pastry rewrites the file. Keep it in your dotfiles to set up a new Mac the same way.
 
 ```toml
 [general]
@@ -78,7 +78,7 @@ If a line has a problem, Pastry skips it, keeps the rest, and shows the line num
 
 ## Let AI tools search your clipboard
 
-Turn on Settings → General → "Allow AI tools to read history". Everything is read-only and
+Turn on Settings → Integrations → "Allow AI tools to read history". Everything is read-only and
 runs on your Mac; what a tool reads becomes part of your chat with that AI.
 
 - Terminal and scripts: `pastry search sql --since today`, `pastry recent`, `pastry get <id>`.

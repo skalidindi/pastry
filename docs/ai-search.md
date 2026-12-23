@@ -37,7 +37,7 @@ You ask Claude: "Find the SQL query I copied yesterday and fix the join."
   - `get_clip(id)`: full text, link, or file paths. Images return their file path.
   - `list_shelves()`, and `shelf` as a search filter.
 - Reads `history.json` directly, so it works when Pastry isn't running. It looks in the default `~/Library/Application Support/Pastry`, or the folder chosen in Settings → History → Storage.
-- Privacy: a Settings switch, "Allow AI tools to read history" (General), off by default. The command refuses to answer
+- Privacy: a Settings switch, "Allow AI tools to read history" (Integrations), off by default. The command refuses to answer
   while it's off. Items Pastry skipped (concealed, ignored apps, Labs password filter) were never saved, so they can't
   leak. Copies waiting to be forgotten (Privacy → Forget quickly) are left out too.
 

@@ -122,7 +122,7 @@ struct CardMenu: View {
             }
         }
 
-        if clip.kind == .text {
+        if clip.kind == .text, Preferences.shared.smartActions {
             let actions = SmartAction.detect(in: clip.text ?? "")
             if !actions.isEmpty {
                 Divider()
@@ -231,7 +231,11 @@ struct CardActions: View {
                 let stackTitle = String(localized: "Paste as Stack (\(model.selection.count))")
                 chip(stackTitle, symbol: "square.stack", help: stackTitle) { act(.pasteStack) }
             } else if let extra {
-                chip(extra.help, symbol: extra.symbol, help: extra.help) { act(extra.action) }
+                let title =
+                    if case .smart(.addToCalendar) = extra.action {
+                        String(localized: "Add to Calendar")
+                    } else { extra.help }
+                chip(title, symbol: extra.symbol, help: extra.help) { act(extra.action) }
             }
         }
         .padding(3)
@@ -245,7 +249,8 @@ struct CardActions: View {
         case .image, .file: ("eye", String(localized: "Quick Look (Space)"), .quickLook)
         case .color: ("pencil", String(localized: "Edit"), .edit)
         case .text:
-            if !clip.isCode, let smart = SmartAction.detect(in: clip.text ?? "").first {
+            if Preferences.shared.smartActions, !clip.isCode, let smart = SmartAction.detect(in: clip.text ?? "").first
+            {
                 (smart.symbol, smart.title, .smart(smart))
             } else {
                 ("pencil", String(localized: "Edit"), .edit)
@@ -263,9 +268,9 @@ struct CardActions: View {
                 Image(systemName: symbol)
                 Text(title).lineLimit(1)
             }
-            .font(Typography.labelStrong)
-            .padding(.horizontal, 10)
-            .frame(minWidth: 30, minHeight: 26)
+            .font(Typography.bodyStrong)
+            .padding(.horizontal, Space.m)
+            .frame(minWidth: 30, minHeight: 30)
             .contentShape(Capsule())
         }
         .buttonStyle(ChipButtonStyle())
