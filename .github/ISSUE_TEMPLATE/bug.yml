@@ -1,0 +1,29 @@
+name: Bug report
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (optional, but it helps)
+      description: |
+        Run this in Terminal right after the problem, and paste the output. It holds versions, counts, and errors, never what you copied.
+        `/usr/bin/log show --last 15m --info --predicate 'subsystem == "dev.pastry.Pastry"'`
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Pastry and macOS versions
+      description: Settings shows the Pastry version at the bottom of the sidebar.
+    validations:
+      required: true

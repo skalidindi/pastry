@@ -1,0 +1,122 @@
+# Dev tools and tasks. Set up a machine with `mise install`, then `mise tasks` to list tasks.
+# Swift itself comes from Xcode.
+
+[tools]
+lefthook = "2.3.3"
+swiftlint = "0.65.1"
+tuist = "4.220.1"
+
+[env]
+SWIFT_SOURCES = "Sources Tests UITests Tools Package.swift Project.swift"
+
+[tasks.setup]
+description = "Install pinned tools and git hooks"
+run = ["mise install", "lefthook install"]
+
+[tasks.build]
+description = "Build with SwiftPM"
+run = "swift build"
+
+[tasks.test]
+description = "Run unit and snapshot tests"
+run = "swift test"
+
+[tasks.format]
+description = "Rewrite code in place with swift-format"
+run = "swift format -i -r $SWIFT_SOURCES"
+
+[tasks.lint]
+description = "Check formatting and lint rules"
+run = ["swift format lint --strict -r $SWIFT_SOURCES", "swiftlint lint --strict --quiet"]
+
+[tasks.snapshots]
+description = "Render the strip and every Settings pane to PNGs in build/snapshots"
+depends = ["build"]
+run = '''
+set -e
+mkdir -p build/snapshots
+bin="$(swift build --show-bin-path)/Pastry"
+"$bin" --snapshot build/snapshots/history-light.png
+"$bin" --snapshot build/snapshots/history-dark.png --dark
+"$bin" --snapshot build/snapshots/search-light.png --search
+"$bin" --snapshot build/snapshots/search-dark.png --search --dark
+"$bin" --snapshot build/snapshots/compact-light.png --compact
+"$bin" --snapshot build/snapshots/compact-dark.png --compact --dark
+"$bin" --snapshot build/snapshots/multiple-light.png --multiple
+"$bin" --snapshot build/snapshots/multiple-dark.png --multiple --dark
+"$bin" --settings-snapshot build/snapshots/settings
+'''
+
+[tasks.snapshots-record]
+description = "Re-record snapshot test references after an intended UI change"
+env = { SNAPSHOT_RECORD = "1" }
+run = "swift test --filter SnapshotTests"
+
+[tasks.demo]
+description = "Run the app with sample data"
+run = "swift run Pastry --demo"
+
+[tasks.install]
+description = "Build Pastry.app, install it to /Applications, and relaunch it"
+depends = ["app"]
+run = '''
+osascript -e 'quit app id "dev.pastry.Pastry"' 2>/dev/null || true
+pkill -x Pastry 2>/dev/null || true
+rm -rf /Applications/Pastry.app
+ditto build/Pastry.app /Applications/Pastry.app
+# The `pastry` command, for Terminal and AI tools.
+mkdir -p "$HOME/.local/bin"
+ln -sf /Applications/Pastry.app/Contents/Helpers/pastry "$HOME/.local/bin/pastry"
+open /Applications/Pastry.app
+echo "Pastry installed. Press shift-cmd-V to open it. The pastry command is in ~/.local/bin."
+'''
+
+[tasks.skill]
+description = "Link the Pastry skill into ~/.claude/skills so Claude Code can search your clipboard"
+run = '''
+mkdir -p "$HOME/.claude/skills"
+ln -sfn "$PWD/skills/pastry" "$HOME/.claude/skills/pastry"
+echo "Linked ~/.claude/skills/pastry. Turn on Settings > Privacy > Allow AI tools in Pastry."
+'''
+
+[tasks.icon]
+description = "Render the app icon (Tools/IconRenderer) to Resources/AppIcon.icon, AppIcon.icns, and AppIcon-1024.png"
+run = "swift run IconRenderer Resources"
+
+[tasks.app]
+description = "Build build/Pastry.app with SwiftPM (no Xcode project needed)"
+run = "scripts/bundle.sh"
+
+[tasks.release]
+description = "Prepare a release by hand: tag, build, zip, update the cask (usage: mise run release 0.1.0). Pushes nothing."
+run = "scripts/release.sh"
+
+[tasks.strings]
+description = "Refresh Resources/Localizable.xcstrings from the source"
+run = "scripts/strings.sh"
+
+[tasks.generate]
+description = "Generate Pastry.xcodeproj with Tuist"
+run = "tuist generate --no-open"
+
+[tasks.e2e]
+description = "Run end-to-end UI tests against the real app"
+depends = ["generate"]
+# An installed Pastry competes with the test copy for keyboard focus, so quit it and reopen it afterward.
+run = '''
+was_running=$(pgrep -x Pastry >/dev/null && echo 1 || true)
+osascript -e 'quit app id "dev.pastry.Pastry"' 2>/dev/null || true
+status=0
+tuist test Pastry || status=$?
+if [ -n "$was_running" ] && [ -d /Applications/Pastry.app ]; then open /Applications/Pastry.app; fi
+exit $status
+'''
+
+[tasks.verify]
+description = "Everything an agent or CI runs before calling a change done"
+depends = ["lint", "build", "test", "snapshots"]
+run = "echo 'verify: all checks passed. Now look at build/snapshots/*.png.'"
+
+[tasks.clean]
+description = "Remove build outputs and the generated project"
+run = "rm -rf .build build Derived Pastry.xcodeproj Pastry.xcworkspace"

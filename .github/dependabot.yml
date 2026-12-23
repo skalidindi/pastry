@@ -1,0 +1,19 @@
+# Weekly update PRs for Swift packages and the GitHub Actions the workflows use.
+# Minor and patch updates arrive as one PR per ecosystem; major versions get their own PRs.
+version: 2
+updates:
+  - package-ecosystem: swift
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      swift-packages:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        update-types: [minor, patch]

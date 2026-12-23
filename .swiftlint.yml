@@ -1,0 +1,59 @@
+# SwiftLint catches code smells. swift-format owns layout, so layout rules are off here.
+included:
+  - Sources
+  - Tests
+  - UITests
+  - Tools
+excluded:
+  - .build
+  - build
+
+strict: true
+
+disabled_rules:
+  # Owned by swift-format.
+  - trailing_comma
+  - opening_brace
+  - line_length
+  - vertical_parameter_alignment
+  # Short names like x, y, id, and pb are clear in context.
+  - identifier_name
+  # SwiftUI view files are long by nature.
+  - type_body_length
+  - file_length
+  - function_body_length
+  - cyclomatic_complexity
+
+opt_in_rules:
+  - closure_spacing
+  - contains_over_filter_count
+  - contains_over_first_not_nil
+  - discouraged_optional_boolean
+  - empty_count
+  - empty_string
+  - explicit_init
+  - fatal_error_message
+  - first_where
+  - flatmap_over_map_reduce
+  - last_where
+  - legacy_multiple
+  - modifier_order
+  - overridden_super_call
+  - prefer_self_in_static_references
+  - private_swiftui_state
+  - redundant_nil_coalescing
+  - sorted_first_last
+  - toggle_bool
+  - unneeded_parentheses_in_closure_argument
+  - unused_parameter
+  - weak_delegate
+  - yoda_condition
+
+large_tuple:
+  warning: 3
+  error: 4
+
+nesting:
+  type_level: 2
+
+reporter: xcode

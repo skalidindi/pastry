@@ -1,0 +1,137 @@
+import SwiftUI
+
+/// The bar that slides up from the bottom of the screen.
+struct StripView: View {
+    @ObservedObject var model: StripModel
+    @Environment(\.snapshotMode) private var snapshotMode
+
+    var body: some View {
+        let suggestions = model.suggestions
+        VStack(spacing: 0) {
+            TopBar(model: model)
+                .padding(.top, suggestions.isEmpty ? 16 : 9)
+                .padding(.horizontal, 28)
+            if !suggestions.isEmpty {
+                SuggestionList(model: model, suggestions: suggestions).padding(.top, 5)
+            }
+            cards
+                // Switching shelves cross-fades to the new shelf's cards.
+                .id(model.tab)
+                .transition(.opacity.combined(with: .scale(scale: 0.97, anchor: .bottom)))
+                .frame(maxHeight: .infinity)
+                .accessibilityIdentifier("strip")
+            Group {
+                if let id = model.selection.last, let clip = model.results.first(where: { $0.id == id }) {
+                    CardActions(model: model, clip: clip)
+                } else {
+                    Color.clear
+                }
+            }.frame(height: 34).padding(.bottom, suggestions.isEmpty ? 14 : 8)
+        }
+        .background(Palette.stripTint)
+        .animation(Motion.ease(0.22), value: model.tab)
+        .overlay {
+            if case .showQR(let id) = model.editor {
+                QROverlay(model: model, clipID: id)
+            } else if let editor = model.editor, !editor.isInline {
+                EditorOverlay(model: model, state: editor, initialText: model.initialText(for: editor))
+                    .id(editor)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var cards: some View {
+        let results = model.results
+        if results.isEmpty {
+            EmptyState(model: model)
+        } else if snapshotMode {
+            HStack(spacing: Metrics.cardSpacing * StripLayout.cardScale(compact: model.compact)) {
+                ForEach(Array(results.prefix(6).enumerated()), id: \.element.id) { i, clip in card(clip, index: i) }
+            }
+            .padding(.horizontal, 28)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else {
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    LazyHStack(spacing: 0) {
+                        ForEach(Array(results.enumerated()), id: \.element.id) { i, clip in
+                            card(clip, index: i)
+                                .padding(
+                                    .horizontal, Metrics.cardSpacing * StripLayout.cardScale(compact: model.compact) / 2
+                                )
+                                .id(clip.id)
+                        }
+                    }
+                    // New copies slide in and deleted ones shrink away. Search doesn't change the count, so typing
+                    // doesn't animate.
+                    .animation(Motion.spring, value: model.store.clips.count)
+                    .padding(.vertical, 10)
+                }
+                .padding(.horizontal, Space.xl)
+                .onChange(of: model.focusRequest) { _, _ in
+                    if let id = model.selection.last { proxy.scrollTo(id) }
+                }
+                .onChange(of: model.selection.last) { _, id in
+                    guard let id else { return }
+                    withAnimation(Motion.ease(0.18)) { proxy.scrollTo(id) }
+                }
+            }
+        }
+    }
+
+    // Kept out of `card(_:index:)`: that view is one long modifier chain, and a long chain can make older
+    // compilers (such as the one on CI) give up on type-checking it.
+    private func pasteOnDoubleClick(_ clip: Clip) {
+        model.select(clip.id)
+        let plain = PasteService.isPlain(alternate: false, plainByDefault: Preferences.shared.plainTextByDefault)
+        model.perform(.paste(plain: plain))
+    }
+
+    private func selectOnClick(_ clip: Clip) {
+        let flags = NSEvent.modifierFlags
+        model.select(clip.id, extend: flags.contains(.shift), toggle: flags.contains(.command))
+    }
+
+    private func card(_ clip: Clip, index: Int) -> some View {
+        let scale = StripLayout.cardScale(compact: model.compact)
+        return ClipCard(
+            clip: clip,
+            store: model.store,
+            now: model.now,
+            isSelected: model.selection.contains(clip.id),
+            isHovered: model.hovered == clip.id,
+            showsLayers: model.selection.count > 1 && model.selection.contains(clip.id),
+            number: model.showNumbers && index < 9 ? index + 1 : nil
+        )
+        .brightness(model.hovered == clip.id ? 0.035 : 0)
+        .onHover { inside in
+            if inside {
+                model.hovered = clip.id
+            } else if model.hovered == clip.id {
+                model.hovered = nil
+            }
+        }
+        .scaleEffect(scale)
+        .frame(width: Metrics.cardWidth * scale, height: Metrics.cardHeight * scale)
+        .transition(.scale(scale: 0.9).combined(with: .opacity))
+        .contentShape(.interaction, RoundedRectangle(cornerRadius: Metrics.corner * scale, style: .continuous))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(
+            "\(clip.typeLabel) from \(AppAppearance.name(for: clip.sourceBundleID, fallback: clip.sourceAppName))"
+        )
+        .accessibilityValue(clip.text ?? clip.linkTitle ?? clip.filePaths?.first ?? "")
+        .accessibilityAddTraits(model.selection.contains(clip.id) ? [.isButton, .isSelected] : .isButton)
+        .accessibilityIdentifier("clip-card")
+        .onTapGesture(count: 2) { pasteOnDoubleClick(clip) }
+        .simultaneousGesture(TapGesture().onEnded { selectOnClick(clip) })
+        .contextMenu { CardMenu(model: model, clip: clip) }
+        .contentShape(.dragPreview, RoundedRectangle(cornerRadius: Metrics.corner * scale, style: .continuous))
+        .onDrag {
+            // SwiftUI calls this on the main thread when the drag starts.
+            assumeMainThread { DragProvider.provider(for: clip, store: model.store) }
+        } preview: {
+            DragPreview(clip: clip, store: model.store, now: model.now)
+        }
+    }
+}

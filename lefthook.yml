@@ -1,0 +1,12 @@
+# Git hooks. Installed by `mise run setup`. Tools run through mise so hooks use the pinned versions.
+# Hooks stay fast (well under a second): they check only the staged files. Builds and tests run in CI and in
+# `mise run verify`, not here.
+pre-commit:
+  parallel: true
+  commands:
+    format:
+      glob: "*.swift"
+      run: swift format lint --strict {staged_files}
+    lint:
+      glob: "*.swift"
+      run: mise exec -- swiftlint lint --quiet --strict {staged_files}

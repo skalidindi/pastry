@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pastry: a free clipboard manager for Mac</title>
+<meta name="description" content="Pastry is a free, native macOS clipboard manager. Press ⇧⌘V to see everything you copied as a strip of cards.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <img class="icon" src="icon.png" width="128" height="128" alt="Pastry icon">
+  <h1>Pastry</h1>
+  <p class="tagline">A free clipboard manager for Mac.<br>Everything you copy, one keystroke away.</p>
+  <p class="actions">
+    <a class="button primary" href="https://github.com/skalidindi/pastry/releases/latest">Download for Mac</a>
+    <a class="button" href="https://github.com/skalidindi/pastry">View on GitHub</a>
+  </p>
+  <p class="small">Requires macOS 14 or later. Free and open source.</p>
+</header>
+
+<main>
+  <section class="shots">
+    <picture>
+      <source srcset="dark.png" media="(prefers-color-scheme: dark)">
+      <img src="light.png" alt="Pastry's strip of clipboard cards at the bottom of the screen">
+    </picture>
+  </section>
+
+  <section class="features">
+    <div><h2>Visual cards</h2><p>Text, syntax-colored code, links with previews, images, files, and colors, each tinted by the app you copied from.</p></div>
+    <div><h2>Search that gets it</h2><p>Filter by type, app, and date. Text inside screenshots is searchable too, recognized on your Mac.</p></div>
+    <div><h2>Paste your way</h2><p>Return pastes, Shift-Return pastes plain text, ⌘1–9 pastes fast. Merge cards, queue a paste stack, transform text first.</p></div>
+    <div><h2>Shelves and snippets</h2><p>Keep what you reuse on colored shelves, or give a card a keyword and type it to bring it first.</p></div>
+    <div><h2>Private by default</h2><p>Skips password managers and concealed copies. Forget-quickly apps leave history in minutes. Nothing leaves your Mac.</p></div>
+    <div><h2>Works with AI tools</h2><p>An optional, read-only <code>pastry</code> command and MCP server let Claude or Cursor find what you copied. Off until you turn it on.</p></div>
+  </section>
+
+  <section class="free">
+    <h2>Free, always</h2>
+    <p>No account, no cloud, no subscription. Want your history on another Mac? Point Pastry's storage folder at iCloud Drive or any service you already use.</p>
+    <p>Inspired by <a href="https://pasteapp.io/">Paste</a>. If you want official iPhone and iPad apps, buy Paste.</p>
+  </section>
+
+  <section class="install">
+    <h2>Install</h2>
+    <p>Download the latest release from <a href="https://github.com/skalidindi/pastry/releases/latest">GitHub</a>, or build it yourself:</p>
+    <pre><code>mise run setup
+mise run install</code></pre>
+    <p class="small">Homebrew install is coming.</p>
+  </section>
+</main>
+
+<footer>
+  <a href="https://github.com/skalidindi/pastry">GitHub</a>
+  <span>Made for Mac</span>
+</footer>
+</body>
+</html>
