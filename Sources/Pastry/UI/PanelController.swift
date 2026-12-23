@@ -32,6 +32,8 @@ final class PanelController: NSObject, NSWindowDelegate {
         let host = StripHostingView(rootView: StripView(model: model))
         panel.contentView = Self.glass(around: host)
         panel.delegate = self
+        model.sharing.panel = panel
+        model.sharing.onShared = { [weak self] in self?.hide() }
 
         selectionObserver = model.$selection.sink { [weak self] _ in
             DispatchQueue.main.async { self?.refreshQuickLook() }
@@ -124,6 +126,7 @@ final class PanelController: NSObject, NSWindowDelegate {
     func hide(animated: Bool = true, completion: (@MainActor () -> Void)? = nil) {
         guard isShown else { return }
         isShown = false
+        model.sharing.dismiss()
         removeKeyMonitor()
         if QLPreviewPanel.sharedPreviewPanelExists(), QLPreviewPanel.shared().isVisible {
             QLPreviewPanel.shared().orderOut(nil)
@@ -155,7 +158,7 @@ final class PanelController: NSObject, NSWindowDelegate {
     }
 
     func windowDidResignKey(_: Notification) {
-        guard isShown else { return }
+        guard isShown, !model.sharing.active else { return }
         if QLPreviewPanel.sharedPreviewPanelExists(), QLPreviewPanel.shared().isVisible { return }
         if linkWindow?.isVisible == true { return }
         hide()

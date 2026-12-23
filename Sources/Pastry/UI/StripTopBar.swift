@@ -236,6 +236,13 @@ struct PinboardTabs: View {
                 }
                 .id(StripTab.pinboard(board.id))
                 .contextMenu {
+                    let clips = model.store.clips.filter { $0.pins.contains(board.id) }
+                    Button {
+                        model.sharing.start(.archive, clips: clips, store: model.store)
+                    } label: {
+                        Label("Share Entire Shelf as ZIP…", systemImage: "square.and.arrow.up")
+                    }.disabled(clips.isEmpty)
+                    Divider()
                     Button("Rename…") { model.editor = .renamePinboard(board.id) }
                     Button("Delete Shelf", role: .destructive) {
                         if model.tab == .pinboard(board.id) { model.tab = .history }

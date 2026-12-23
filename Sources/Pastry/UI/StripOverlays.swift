@@ -126,11 +126,12 @@ struct QROverlay: View {
 
     var body: some View {
         Dialog(onDismiss: close) {
-            if let image = QRCode.image(for: text, side: 240) {
+            let side: CGFloat = model.compact ? 176 : 240
+            if let image = QRCode.image(for: text, side: side) {
                 Image(nsImage: image)
                     .resizable()
                     .interpolation(.none)
-                    .frame(width: 240, height: 240)
+                    .frame(width: side, height: side)
                     .clipShape(RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
                     .accessibilityLabel("QR code")
                     .accessibilityValue(text)
@@ -142,6 +143,15 @@ struct QROverlay: View {
                 .truncationMode(.middle)
                 .frame(width: 240)
             HStack {
+                Button {
+                    if let clip = model.store.clip(clipID) {
+                        model.sharing.start(.qr, clips: [clip], store: model.store)
+                    }
+                } label: {
+                    Label("Share", systemImage: "square.and.arrow.up")
+                }
+                .buttonStyle(PillButtonStyle(prominent: false))
+                .background(ShareAnchor(sharing: model.sharing, qr: true))
                 Button("Done") { model.editor = nil }
                     .keyboardShortcut(.cancelAction)
                     .buttonStyle(PillButtonStyle(prominent: true))

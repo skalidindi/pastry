@@ -106,7 +106,9 @@ struct CardMenu: View {
             Label("Add to Shelf", systemImage: "square.stack.3d.up")
         }
 
-        if let text = clip.qrText, QRCode.canEncode(text) {
+        if model.selection.count == 1 || !model.selection.contains(clip.id), let text = clip.qrText,
+            QRCode.canEncode(text)
+        {
             Button {
                 act(.showQR)
             } label: {
@@ -175,26 +177,18 @@ struct CardMenu: View {
                 Label("Show in Finder", systemImage: "folder")
             }
         }
-        shareLink
-    }
-
-    @ViewBuilder
-    private var shareLink: some View {
-        switch clip.kind {
-        case .image:
-            if let url = model.store.imageURL(clip.imageName) {
-                ShareLink(item: url) { Label("Share", systemImage: "square.and.arrow.up") }
-            }
-        case .file:
-            if let url = clip.fileURLs.first {
-                ShareLink(item: url) { Label("Share", systemImage: "square.and.arrow.up") }
-            }
-        case .link:
-            if let url = clip.linkURL {
-                ShareLink(item: url) { Label("Share", systemImage: "square.and.arrow.up") }
-            }
-        case .text, .color:
-            ShareLink(item: clip.text ?? "") { Label("Share", systemImage: "square.and.arrow.up") }
+        Divider()
+        let targets = model.selection.contains(clip.id) ? model.selectedClips : [clip]
+        Button {
+            model.sharing.start(.original, clips: targets, store: model.store)
+        } label: {
+            Label("Share", systemImage: "square.and.arrow.up")
+        }
+        .keyboardShortcut("s", modifiers: .command)
+        Menu {
+            ShareOptions(model: model, clips: targets)
+        } label: {
+            Label("Share As", systemImage: "square.and.arrow.up.on.square")
         }
     }
 
@@ -211,7 +205,50 @@ struct CardMenu: View {
     }
 }
 
+private struct ShareOptions: View {
+    let model: StripModel
+    let clips: [Clip]
+
+    var body: some View {
+        Button {
+            share(.airDrop)
+        } label: {
+            Label("AirDrop", systemImage: "antenna.radiowaves.left.and.right")
+        }
+        .keyboardShortcut("s", modifiers: [.command, .shift])
+        if let text = try? ShareContent.joinedText(clips) {
+            Button {
+                share(.image)
+            } label: {
+                Label("Image", systemImage: "photo")
+            }
+            Button {
+                share(.file)
+            } label: {
+                Label("File", systemImage: "doc")
+            }
+            if QRCode.canEncode(text) {
+                Button {
+                    share(.qr)
+                } label: {
+                    Label("QR Code", systemImage: "qrcode")
+                }
+            }
+        }
+        Button {
+            share(.archive)
+        } label: {
+            Label("ZIP", systemImage: "doc.zipper")
+        }
+    }
+
+    private func share(_ format: ShareFormat) {
+        model.sharing.start(format, clips: clips, store: model.store)
+    }
+}
+
 struct CardActions: View {
+    @Environment(\.snapshotMode) private var snapshotMode
     @ObservedObject var model: StripModel
     let clip: Clip
 
@@ -237,6 +274,14 @@ struct CardActions: View {
                     } else { extra.help }
                 chip(title, symbol: extra.symbol, help: extra.help) { act(extra.action) }
             }
+            chip(String(localized: "Share"), symbol: "square.and.arrow.up", help: String(localized: "Share (⌘S)")) {
+                model.sharing.start(.original, clips: model.selectedClips, store: model.store)
+            }
+            .accessibilityIdentifier("share-selection")
+            .background {
+                if !snapshotMode { ShareAnchor(sharing: model.sharing) }
+            }
+            .contextMenu { ShareOptions(model: model, clips: model.selectedClips) }
         }
         .padding(3)
         .glassCapsule(interactive: true)

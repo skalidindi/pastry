@@ -45,6 +45,7 @@ struct StripView: View {
                     .id(editor)
             }
         }
+        .overlay { ShareStatus(sharing: model.sharing) }
     }
 
     @ViewBuilder

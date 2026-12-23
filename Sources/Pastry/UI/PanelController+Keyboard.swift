@@ -28,6 +28,13 @@ extension PanelController {
 
     /// Returns true when the key was handled and should not reach the search field.
     func handleKey(_ event: NSEvent) -> Bool {
+        if model.sharing.active {
+            if event.keyCode == 53 && (model.sharing.preparing || model.sharing.problem != nil) {
+                model.sharing.dismiss()
+                return true
+            }
+            return false
+        }
         if model.editor != nil { return false }
         let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
         let cmd = flags.contains(.command)
@@ -96,6 +103,9 @@ extension PanelController {
             return true
         }
         switch event.charactersIgnoringModifiers?.lowercased() {
+        case "s" where !flags.contains(.option) && !flags.contains(.control):
+            guard !model.selection.isEmpty else { return true }
+            model.sharing.start(shift ? .airDrop : .original, clips: model.selectedClips, store: store)
         case "c" where searchEmpty: handle(.copy)
         case "a" where searchEmpty: model.selectAll()
         case "o": handle(.open)

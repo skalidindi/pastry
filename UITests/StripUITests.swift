@@ -71,6 +71,22 @@ final class StripUITests: XCTestCase {
         XCTAssertEqual(button.value as? String, original)
     }
 
+    @MainActor
+    func testCancelShareKeepsSelectionAndClipboard() {
+        XCTAssertTrue(cards.firstMatch.waitForExistence(timeout: 5))
+        app.typeKey(.rightArrow, modifierFlags: [])
+        let edit = app.buttons["Edit"]
+        XCTAssertTrue(edit.waitForExistence(timeout: 2))
+        let change = NSPasteboard.general.changeCount
+        app.buttons["share-selection"].click()
+        app.typeKey(.escape, modifierFlags: [])
+        XCTAssertTrue(edit.waitForExistence(timeout: 3))
+        app.typeKey("s", modifierFlags: .command)
+        app.typeKey(.escape, modifierFlags: [])
+        XCTAssertTrue(edit.waitForExistence(timeout: 3))
+        XCTAssertEqual(NSPasteboard.general.changeCount, change)
+    }
+
     func testEscapeClosesTheStrip() {
         let strip = app.descendants(matching: .any)["strip"]
         XCTAssertTrue(strip.waitForExistence(timeout: 5))

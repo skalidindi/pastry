@@ -109,6 +109,7 @@ final class StripModel: ObservableObject {
     @Published var smartOrdering = false
     @Published var isCapturePaused = false
 
+    let sharing = ShareController()
     let store: ClipStore
     var perform: (StripAction) -> Void = { _ in }
 
