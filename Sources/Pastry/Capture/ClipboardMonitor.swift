@@ -7,10 +7,11 @@ import AppKit
 final class ClipboardMonitor {
     private let store: ClipStore
     private var timer: Timer?
+    private var pendingClear: SecretExpiry?
     private var lastChangeCount: Int
     private var recentApps: RecentApps
     private var activationObserver: NSObjectProtocol?
-    var isPaused = false
+    var isPaused = false { didSet { if isPaused { pendingClear = nil } } }
     /// Set to leave out the next copy only, then back to normal. Cleared by the first copy it skips.
     var skipsNextCopy = false {
         didSet { onSkipNextChange?(skipsNextCopy) }
@@ -43,13 +44,24 @@ final class ClipboardMonitor {
         let pb = NSPasteboard.general
         let front = NSWorkspace.shared.frontmostApplication
         let apps = recentApps.take(front: front?.bundleIdentifier)
-        guard pb.changeCount != lastChangeCount else { return }
-        lastChangeCount = pb.changeCount
+        let change = pb.changeCount
+        if let pendingClear {
+            if !Preferences.shared.skipSecrets || !Preferences.shared.clearSecrets || change != pendingClear.change {
+                self.pendingClear = nil
+            } else if pendingClear.isDue(change: change, now: .now) {
+                self.pendingClear = nil
+                if pb.changeCount == change { lastChangeCount = pb.clearContents() }
+                return
+            }
+        }
+        guard change != lastChangeCount else { return }
+        lastChangeCount = change
         if skipsNextCopy, !isPaused {
             skipsNextCopy = false
             return
         }
         guard !isPaused, let clip = read(pb, apps: apps, front: front) else { return }
+        guard pb.changeCount == change else { return }
         store.add(clip)
         Sounds.play(.copy)
         onCapture?(clip)
@@ -63,13 +75,17 @@ final class ClipboardMonitor {
     private func read(_ pb: NSPasteboard, apps: [String], front app: NSRunningApplication?) -> Clip? {
         let types = pb.types ?? []
         let prefs = Preferences.shared
-        let string = pb.string(forType: .string)
-        if CapturePolicy.shouldSkip(
+        lazy var string = pb.string(forType: .string)
+        switch CapturePolicy.decision(
             types: types.map(\.rawValue), apps: apps, ignored: Set(prefs.ignoredBundleIDs), text: string,
-            skipLikelyPasswords: prefs.skipLikelyPasswords,
+            skipSecrets: prefs.skipSecrets, skipLikelyPasswords: prefs.skipLikelyPasswords,
             ignoredTypes: Set(prefs.ignoredPasteboardTypes))
         {
+        case .skip: return nil
+        case .secret:
+            if prefs.clearSecrets { pendingClear = SecretExpiry(change: lastChangeCount) }
             return nil
+        case .save: break
         }
 
         let imageTypes: [NSPasteboard.PasteboardType] = [.png, .tiff]
@@ -110,7 +126,7 @@ final class ClipboardMonitor {
         if prefs.saveSourcePages, clip.kind == .text || clip.kind == .image,
             let page = SourceLink.find(
                 types: types.map(\.rawValue), string: { pb.string(forType: .init($0)) },
-                data: { pb.data(forType: .init($0)) })
+                data: { pb.data(forType: .init($0)) }), !CapturePolicy.containsSecret(page.absoluteString)
         {
             clip.sourceURL = (prefs.cleanLinks ? LinkCleaner.clean(page.absoluteString) : page.absoluteString)
         }
@@ -130,5 +146,20 @@ final class ClipboardMonitor {
             return (png, rep.pixelsWide, rep.pixelsHigh)
         }
         return nil
+    }
+}
+
+/// The deadline retains only the pasteboard generation, never the copied value.
+struct SecretExpiry {
+    let change: Int
+    let deadline: ContinuousClock.Instant
+
+    init(change: Int, now: ContinuousClock.Instant = .now) {
+        self.change = change
+        deadline = now.advanced(by: .seconds(30))
+    }
+
+    func isDue(change: Int, now: ContinuousClock.Instant) -> Bool {
+        self.change == change && now >= deadline
     }
 }

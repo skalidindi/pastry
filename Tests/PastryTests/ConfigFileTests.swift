@@ -67,10 +67,24 @@ struct ConfigFileTests {
         config.animations = false
         config.soundEffects = true
         config.neverSaveTypes = ["com.apple.is-remote-clipboard"]
+        config.skipSecrets = false
+        config.skipLikelyPasswords = true
+        config.clearSecrets = true
         config.hideFromScreenSharing = true
         let (read, warnings) = try PastryConfig.read(config.toml(), base: PastryConfig())
         #expect(warnings.isEmpty)
         #expect(read == config)
+    }
+
+    @Test func passwordFilterMigratesToPrivacy() throws {
+        let legacy = "[labs]\nskip_likely_passwords = true"
+        let (config, warnings) = try PastryConfig.read(legacy, base: PastryConfig())
+        #expect(warnings.isEmpty)
+        #expect(config.skipSecrets)
+        #expect(config.skipLikelyPasswords)
+        #expect(!config.toml().contains(legacy))
+        let mixed = "[privacy]\nskip_likely_passwords = false\n" + legacy
+        #expect(try !PastryConfig.read(mixed, base: config).config.skipLikelyPasswords)
     }
 
     @Test("Missing keys keep their current values")

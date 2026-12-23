@@ -121,7 +121,11 @@ final class Preferences: ObservableObject {
         didSet { defaults.set(plainTextByDefault, forKey: Key.plainText) }
     }
 
-    /// Labs: skip copied text that looks like a password, for copies without the concealed marker.
+    @Published var skipSecrets: Bool {
+        didSet { defaults.set(skipSecrets, forKey: Key.skipSecrets) }
+    }
+
+    /// Optional broader filter for password-like text.
     @Published var skipLikelyPasswords: Bool {
         didSet { defaults.set(skipLikelyPasswords, forKey: Key.skipPasswords) }
     }
@@ -187,6 +191,10 @@ final class Preferences: ObservableObject {
         didSet { defaults.set(ignoredPasteboardTypes, forKey: Key.ignoredTypes) }
     }
 
+    @Published var clearSecrets: Bool {
+        didSet { defaults.set(clearSecrets, forKey: Key.clearSecrets) }
+    }
+
     /// Keep the strip out of screen shares and recordings.
     @Published var hideFromScreenSharing: Bool {
         didSet { defaults.set(hideFromScreenSharing, forKey: Key.hideFromSharing) }
@@ -213,6 +221,7 @@ final class Preferences: ObservableObject {
         static let animations = "animations"
         static let soundEffects = "soundEffects"
         static let ignoredTypes = "ignoredPasteboardTypes"
+        static let clearSecrets = "clearSecrets"
         static let hideFromSharing = "hideFromScreenSharing"
         static let openShortcut = "openShortcut"
         static let retention = "retention"
@@ -222,6 +231,8 @@ final class Preferences: ObservableObject {
         static let pasteDirectly = "pasteDirectly"
         static let smartActions = "smartActions"
         static let plainText = "plainTextByDefault"
+        static let skipSecrets = "skipSecrets"
+        // Preserve preferences saved before this setting moved to Privacy.
         static let skipPasswords = "labs.skipLikelyPasswords"
         static let cleanLinks = "labs.cleanLinks"
         static let optimizeImages = "labs.optimizeImages"
@@ -240,6 +251,7 @@ final class Preferences: ObservableObject {
         animations = defaults.object(forKey: Key.animations) as? Bool ?? true
         soundEffects = defaults.bool(forKey: Key.soundEffects)
         ignoredPasteboardTypes = defaults.stringArray(forKey: Key.ignoredTypes) ?? []
+        clearSecrets = defaults.bool(forKey: Key.clearSecrets)
         hideFromScreenSharing = defaults.bool(forKey: Key.hideFromSharing)
         openShortcut =
             defaults.data(forKey: Key.openShortcut)
@@ -252,6 +264,7 @@ final class Preferences: ObservableObject {
         pasteDirectly = defaults.object(forKey: Key.pasteDirectly) as? Bool ?? true
         smartActions = defaults.object(forKey: Key.smartActions) as? Bool ?? true
         plainTextByDefault = defaults.bool(forKey: Key.plainText)
+        skipSecrets = defaults.object(forKey: Key.skipSecrets) as? Bool ?? true
         skipLikelyPasswords = defaults.bool(forKey: Key.skipPasswords)
         cleanLinks = defaults.bool(forKey: Key.cleanLinks)
         optimizeImages = defaults.bool(forKey: Key.optimizeImages)

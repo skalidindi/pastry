@@ -2412,58 +2412,6 @@
         }
       }
     },
-    "Catches passwords and API keys that browser extensions copy without marking them: one word of 10–64 characters mixing letters, numbers, and symbols. It may skip some IDs too.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erkennt Passwörter und API-Schlüssel, die Browser-Erweiterungen ohne Markierung kopieren: ein Wort aus 10–64 Zeichen mit Buchstaben, Zahlen und Symbolen. Manche IDs werden eventuell auch übersprungen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Detecta contraseñas y claves de API que las extensiones del navegador copian sin marcarlas: una palabra de 10–64 caracteres con letras, números y símbolos. También puede omitir algunos ID."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Repère les mots de passe et clés d’API que les extensions de navigateur copient sans les marquer : un mot de 10 à 64 caractères mêlant lettres, chiffres et symboles. Certains identifiants peuvent aussi être ignorés."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ブラウザ拡張機能がマークを付けずにコピーするパスワードやAPIキーを検出します。英数字と記号が混在した10〜64文字の1語が対象です。一部のIDもスキップされることがあります。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "브라우저 확장 프로그램이 표시 없이 복사하는 암호와 API 키를 걸러냅니다. 문자, 숫자, 기호가 섞인 10–64자의 단어 하나가 대상이며, 일부 ID도 건너뛸 수 있습니다."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Detecta senhas e chaves de API que extensões do navegador copiam sem marcar: uma palavra de 10–64 caracteres com letras, números e símbolos. Pode ignorar alguns IDs também."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ловит пароли и ключи API, которые расширения браузера копируют без пометки: одно слово из 10–64 символов с буквами, цифрами и символами. Могут пропускаться и некоторые идентификаторы."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "可捕获浏览器扩展在拷贝时未加标记的密码和 API 密钥：由字母、数字和符号混合组成的 10–64 个字符的单个词。也可能会跳过某些 ID。"
-          }
-        }
-      }
-    },
     "Change Keyword…": {
       "localizations": {
         "de": {
@@ -2828,6 +2776,58 @@
         }
       }
     },
+    "Clear detected secrets after 30 seconds": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erkannte Geheimnisse nach 30 Sekunden löschen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar secretos detectados tras 30 segundos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer les secrets détectés après 30 secondes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検出した機密情報を30秒後に消去"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "감지된 비밀 정보를 30초 후 지우기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar segredos detectados após 30 segundos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очищать буфер через 30 секунд при обнаружении секретов"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 秒后清除检测到的密钥和凭据"
+          }
+        }
+      }
+    },
     "Clear history": {
       "localizations": {
         "de": {
@@ -2980,6 +2980,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "清除历史记录…"
+          }
+        }
+      }
+    },
+    "Clear recognized secrets from the clipboard only if you haven’t copied anything else.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erkannte Zugangsdaten nur löschen, wenn seither nichts anderes kopiert wurde."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar los secretos detectados del portapapeles solo si no has copiado nada más."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer les secrets détectés du presse-papiers uniquement si vous n’avez rien copié d’autre."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ほかの項目をコピーしていない場合のみ、検出した機密情報をクリップボードから消去します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 내용을 복사하지 않은 경우에만 감지된 비밀 정보를 클립보드에서 지웁니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar os segredos detectados da área de transferência apenas se você não tiver copiado mais nada."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалять распознанные секреты из буфера обмена, только если вы не копировали ничего другого."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在未复制其他内容时，从剪贴板清除检测到的机密信息。"
           }
         }
       }
@@ -5997,6 +6049,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "图片保留时长"
+          }
+        }
+      }
+    },
+    "Keep recognized API keys, tokens, and private keys out of history, even in longer snippets.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erkannte API-Schlüssel, Tokens und private Schlüssel auch in längeren Texten vom Verlauf ausschließen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluir del historial las claves de API, los tokens y las claves privadas detectados, incluso en textos largos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exclure de l’historique les clés API, jetons et clés privées détectés, même dans les textes longs."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "長いテキストに含まれる場合も、検出した API キー、トークン、秘密鍵を履歴に保存しません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "긴 텍스트에 포함된 경우에도 감지한 API 키, 토큰, 개인 키를 기록에 저장하지 않습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não salvar no histórico chaves de API, tokens e chaves privadas detectados, mesmo em textos longos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не сохранять в истории распознанные ключи API, токены и закрытые ключи, даже в длинных фрагментах."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "即使在较长的文本中，也不会将检测到的 API 密钥、令牌和私钥保存到历史记录。"
           }
         }
       }
@@ -10737,6 +10841,58 @@
         }
       }
     },
+    "Secret Protection": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schutz von Zugangsdaten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protección de secretos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protection des secrets"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "機密情報の保護"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비밀 정보 보호"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proteção de segredos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Защита секретов"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "机密信息保护"
+          }
+        }
+      }
+    },
     "Separated by Blank Lines": {
       "localizations": {
         "de": {
@@ -11465,6 +11621,58 @@
         }
       }
     },
+    "Skip likely passwords": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vermutliche Passwörter überspringen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir posibles contraseñas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer les mots de passe probables"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パスワードらしき文字列を除外"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비밀번호로 추정되는 항목 건너뛰기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorar prováveis senhas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пропускать вероятные пароли"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳过疑似密码"
+          }
+        }
+      }
+    },
     "Skip Next Copy": {
       "localizations": {
         "de": {
@@ -11517,54 +11725,106 @@
         }
       }
     },
-    "Skip things that look like passwords": {
+    "Skip recognized secrets": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passwortähnliches überspringen"
+            "value": "Erkannte Zugangsdaten überspringen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Omitir lo que parezca una contraseña"
+            "value": "Omitir secretos detectados"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignorer ce qui ressemble à des mots de passe"
+            "value": "Ignorer les secrets détectés"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "パスワードらしきものをスキップ"
+            "value": "検出した機密情報を除外"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "암호처럼 보이는 항목 건너뛰기"
+            "value": "감지된 비밀 정보 건너뛰기"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignorar o que parece senha"
+            "value": "Ignorar segredos detectados"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Пропускать то, что похоже на пароли"
+            "value": "Пропускать распознанные секреты"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "跳过看起来像密码的内容"
+            "value": "跳过检测到的机密信息"
+          }
+        }
+      }
+    },
+    "Skip single words that mix letters, numbers, and symbols. This can also skip some IDs.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einzelne Wörter aus Buchstaben, Zahlen und Symbolen überspringen. Das kann auch einige IDs betreffen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir palabras sueltas que combinan letras, números y símbolos. Puede omitir algunos identificadores."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer les mots isolés mêlant lettres, chiffres et symboles. Certains identifiants peuvent aussi être ignorés."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "英字、数字、記号が混在する単語を除外します。一部の ID も除外される場合があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "문자, 숫자, 기호가 섞인 단일 단어를 건너뜁니다. 일부 ID도 건너뛸 수 있습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorar palavras isoladas que combinam letras, números e símbolos. Alguns IDs também podem ser ignorados."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пропускать отдельные слова из букв, цифр и символов. Под это правило могут попасть и некоторые идентификаторы."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳过混合字母、数字和符号的单个词，也可能跳过某些 ID。"
           }
         }
       }

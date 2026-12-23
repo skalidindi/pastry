@@ -65,6 +65,8 @@ struct Clip: Identifiable, Codable, Hashable {
     var keyword: String?
     /// Text found in an image clip. `nil` until recognition has run; empty if the image has no text.
     var recognizedText: String?
+    /// A positive OCR match suppresses AI access even though we discard the recognized text.
+    var sensitiveImage: Bool?  // swiftlint:disable:this discouraged_optional_boolean
 
     init(kind: ClipKind) {
         self.kind = kind

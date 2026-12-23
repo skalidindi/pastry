@@ -8,6 +8,27 @@ struct PrivacyPane: View {
     @ObservedObject var prefs: Preferences
 
     var body: some View {
+        SettingsSection("Secret Protection") {
+            SettingsRow(
+                "Skip recognized secrets", icon: "lock.shield",
+                subtitle: "Keep recognized API keys, tokens, and private keys out of history, even in longer snippets."
+            ) {
+                SettingsToggle(isOn: $prefs.skipSecrets)
+            }
+            SettingsRow(
+                "Skip likely passwords", icon: "key",
+                subtitle: "Skip single words that mix letters, numbers, and symbols. This can also skip some IDs."
+            ) {
+                SettingsToggle(isOn: $prefs.skipLikelyPasswords)
+            }
+            SettingsRow(
+                "Clear detected secrets after 30 seconds", icon: "timer",
+                subtitle: "Clear recognized secrets from the clipboard only if you haven’t copied anything else."
+            ) {
+                SettingsToggle(isOn: $prefs.clearSecrets)
+            }
+            .disabled(!prefs.skipSecrets)
+        }
         SettingsSection {
             SettingsRow(
                 "Remember the web page a copy came from", icon: "safari",

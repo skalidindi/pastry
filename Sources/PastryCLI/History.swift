@@ -1,5 +1,6 @@
 import Foundation
 import SQLite3
+import SecretDetection
 
 /// Read-only view of Pastry's saved history, read from `history.sqlite` (or the older `history.json`).
 /// Only the fields the command needs; the app owns the full format.
@@ -25,6 +26,17 @@ struct History: Decodable {
         var customTitle: String?
         var keyword: String?
         var recognizedText: String?
+        var sensitiveImage: Bool?  // swiftlint:disable:this discouraged_optional_boolean
+
+        var hiddenFromTools: Bool {
+            if expiresAt != nil || sensitiveImage == true || (kind == "image" && recognizedText == nil) { return true }
+            let fields = [
+                text, recognizedText, sourceURL, linkTitle, customTitle, keyword, sourceAppName, sourceBundleID,
+                imageName,
+            ]
+            return fields.compactMap { $0 }.contains(where: SecretDetector.matches)
+                || (filePaths ?? []).contains(where: SecretDetector.matches)
+        }
         var sourceURL: String?
         var pinboardIDs: [UUID]?
         var expiresAt: Date?
@@ -134,7 +146,8 @@ struct History: Decodable {
     /// Decodes history, leaving out copies waiting to be forgotten: those came from apps marked sensitive.
     static func decode(_ data: Data) throws -> Self {
         var history = try JSONDecoder().decode(Self.self, from: data)
-        history.clips.removeAll { $0.expiresAt != nil }
+        history.clips.removeAll { $0.hiddenFromTools }
+        history.pinboards.removeAll { SecretDetector.matches($0.name) }
         return history
     }
 

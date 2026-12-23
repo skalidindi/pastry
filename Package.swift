@@ -16,11 +16,12 @@ let package = Package(
         .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", from: "1.17.0"),
     ],
     targets: [
+        .target(name: "SecretDetection"),
         .executableTarget(
             name: "Pastry",
-            dependencies: ["KeyboardShortcuts", "Sparkle"],
+            dependencies: ["KeyboardShortcuts", "Sparkle", "SecretDetection"],
             path: "Sources/Pastry"),
-        .executableTarget(name: "PastryCLI", path: "Sources/PastryCLI"),
+        .executableTarget(name: "PastryCLI", dependencies: ["SecretDetection"], path: "Sources/PastryCLI"),
         // Renders the app icon. Run with `mise run icon`.
         .executableTarget(name: "IconRenderer", path: "Tools/IconRenderer"),
         .testTarget(

@@ -31,7 +31,7 @@ let project = Project(
                 "LSUIElement": true,
                 "NSHumanReadableCopyright": "MIT License",
             ]),
-            sources: ["Sources/Pastry/**"],
+            sources: ["Sources/Pastry/**", "Sources/SecretDetection/**"],
             // Xcode compiles the Icon Composer document into Assets.car plus an .icns fallback, and the string
             // catalog into one .lproj per language.
             resources: ["Resources/AppIcon.icon", "Resources/Localizable.xcstrings"],

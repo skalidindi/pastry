@@ -16,6 +16,23 @@ struct CommandTests {
         ).run()
     }
 
+    @Test func filtersSecretsBeforeSearchAndLookup() throws {
+        let sample = "ghp_" + String(repeating: "x", count: 40)
+        let original = try #require(String(data: Fixture.historyJSON(now: now), encoding: .utf8))
+        for field in ["text", "sourceURL", "linkTitle", "keyword", "customTitle"] {
+            let changed = original.replacingOccurrences(
+                of: #""text":"https://swift.org""#, with: "\"\(field)\":\"\(sample)\"")
+            let history = try History.decode(Data(changed.utf8))
+            #expect(history.clip(idPrefix: "bbbb") == nil)
+            #expect(history.search(.init()).count == 2)
+        }
+        for replacement in ["null", "\"\(sample)\"", #" "", "sensitiveImage":true"#] {
+            let changed = original.replacingOccurrences(of: #""Invoice total 42""#, with: replacement)
+            let history = try History.decode(Data(changed.utf8))
+            #expect(history.clip(idPrefix: "dddd") == nil)
+        }
+    }
+
     @Test func refusesWhileSwitchIsOff() {
         #expect(throws: Command.Failure.notAllowed) { try run("recent", allowed: false) }
         #expect((try? run("--help", allowed: false))?.contains("Usage") == true)

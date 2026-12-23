@@ -9,7 +9,7 @@ final class LinkPreviewLoader {
 
     func loadIfNeeded(_ clip: Clip, store: ClipStore) {
         guard clip.kind == .link, clip.linkTitle == nil, !attempted.contains(clip.id),
-            let url = clip.linkURL
+            let url = clip.linkURL, !CapturePolicy.containsSecret(url.absoluteString)
         else { return }
         attempted.insert(clip.id)
         let id = clip.id

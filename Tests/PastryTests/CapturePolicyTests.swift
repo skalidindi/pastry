@@ -8,9 +8,77 @@ struct CapturePolicyTests {
 
     private func skips(
         types: [String] = ["public.utf8-plain-text"], apps: [String] = ["com.apple.Safari"], text: String? = "hello",
-        labs: Bool = false
+        passwordFilter: Bool = false
     ) -> Bool {
-        CapturePolicy.shouldSkip(types: types, apps: apps, ignored: ignored, text: text, skipLikelyPasswords: labs)
+        CapturePolicy.decision(
+            types: types, apps: apps, ignored: ignored, text: text, skipLikelyPasswords: passwordFilter)
+            != .save
+    }
+
+    @Test("Excluded copies are never read or scheduled for clearing")
+    func avoidsPrivatePayloads() {
+        var reads = 0
+        func payload() -> String {
+            reads += 1
+            return "password=example12345"
+        }
+        let concealed = CapturePolicy.decision(
+            types: ["org.nspasteboard.ConcealedType"], apps: [], ignored: [], text: payload(), skipLikelyPasswords: true
+        )
+        let ignoredApp = CapturePolicy.decision(
+            types: [], apps: ["app"], ignored: ["app"], text: payload(), skipLikelyPasswords: true)
+        #expect(concealed == .skip)
+        #expect(ignoredApp == .skip)
+        #expect(reads == 0)
+    }
+
+    @Test("The clearing deadline belongs only to the original clipboard generation")
+    func clearDeadline() {
+        let now = ContinuousClock.now
+        let expiry = SecretExpiry(change: 7, now: now)
+        #expect(!expiry.isDue(change: 7, now: now.advanced(by: .seconds(29))))
+        #expect(expiry.isDue(change: 7, now: now.advanced(by: .seconds(30))))
+        #expect(!expiry.isDue(change: 8, now: now.advanced(by: .seconds(31))))
+    }
+
+    @Test("Recognizable secrets are skipped by default")
+    func secrets() {
+        let sample = String(repeating: "x", count: 45)
+        let examples = [
+            "log\n-----BEGIN OPENSSH PRIVATE KEY-----\n...", "-----BEGIN RSA PRIVATE KEY-----",
+            "ghp_" + sample, "github_pat_" + sample, "sk-proj-" + sample, "sk_live_" + sample,
+            "Authorization: Bearer " + sample, "postgres://user:pass@localhost/db",
+            "https://example.org/?access_token%3D" + sample, "export SERVICE_API_KEY='\(sample)'",
+            #"{"password":"synthetic123"}"#, "eyJabcdef.eyJabcdef.abcdefgh",
+            "AKIA" + String(repeating: "X", count: 16), String(repeating: "line\n", count: 5000) + "token=" + sample,
+        ]
+        for value in examples {
+            let decision = CapturePolicy.decision(
+                types: [], apps: [], ignored: [], text: value, skipLikelyPasswords: false)
+            #expect(decision == .secret)
+        }
+    }
+
+    @Test("Public keys, placeholders and ordinary links remain useful")
+    func ordinaryDeveloperText() {
+        for value in [
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5 user@host", "-----BEGIN PUBLIC KEY-----",
+            "Basic authentication", "var token: String?", "API_KEY=$API_KEY", "API_KEY=op://team/item/key",
+            "token=process.env.TOKEN",
+            "https://example.com/search?q=swift", "password=************", "API_KEY=your_key_here",
+        ] {
+            #expect(!skips(text: value))
+        }
+    }
+
+    @Test func secretFilterCanBeDisabledIndependently() {
+        let decision = CapturePolicy.decision(
+            types: [], apps: [], ignored: [], text: "-----BEGIN OPENSSH PRIVATE KEY-----", skipSecrets: false,
+            skipLikelyPasswords: true)
+        #expect(decision == .save)
+        let password = CapturePolicy.decision(
+            types: [], apps: [], ignored: [], text: "Tr0ub4dor&3x", skipSecrets: false, skipLikelyPasswords: true)
+        #expect(password == .skip)
     }
 
     @Test("Ordinary copies are recorded")
@@ -31,12 +99,12 @@ struct CapturePolicyTests {
     func ignoredTypes() {
         let types = ["public.utf8-plain-text", "com.apple.is-remote-clipboard"]
         #expect(
-            CapturePolicy.shouldSkip(
+            CapturePolicy.decision(
                 types: types, apps: [], ignored: [], text: "hi", skipLikelyPasswords: false,
-                ignoredTypes: ["com.apple.is-remote-clipboard"]))
+                ignoredTypes: ["com.apple.is-remote-clipboard"]) == .skip)
         #expect(
-            !CapturePolicy.shouldSkip(
-                types: types, apps: [], ignored: [], text: "hi", skipLikelyPasswords: false))
+            CapturePolicy.decision(
+                types: types, apps: [], ignored: [], text: "hi", skipLikelyPasswords: false) == .save)
     }
 
     @Test("Copies from an ignored app are skipped")
@@ -50,11 +118,11 @@ struct CapturePolicyTests {
         #expect(skips(apps: ["com.1password.1password", "com.apple.Safari"]))
     }
 
-    @Test("Password-looking text is only skipped when the Labs setting is on")
-    func labsSetting() {
-        #expect(!skips(text: "Tr0ub4dor&3x", labs: false))
-        #expect(skips(text: "Tr0ub4dor&3x", labs: true))
-        #expect(!skips(text: "hello world", labs: true))
+    @Test("Password-looking text is only skipped when the password filter is on")
+    func passwordFilterSetting() {
+        #expect(!skips(text: "Tr0ub4dor&3x", passwordFilter: false))
+        #expect(skips(text: "Tr0ub4dor&3x", passwordFilter: true))
+        #expect(!skips(text: "hello world", passwordFilter: true))
     }
 
     @Test(

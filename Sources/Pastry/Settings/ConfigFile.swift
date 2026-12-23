@@ -20,6 +20,8 @@ struct PastryConfig: Equatable {
     var rememberSourcePages = true
     var neverSave = Preferences.defaultIgnoredApps
     var neverSaveTypes: [String] = []
+    var skipSecrets = true
+    var clearSecrets = false
     var hideFromScreenSharing = false
     var forgetQuickly: [String] = []
     var forgetAfter = ExpireAfter.fiveMinutes
@@ -79,6 +81,10 @@ struct PastryConfig: Equatable {
             never_save = \(list(neverSave))
             # Pasteboard types that mark a copy to skip, like "com.apple.is-remote-clipboard" for Universal Clipboard.
             never_save_types = \(list(neverSaveTypes))
+            skip_secrets = \(skipSecrets)
+            skip_likely_passwords = \(skipLikelyPasswords)
+            # Clear detected secrets from the clipboard after 30 seconds.
+            clear_secrets = \(clearSecrets)
             # Keep the strip out of screen shares and recordings.
             hide_from_screen_sharing = \(hideFromScreenSharing)
             # Bundle ids of apps whose copies are removed after forget_after.
@@ -87,7 +93,6 @@ struct PastryConfig: Equatable {
             forget_after = \(TOML.quote(Self.forgetAfterNames[forgetAfter] ?? "5m"))
 
             [labs]
-            skip_likely_passwords = \(skipLikelyPasswords)
             smart_ordering = \(smartOrdering)
             clean_links = \(cleanLinks)
             # Save stored images as HEIC, which is smaller. Existing images are converted too.
@@ -105,7 +110,9 @@ struct PastryConfig: Equatable {
     static func read(_ text: String, base: Self) throws -> (config: Self, warnings: [String]) {
         var config = base
         var warnings: [String] = []
-        for entry in try TOML.parse(text) {
+        let entries = try TOML.parse(text)
+        let hasPasswordSetting = entries.contains { $0.key == "privacy.skip_likely_passwords" }
+        for entry in entries {
             func warn(_ message: String) { warnings.append("Line \(entry.line): \(message)") }
             func bool(_ apply: (Bool) -> Void) {
                 if case .bool(let v) = entry.value { apply(v) } else { warn("\(entry.key) should be true or false.") }
@@ -168,6 +175,9 @@ struct PastryConfig: Equatable {
             case "privacy.remember_source_pages": bool { config.rememberSourcePages = $0 }
             case "privacy.never_save": strings { config.neverSave = $0 }
             case "privacy.never_save_types": strings { config.neverSaveTypes = $0 }
+            case "privacy.skip_secrets": bool { config.skipSecrets = $0 }
+            case "privacy.skip_likely_passwords": bool { config.skipLikelyPasswords = $0 }
+            case "privacy.clear_secrets": bool { config.clearSecrets = $0 }
             case "privacy.hide_from_screen_sharing": bool { config.hideFromScreenSharing = $0 }
             case "privacy.forget_quickly": strings { config.forgetQuickly = $0 }
             case "privacy.forget_after":
@@ -176,7 +186,8 @@ struct PastryConfig: Equatable {
                     config.forgetAfter = match
                     return true
                 }
-            case "labs.skip_likely_passwords": bool { config.skipLikelyPasswords = $0 }
+            case "labs.skip_likely_passwords":
+                if !hasPasswordSetting { bool { config.skipLikelyPasswords = $0 } }
             case "labs.smart_ordering": bool { config.smartOrdering = $0 }
             case "labs.clean_links": bool { config.cleanLinks = $0 }
             case "labs.optimize_images": bool { config.optimizeImages = $0 }
@@ -198,7 +209,9 @@ extension Preferences {
             maxItems: maxItems, storagePath: storagePath, allowAITools: allowHistoryAccess,
             rememberSourcePages: saveSourcePages,
             neverSave: ignoredBundleIDs, neverSaveTypes: ignoredPasteboardTypes,
-            hideFromScreenSharing: hideFromScreenSharing, forgetQuickly: expiringBundleIDs, forgetAfter: expireAfter,
+            skipSecrets: skipSecrets, clearSecrets: clearSecrets, hideFromScreenSharing: hideFromScreenSharing,
+            forgetQuickly: expiringBundleIDs,
+            forgetAfter: expireAfter,
             skipLikelyPasswords: skipLikelyPasswords, smartOrdering: smartOrdering, cleanLinks: cleanLinks,
             optimizeImages: optimizeImages)
     }
@@ -224,6 +237,8 @@ extension Preferences {
         set(\.saveSourcePages, c.rememberSourcePages)
         set(\.ignoredBundleIDs, c.neverSave)
         set(\.ignoredPasteboardTypes, c.neverSaveTypes)
+        set(\.skipSecrets, c.skipSecrets)
+        set(\.clearSecrets, c.clearSecrets)
         set(\.hideFromScreenSharing, c.hideFromScreenSharing)
         set(\.expiringBundleIDs, c.forgetQuickly)
         set(\.expireAfter, c.forgetAfter)

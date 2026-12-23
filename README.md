@@ -80,10 +80,21 @@ compact_cards = false
 
 [privacy]
 never_save = ["com.1password.1password"]
+skip_secrets = true
+skip_likely_passwords = false
+clear_secrets = false  # Clear detected secrets after 30 seconds if the clipboard is unchanged.
 forget_after = "5m"   # 1m, 5m, or 1h
 ```
 
 If a line has a problem, Pastry skips it, keeps the rest, and shows the line number under Configuration.
+
+## Secret protection
+
+By default, Pastry skips copied text containing recognizable private keys, API tokens, authorization headers, and credential assignments, even inside longer snippets. Detection runs locally. Concealed copies and ignored apps are skipped before reading text. Settings → Privacy → Secret Protection groups this filter with the optional password heuristic and clipboard timer.
+
+With Skip recognized secrets enabled, Pastry can also clear detected secrets after 30 seconds. This is off by default. Pastry checks that the clipboard still holds the same copy and leaves ignored apps and concealed copies to their owners.
+
+The CLI and MCP server filter matching clips, including older history, even when the history filter is off. Images are withheld while text recognition is pending and when recognized text matches. The image itself stays in local history. Detection can miss secrets or flag ordinary text. Pastry does not inspect file contents or remove previous copies. Use Never save for sensitive apps.
 
 ## Let AI tools search your clipboard
 

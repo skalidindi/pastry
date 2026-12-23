@@ -49,7 +49,11 @@ final class ImageTextIndexer {
         isWorking = true
         Task {
             let text = await TextRecognizer.recognize(imageAt: url)
-            store.update(clip.id) { $0.recognizedText = text }
+            let sensitive = CapturePolicy.containsSecret(text)
+            store.update(clip.id) {
+                $0.recognizedText = sensitive ? "" : text
+                $0.sensitiveImage = sensitive ? true : nil
+            }
             isWorking = false
             next()
         }
