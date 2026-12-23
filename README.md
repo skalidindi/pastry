@@ -29,37 +29,14 @@ Early, but usable. Press ⇧⌘V to open the strip.
 - Quick actions below the selected cards: paste, copy, open, edit, and smart actions like Open in Maps
 - Quick Look on Space, link preview in a built-in browser
 - Keyboard: arrows, Return to paste, Shift-Return as plain text, ⌘1–⌘9 quick paste, ⌘Z undo
-- Skips password managers, items marked concealed, and apps you choose
-
-## Roadmap
-
-Done:
-
-- [x] Clipboard capture (text, images, links, files), skipping password-manager items
-- [x] Card strip, search with filter chips, shelves, Quick Look
-- [x] Paste into the front app, plain text or with formatting
-- [x] Settings with a sidebar, custom shortcut, launch at login, updates, Labs
-- [x] A `config.toml` settings file that syncs both ways
-
-Next:
-
-- [x] Clean links: strip tracking parameters (`utm_*`, `fbclid`, …) from copied links (Labs)
-- [x] Text in images: on-device text recognition so screenshots are searchable
-- [x] Paste stack: copy several things, then paste them one after another in order
-- [x] Quick transforms: change case, trim, sort lines, format or minify JSON, URL or Base64 encode, before pasting
-- [x] Merge: paste several selected cards as one block with a chosen separator
-- [x] Snippets: give a card a keyword (⌘K); typing it in search puts that card first
-- [x] Smart ordering: clips that suit the app you're in come first (Labs)
-- [x] Smart actions: add dates to Calendar, open addresses in Maps, call numbers, track UPS and USPS packages, copy colors as code
-- [x] "Copied from" links: cards copied in Safari or Chromium browsers show the site and can reopen the page
-- [x] AI search, part 1: a read-only `pastry` command plus a Claude Code skill, off by default ([design](docs/ai-search.md))
-- [x] AI search, part 2: an MCP server (`pastry mcp`) for Claude Desktop, Cursor, and other MCP apps
-- [x] Strip at the top of the screen, compact cards
-- [x] Forget quickly: copies from chosen apps (banking, one-time codes) leave history after a few minutes
-- [x] Import and export history (Settings → History)
-- [x] Keep pictures for less time than everything else (Settings → History)
-- [x] Show a text clip or link as a QR code, to scan with a phone (right-click a card)
-- [x] Copy diagnostics for bug reports (Settings → General)
+- Skips password managers, items marked concealed, and apps you choose; copies from apps you pick (banking, one-time codes) leave history after a few minutes
+- Text in images is searchable, using on-device text recognition
+- Paste several clips in order (paste stack), or merge selected cards into one block with a separator
+- Quick transforms before pasting: change case, trim, sort lines, format or minify JSON, URL or Base64 encode
+- Snippets: give a card a keyword (⌘K); typing it in search puts that card first
+- Show a text clip or link as a QR code; strip tracking parameters from copied links (Labs)
+- Import and export history, and keep pictures for less time than everything else (Settings → History)
+- AI search: a read-only `pastry` command and an MCP server, off by default ([design](docs/ai-search.md))
 
 Not planned: an iPhone app. Universal Clipboard already brings iPhone copies to the Mac, where Pastry records them.
 
