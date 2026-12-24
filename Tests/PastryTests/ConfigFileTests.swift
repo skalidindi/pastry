@@ -67,6 +67,7 @@ struct ConfigFileTests {
         config.optimizeImages = true
         config.animations = false
         config.soundEffects = true
+        config.menuRecents = true
         config.neverSaveTypes = ["com.apple.is-remote-clipboard"]
         config.skipSecrets = false
         config.skipLikelyPasswords = true

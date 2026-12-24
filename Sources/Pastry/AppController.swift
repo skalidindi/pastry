@@ -26,6 +26,8 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
     private var cancellables = Set<AnyCancellable>()
     private var imageTextIndexer: ImageTextIndexer?
     @Published private(set) var pasteStack: PasteStackController?
+    /// The clips the menu bar's Recent list can show, newest first. Whether it shows them is `prefs.menuRecents`.
+    @Published private(set) var recentClips: [Clip] = []
     /// Keeps config.toml in step with Settings. Off in demo mode, so trying Pastry doesn't touch your file.
     private(set) var configSync: ConfigSync?
     let updater = Updater()
@@ -52,6 +54,12 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
         }
         let store = demo ? SampleData.makeStore() : ClipStore(directory: prefs.storageDirectory)
         self.store = store
+
+        store.$clips
+            .map { MenuRecents.pick(from: $0) }
+            .removeDuplicates { $0.map(\.id) == $1.map(\.id) }
+            .sink { [weak self] in self?.recentClips = $0 }
+            .store(in: &cancellables)
 
         let monitor = ClipboardMonitor(store: store)
         monitor.onSkipNextChange = { [weak self] on in
@@ -126,6 +134,13 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
 
     func applicationWillTerminate(_: Notification) {
         store?.flush(wait: true)
+    }
+
+    /// Puts a Recent menu item's text on the clipboard. It doesn't paste: the menu doesn't know where you want it.
+    func copyRecent(_ clip: Clip) {
+        guard let text = clip.text else { return }
+        Pasteboard.copy(text)
+        Sounds.play(.copy)
     }
 
     func togglePanel() {

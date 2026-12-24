@@ -7,6 +7,7 @@ struct PastryConfig: Equatable {
     var openShortcut = KeyCombo.defaultOpen
     var animations = true
     var soundEffects = false
+    var menuRecents = false
     var stripPosition = StripPosition.bottom
     var compactCards = false
     var pasteDirectly = true
@@ -49,6 +50,9 @@ struct PastryConfig: Equatable {
             animations = \(animations)
             # Short sounds when something is copied or pasted.
             sound_effects = \(soundEffects)
+            # List your last five text clips in the menu bar menu. Off by default, because the menu is visible to
+            # anyone looking at your screen. Clips from "forget quickly" apps are never listed.
+            menu_recent_clips = \(menuRecents)
 
             [strip]
             # "bottom" or "top" of the screen.
@@ -144,6 +148,7 @@ struct PastryConfig: Equatable {
                     warn("open_shortcut should look like \"shift+cmd+v\", with at least one of cmd, opt, or ctrl.")
                 }
             case "general.animations": bool { config.animations = $0 }
+            case "general.menu_recent_clips": bool { config.menuRecents = $0 }
             case "general.sound_effects": bool { config.soundEffects = $0 }
             case "strip.position":
                 string("\"bottom\" or \"top\"") { v in
@@ -205,7 +210,7 @@ struct PastryConfig: Equatable {
 extension Preferences {
     var config: PastryConfig {
         PastryConfig(
-            openShortcut: openShortcut, animations: animations, soundEffects: soundEffects,
+            openShortcut: openShortcut, animations: animations, soundEffects: soundEffects, menuRecents: menuRecents,
             stripPosition: stripPosition, compactCards: compactStrip,
             pasteDirectly: pasteDirectly, plainTextByDefault: plainTextByDefault, smartActions: smartActions,
             keepFor: retention,
@@ -229,6 +234,7 @@ extension Preferences {
         set(\.openShortcut, c.openShortcut)
         set(\.animations, c.animations)
         set(\.soundEffects, c.soundEffects)
+        set(\.menuRecents, c.menuRecents)
         set(\.stripPosition, c.stripPosition)
         set(\.compactStrip, c.compactCards)
         set(\.smartActions, c.smartActions)
