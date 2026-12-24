@@ -121,7 +121,8 @@ struct StripView: View {
     // compilers (such as the one on CI) give up on type-checking it.
     private func pasteOnDoubleClick(_ clip: Clip) {
         model.select(clip.id)
-        let plain = PasteService.isPlain(alternate: false, plainByDefault: Preferences.shared.plainTextByDefault)
+        let plain = PasteService.isPlain(
+            alternate: false, plainByDefault: Preferences.shared.plainByDefault(for: model.targetBundleID))
         model.perform(.paste(plain: plain))
     }
 

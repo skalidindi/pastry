@@ -60,6 +60,8 @@ struct ConfigFileTests {
         config.storagePath = "~/Library/Mobile Documents/com~apple~CloudDocs/Pastry"
         config.neverSave = ["com.a", "com.b \"quoted\""]
         config.forgetQuickly = []
+        config.plainTextApps = ["com.apple.Terminal", "com.microsoft.VSCode"]
+        config.formattedApps = ["com.apple.mail"]
         config.forgetAfter = .oneHour
         config.contextualSuggestions = true
         config.semanticSearch = false

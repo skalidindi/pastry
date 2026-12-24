@@ -38,6 +38,23 @@ struct PasteTests {
         #expect(PasteService.isPlain(alternate: alternate, plainByDefault: plainByDefault) == plain)
     }
 
+    @Test(
+        "An app's own rule beats the Settings default; apps with no rule, or no known app, use the default",
+        arguments: [
+            (app: "com.apple.Terminal", plainByDefault: false, plain: true),
+            (app: "com.apple.mail", plainByDefault: true, plain: false),
+            (app: "com.apple.Notes", plainByDefault: false, plain: false),
+            (app: "com.apple.Notes", plainByDefault: true, plain: true),
+            (app: "com.both", plainByDefault: false, plain: true),
+            (app: nil, plainByDefault: true, plain: true),
+        ] as [(app: String?, plainByDefault: Bool, plain: Bool)])
+    func perAppDefault(app: String?, plainByDefault: Bool, plain: Bool) {
+        #expect(
+            PasteService.defaultIsPlain(
+                app: app, plainApps: ["com.apple.Terminal", "com.both"],
+                formattedApps: ["com.apple.mail", "com.both"], plainByDefault: plainByDefault) == plain)
+    }
+
     @Test("Formatted paste keeps rich text")
     func keepsFormatting() {
         withPasteboard { pb in

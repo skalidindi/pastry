@@ -21,6 +21,22 @@ struct PastingPane: View {
                 SettingsToggle(isOn: $prefs.plainTextByDefault)
             }
         }
+        SettingsSection(
+            "Always plain text",
+            footer:
+                "Return pastes plain text into these apps, like terminals and code editors. Shift-Return keeps the formatting."
+        ) {
+            AppRows(bundleIDs: $prefs.plainTextBundleIDs, removeHelp: String(localized: "Use the default"))
+            AddAppRow(bundleIDs: $prefs.plainTextBundleIDs, prompt: String(localized: "Always Plain Text"))
+        }
+        SettingsSection(
+            "Always keep formatting",
+            footer:
+                "Return keeps formatting in these apps, like Mail and word processors. Shift-Return pastes plain text."
+        ) {
+            AppRows(bundleIDs: $prefs.formattedBundleIDs, removeHelp: String(localized: "Use the default"))
+            AddAppRow(bundleIDs: $prefs.formattedBundleIDs, prompt: String(localized: "Always Keep Formatting"))
+        }
         SettingsSection {
             SettingsRow(
                 "Smart actions", icon: "wand.and.stars",

@@ -74,7 +74,10 @@ extension PanelController {
             if let token = model.highlightedSuggestion {
                 model.apply(token)
             } else {
-                handle(.paste(plain: PasteService.isPlain(alternate: shift, plainByDefault: prefs.plainTextByDefault)))
+                handle(
+                    .paste(
+                        plain: PasteService.isPlain(
+                            alternate: shift, plainByDefault: prefs.plainByDefault(for: model.targetBundleID))))
             }
             return true
         case 49:  // Space
@@ -99,7 +102,8 @@ extension PanelController {
             if results.indices.contains(digit - 1) {
                 paste(
                     [results[digit - 1]],
-                    plain: PasteService.isPlain(alternate: shift, plainByDefault: prefs.plainTextByDefault))
+                    plain: PasteService.isPlain(
+                        alternate: shift, plainByDefault: prefs.plainByDefault(for: model.targetBundleID)))
             }
             return true
         }

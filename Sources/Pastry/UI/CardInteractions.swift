@@ -8,7 +8,7 @@ struct CardMenu: View {
 
     var body: some View {
         // Mirrors the keyboard: Return pastes the default way, Shift-Return the other way.
-        let plainByDefault = Preferences.shared.plainTextByDefault
+        let plainByDefault = Preferences.shared.plainByDefault(for: model.targetBundleID)
         Button {
             act(.paste(plain: PasteService.isPlain(alternate: false, plainByDefault: plainByDefault)))
         } label: {
@@ -261,7 +261,8 @@ struct CardActions: View {
                 act(
                     .paste(
                         plain: PasteService.isPlain(
-                            alternate: false, plainByDefault: Preferences.shared.plainTextByDefault)))
+                            alternate: false,
+                            plainByDefault: Preferences.shared.plainByDefault(for: model.targetBundleID))))
             }
             chip(String(localized: "Copy"), symbol: "doc.on.doc", help: "Copy (⌘C)") { act(.copy) }
             if model.selection.count > 1 {
