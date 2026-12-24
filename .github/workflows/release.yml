@@ -48,6 +48,10 @@ jobs:
           ditto -c -k --keepParent build/Pastry.app "build/release/Pastry-$VERSION.zip"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "sha=$(shasum -a 256 "build/release/Pastry-$VERSION.zip" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Disk image
+        env:
+          VERSION: ${{ steps.zip.outputs.version }}
+        run: scripts/dmg.sh build/Pastry.app "build/release/Pastry-$VERSION.dmg"
       - name: Sign and verify the update
         env:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
@@ -81,7 +85,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.zip.outputs.version }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "build/release/Pastry-$VERSION.zip" build/release/appcast.xml \
+          gh release create "$GITHUB_REF_NAME" "build/release/Pastry-$VERSION.zip" "build/release/Pastry-$VERSION.dmg" \
+            build/release/appcast.xml \
             --verify-tag --title "Pastry $VERSION" --generate-notes
       - name: Update the Homebrew cask
         env:

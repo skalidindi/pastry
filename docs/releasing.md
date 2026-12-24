@@ -12,7 +12,7 @@ brew install --cask skalidindi/tap/pastry
 1. Make sure `main` is green and has what you want to ship.
 2. `git tag -a v0.2.0 -m "Pastry 0.2.0" && git push origin v0.2.0`
 
-`.github/workflows/release.yml` then lints, tests, builds `Pastry.app`, zips it, signs the ZIP and verifies its signature against the app’s bundled public key. It prepares the Homebrew cask and runs a dry-run push before publishing the ZIP and `appcast.xml` with generated notes. Both repository secrets are required.
+`.github/workflows/release.yml` then lints, tests, builds `Pastry.app`, zips it, makes a drag-to-Applications disk image (`scripts/dmg.sh`), signs the ZIP and verifies its signature against the app’s bundled public key. It prepares the Homebrew cask and runs a dry-run push before publishing the ZIP, the DMG and `appcast.xml` with generated notes. The DMG is a download convenience for people installing by hand. Sparkle updates and the cask still use the ZIP, so keep the ZIP unchanged. Both repository secrets are required.
 
 The final tap push runs after publication so the cask points to a live download. A dry run checks Git push access but can’t guarantee that branch rules or concurrent changes will allow the final push. If that push fails, update the tap manually using the published ZIP’s version and SHA-256. Keep the published ZIP unchanged.
 
