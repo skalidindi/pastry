@@ -55,9 +55,11 @@ struct ContextualSuggestionsRow: View {
                 ? "When you open Suggested, use Apple Intelligence and nearby text from the active field on this Mac. Requires Accessibility access."
                 : "Apple Intelligence is unavailable. Suggested still uses recent clips and pastes in this app."
         ) {
-            SettingsToggle(isOn: Binding(get: { prefs.contextualSuggestions }, set: prefs.chooseContextualSuggestions))
-                .disabled(!available && !prefs.contextualSuggestions)
-                .accessibilityLabel("Contextual suggestions")
+            SettingsToggle(
+                isOn: Binding(get: { prefs.contextualSuggestions }, set: { prefs.chooseContextualSuggestions($0) })
+            )
+            .disabled(!available && !prefs.contextualSuggestions)
+            .accessibilityLabel("Contextual suggestions")
         }
     }
 }
