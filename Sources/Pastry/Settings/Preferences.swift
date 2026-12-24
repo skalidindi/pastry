@@ -242,6 +242,10 @@ final class Preferences: ObservableObject {
     @Published var soundEffects: Bool {
         didSet { defaults.set(soundEffects, forKey: Key.soundEffects) }
     }
+    /// Show the newest text clips in the menu bar menu. Off by default: anyone looking at the screen can read them.
+    @Published var menuRecents: Bool {
+        didSet { defaults.set(menuRecents, forKey: Key.menuRecents) }
+    }
 
     /// Set once the setup tour has been closed. Not in config.toml: it's state, not a setting.
     @Published var hasCompletedOnboarding: Bool {
@@ -253,6 +257,7 @@ final class Preferences: ObservableObject {
         static let storagePath = "storagePath"
         static let animations = "animations"
         static let soundEffects = "soundEffects"
+        static let menuRecents = "menuRecents"
         static let ignoredTypes = "ignoredPasteboardTypes"
         static let clearSecrets = "clearSecrets"
         static let hideFromSharing = "hideFromScreenSharing"
@@ -288,6 +293,7 @@ final class Preferences: ObservableObject {
         storagePath = defaults.string(forKey: Key.storagePath) ?? ""
         animations = defaults.object(forKey: Key.animations) as? Bool ?? true
         soundEffects = defaults.bool(forKey: Key.soundEffects)
+        menuRecents = defaults.bool(forKey: Key.menuRecents)
         ignoredPasteboardTypes = defaults.stringArray(forKey: Key.ignoredTypes) ?? []
         clearSecrets = defaults.bool(forKey: Key.clearSecrets)
         hideFromScreenSharing = defaults.bool(forKey: Key.hideFromSharing)

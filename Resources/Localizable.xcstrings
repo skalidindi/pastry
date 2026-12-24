@@ -6885,6 +6885,58 @@
         }
       }
     },
+    "List your last five text clips in the menu bar menu. Click one to copy it. Anyone looking at your screen can read them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt die letzten fünf Text-Einträge im Menüleistenmenü. Ein Klick kopiert den Eintrag. Jeder, der auf den Bildschirm schaut, kann sie lesen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra los últimos cinco clips de texto en el menú de la barra de menús. Haz clic en uno para copiarlo. Cualquiera que mire la pantalla puede leerlos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche les cinq derniers éléments texte dans le menu de la barre des menus. Cliquez sur l’un d’eux pour le copier. Toute personne qui regarde l’écran peut les lire."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メニューバーのメニューに、最近のテキストのクリップを5件表示します。クリックするとコピーされます。画面を見ている人には内容が見えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메뉴 막대 메뉴에 최근 텍스트 클립 5개를 표시합니다. 클릭하면 복사됩니다. 화면을 보는 사람은 누구나 내용을 읽을 수 있습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra os últimos cinco clips de texto no menu da barra de menus. Clique em um para copiá-lo. Qualquer pessoa que olhe a tela pode lê-los."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показывает пять последних текстовых клипов в меню в строке меню. Нажмите на клип, чтобы скопировать его. Любой, кто смотрит на экран, может их прочитать."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在菜单栏菜单中列出最近的五条文本内容。点击即可复制。任何看着屏幕的人都能看到。"
+          }
+        }
+      }
+    },
     "Location": {
       "localizations": {
         "de": {
@@ -10265,6 +10317,110 @@
           "stringUnit": {
             "state": "translated",
             "value": "只读。等待被遗忘的拷贝永远不会被共享。"
+          }
+        }
+      }
+    },
+    "Recent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recientes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récents"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최근 항목"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recentes"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недавние"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近"
+          }
+        }
+      }
+    },
+    "Recent clips in the menu": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte Einträge im Menü"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clips recientes en el menú"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éléments récents dans le menu"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メニューに最近のクリップを表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메뉴에 최근 클립 표시"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clips recentes no menu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недавние клипы в меню"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在菜单中显示最近内容"
           }
         }
       }

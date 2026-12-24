@@ -33,6 +33,13 @@ struct GeneralPane: View {
             ) {
                 SettingsToggle(isOn: $prefs.soundEffects)
             }
+            SettingsRow(
+                "Recent clips in the menu", icon: "list.bullet",
+                subtitle:
+                    "List your last five text clips in the menu bar menu. Click one to copy it. Anyone looking at your screen can read them."
+            ) {
+                SettingsToggle(isOn: $prefs.menuRecents)
+            }
         }
         SettingsSection {
             SettingsRow("Quit Pastry", icon: "xmark.circle", subtitle: "Stops recording until you open it again.") {

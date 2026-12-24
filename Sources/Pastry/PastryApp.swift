@@ -24,12 +24,20 @@ private struct MenuBarLabel: View {
 
 private struct MenuContent: View {
     @ObservedObject var controller: AppController
+    @ObservedObject private var prefs = Preferences.shared
 
     var body: some View {
         Button("Open Pastry") { controller.togglePanel() }
             .keyboardShortcut("v", modifiers: [.command, .shift])
         if let stack = controller.pasteStack {
             PasteStackMenuItem(stack: stack)
+        }
+        if prefs.menuRecents, !controller.recentClips.isEmpty {
+            Menu("Recent") {
+                ForEach(controller.recentClips) { clip in
+                    Button(MenuRecents.title(for: clip)) { controller.copyRecent(clip) }
+                }
+            }
         }
         Toggle("Pause Capture", isOn: $controller.isPaused)
         Toggle("Skip Next Copy", isOn: $controller.skipsNextCopy)
