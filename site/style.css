@@ -808,3 +808,71 @@ footer a:hover {
         animation: none;
     }
 }
+
+/* ---- Text pages, such as privacy.html ---- */
+.menubar.plain {
+    color: var(--fg);
+    background: none;
+    border-bottom: 1px solid var(--line);
+    height: 44px;
+    padding: 0 24px;
+}
+.doc {
+    max-width: 720px;
+    padding: 64px 24px 88px;
+}
+.doc h1 {
+    font: 800 clamp(40px, 6vw, 56px)/1.05 var(--rounded);
+    letter-spacing: -0.03em;
+    margin: 0 0 16px;
+}
+.doc .lead {
+    font-size: 20px;
+    color: var(--muted);
+    margin: 0 0 40px;
+}
+.doc h2 {
+    font-size: 28px;
+    margin: 48px 0 12px;
+}
+.doc p,
+.doc li {
+    color: var(--muted);
+}
+.doc li {
+    margin-bottom: 10px;
+}
+.doc a {
+    color: var(--caramel);
+}
+.table {
+    overflow-x: auto;
+    margin: 0 -8px;
+}
+.doc table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 15px;
+}
+.doc th,
+.doc td {
+    text-align: left;
+    vertical-align: top;
+    padding: 14px 8px;
+    border-bottom: 1px solid var(--line);
+}
+.doc thead th {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+}
+.doc tbody th {
+    white-space: nowrap;
+    padding-right: 20px;
+}
+.doc td {
+    color: var(--muted);
+}
+footer a[aria-current] {
+    color: var(--fg);
+}

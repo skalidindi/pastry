@@ -29,7 +29,7 @@ Early, but usable. Press ⇧⌘V to open the strip.
 - **Snippets:** give a card a keyword (⌘K) and type it in search to jump to it
 - **Smart actions:** open addresses in Maps, add dates to Calendar, call numbers, track packages, show a QR code
 - **Keyboard first:** arrows, Return to paste, ⇧Return as plain text, ⌘1–⌘9 quick paste, Space for Quick Look
-- **Private by default:** skips password managers and concealed items, forgets chosen apps quickly, and keeps everything on your Mac
+- **Private by default:** skips password managers and concealed items, forgets chosen apps quickly, and keeps your history on your Mac
 - **AI search:** a read-only `pastry` command and MCP server, off by default ([design](docs/ai-search.md))
 
 Not planned: an iPhone app. Universal Clipboard already brings iPhone copies to the Mac, where Pastry records them.

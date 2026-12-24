@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Privacy · Pastry</title>
+        <meta
+            name="description"
+            content="What Pastry keeps on your Mac, and the few things it sends over the network."
+        />
+        <link rel="icon" href="icon.png" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <nav class="menubar plain" aria-label="Site">
+            <a class="brand" href="./"><img src="icon.png" width="20" height="20" alt="" />Pastry</a>
+            <a href="./#install">Install</a>
+            <a href="https://github.com/skalidindi/pastry">GitHub</a>
+        </nav>
+
+        <main class="doc">
+            <h1>Privacy</h1>
+            <p class="lead">
+                Pastry is a clipboard manager, so it sees what you copy. Here is what it does with that, and the few
+                things it sends over the network.
+            </p>
+
+            <h2>Your clipboard history</h2>
+            <ul>
+                <li>
+                    History is saved in a database on your Mac. If you pick a different folder in Settings → History →
+                    Storage, such as one in iCloud Drive, that service stores and syncs it under its own terms.
+                </li>
+                <li>
+                    Pastry never records copies from password managers, items apps mark as concealed or temporary, or
+                    apps you tell it to ignore. By default it also skips text containing a recognizable private key, API
+                    token, or other credential.
+                </li>
+                <li>Pastry has no accounts, analytics, crash reporting, or ads. There is no Pastry server.</li>
+            </ul>
+
+            <h2>What Pastry sends over the network</h2>
+            <div class="table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">What</th>
+                            <th scope="col">When</th>
+                            <th scope="col">Who sees what</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Update checks</th>
+                            <td>
+                                When you choose Check for Updates, and on a schedule if you allow automatic checks.
+                                Pastry asks the second time you open it.
+                            </td>
+                            <td>
+                                GitHub, which hosts the update file, sees your IP address and your Pastry version. No
+                                system profile is sent.
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Link previews</th>
+                            <td>
+                                When you copy a link, Pastry fetches the page's title and image to show on the card.
+                            </td>
+                            <td>
+                                The linked website sees your IP address, as if you had opened the link. Links that look
+                                like they contain a secret are skipped.
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Smart actions</th>
+                            <td>Only when you click one, such as Track Package or Open in Maps.</td>
+                            <td>The site or app it opens, the same as opening it yourself.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">AI tools</th>
+                            <td>
+                                Only after you turn on Settings → Integrations → "Allow AI tools to read history". Off
+                                by default.
+                            </td>
+                            <td>
+                                The AI tool you connect, such as Claude or Cursor, can read your history and may send
+                                what it reads to its own servers. Clips with recognized secrets are left out.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Features that run on your Mac</h2>
+            <p>
+                Searching text inside images, related matches in search, and suggested clips run on your Mac. Contextual
+                suggestions use Apple Intelligence's on-device model, and only if you turn them on. None of these send
+                your clips anywhere.
+            </p>
+            <p>
+                Copies from your iPhone arrive through Apple's Universal Clipboard. Pastry records them like any other
+                copy.
+            </p>
+
+            <h2>This website</h2>
+            <p>
+                This site sets no cookies and loads no analytics or trackers. It's hosted on Cloudflare, and downloads
+                come from GitHub. Both see your IP address when they serve a page or file, under their own privacy
+                policies. The demo on the home page keeps clips in the tab's memory and forgets them when you reload.
+            </p>
+
+            <h2>Questions</h2>
+            <p>
+                Open an issue on <a href="https://github.com/skalidindi/pastry/issues">GitHub</a>. To report a security
+                problem privately, follow
+                <a href="https://github.com/skalidindi/pastry/blob/main/SECURITY.md">the security policy</a>.
+            </p>
+            <p class="fine">Last updated December 23, 2026.</p>
+        </main>
+
+        <footer>
+            <a href="https://github.com/skalidindi/pastry">GitHub</a>
+            <a href="https://github.com/skalidindi/pastry/releases">Releases</a>
+            <a href="https://github.com/skalidindi/homebrew-tap">Homebrew tap</a>
+            <a href="privacy.html" aria-current="page">Privacy</a>
+        </footer>
+    </body>
+</html>
