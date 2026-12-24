@@ -10,3 +10,9 @@ pre-commit:
     lint:
       glob: "*.swift"
       run: mise exec -- swiftlint lint --quiet --strict {staged_files}
+    site-format:
+      glob: "site/*.{html,css,js,json}"
+      run: mise exec -- oxfmt --check {staged_files}
+    site-lint:
+      glob: "site/*.js"
+      run: mise exec -- oxlint -c site/.oxlintrc.json --deny-warnings {staged_files}

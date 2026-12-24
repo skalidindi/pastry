@@ -2,7 +2,10 @@
 # Swift itself comes from Xcode.
 
 [tools]
+# The standalone oxfmt binary, so the website needs no Node. It formats HTML, CSS, and JS natively.
+"aqua:oxc-project/oxc/oxfmt" = "0.84.0"
 lefthook = "2.3.3"
+oxlint = "1.99.0"
 swiftlint = "0.65.1"
 tuist = "4.220.1"
 
@@ -22,12 +25,17 @@ description = "Run unit and snapshot tests"
 run = "swift test"
 
 [tasks.format]
-description = "Rewrite code in place with swift-format"
-run = "swift format -i -r $SWIFT_SOURCES"
+description = "Rewrite code in place with swift-format, and the website with oxfmt"
+run = ["swift format -i -r $SWIFT_SOURCES", "oxfmt site"]
 
 [tasks.lint]
 description = "Check formatting and lint rules"
-run = ["swift format lint --strict -r $SWIFT_SOURCES", "swiftlint lint --strict --quiet"]
+run = [
+  "swift format lint --strict -r $SWIFT_SOURCES",
+  "swiftlint lint --strict --quiet",
+  "oxfmt --check site",
+  "oxlint -c site/.oxlintrc.json --deny-warnings site",
+]
 
 [tasks.snapshots]
 description = "Render the strip and every Settings pane to PNGs in build/snapshots"

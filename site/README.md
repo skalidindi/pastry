@@ -4,3 +4,5 @@ Plain HTML, CSS, and one script, no build step. `demo.js` is the "Try it here" s
 leave the build command empty, and set the output directory to `.`.
 
 Preview locally: `python3 -m http.server -d site`.
+
+Format with `mise run format` and check with `mise run lint` (oxfmt and oxlint, pinned in `mise.toml`).
