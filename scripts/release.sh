@@ -1,6 +1,6 @@
 #!/bin/sh
-# Prepares a release by hand: tags the commit, builds Pastry.app, zips it, and updates the cask in the
-# Homebrew tap checkout. Pushes nothing. The release workflow (.github/workflows/release.yml) does the same
+# Prepares a release by hand: tags the commit, builds Pastry.app, zips it, makes a disk image, and updates
+# the cask in the Homebrew tap checkout. Pushes nothing. The release workflow (.github/workflows/release.yml) does the same
 # on every `v*` tag, so you only need this to try a release locally.
 #
 #   scripts/release.sh 0.1.0
@@ -24,6 +24,8 @@ mkdir -p build/release
 rm -f "$ZIP"
 ditto -c -k --keepParent build/Pastry.app "$ZIP"
 SHA="$(shasum -a 256 "$ZIP" | cut -d' ' -f1)"
+DMG="build/release/Pastry-$VERSION.dmg"
+scripts/dmg.sh build/Pastry.app "$DMG" >/dev/null
 scripts/appcast.sh "$ZIP" "$VERSION" >/dev/null
 echo "Wrote build/release/appcast.xml (upload it with the zip)"
 
@@ -37,12 +39,12 @@ fi
 
 cat <<MSG
 
-Built $ZIP
+Built $ZIP and $DMG
 sha256 $SHA
 
 Nothing is pushed. To publish:
   git push origin $TAG                      # the release workflow builds and uploads its own zip
-or upload $ZIP by hand at https://github.com/skalidindi/pastry/releases/new, then
+or upload $ZIP and $DMG by hand at https://github.com/skalidindi/pastry/releases/new, then
   cd $TAP_DIR && git commit -am "pastry $VERSION" && git push
 (A hand-uploaded zip must be this exact file, or the sha256 in the cask won't match.)
 MSG
