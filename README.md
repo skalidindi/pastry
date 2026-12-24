@@ -183,10 +183,6 @@ mise tasks         # everything else
 
 AI agents: see [AGENTS.md](AGENTS.md) and the verify skill in `.claude/skills/verify/SKILL.md`, which has the agent render the UI and inspect the images.
 
-## Credits
-
-Pastry reads and borrows patterns from [Pesty](https://github.com/momenbasel/pesty) (MIT). Thanks to its author.
-
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
