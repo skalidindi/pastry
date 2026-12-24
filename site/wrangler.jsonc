@@ -4,5 +4,6 @@
     "assets": {
         "directory": ".",
     },
+    "previews": {},
     "routes": [{ "pattern": "pastry.santoshk.me", "custom_domain": true, "zone_name": "santoshk.me" }],
 }
