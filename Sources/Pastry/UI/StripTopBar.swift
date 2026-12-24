@@ -32,7 +32,7 @@ struct TopBar: View {
             Spacer(minLength: 0)
             SearchBar(model: model)
                 .frame(width: 440)
-            shelfTabs.frame(maxWidth: 440, alignment: .leading)
+            shelfTabs.frame(maxWidth: 558, alignment: .leading)
             if model.isCapturePaused {
                 Label("Capture paused", systemImage: "pause.circle.fill")
                     .font(Typography.labelStrong)
@@ -62,6 +62,9 @@ struct SearchBar: View {
                 TokenChip(token: token) { model.tokens.removeAll { $0 == token } }
             }
             field
+            if model.findingRelated {
+                ProgressView().controlSize(.mini).accessibilityLabel("Finding related clips…")
+            }
             if model.hasSearch {
                 Button {
                     model.clearSearch()
@@ -228,6 +231,13 @@ struct PinboardTabs: View {
                 model.tab = .history
             }
             .id(StripTab.history)
+            TabChip(title: String(localized: "Suggested"), selected: model.tab == .suggested, pill: pill) {
+                Image(systemName: "sparkles").font(Typography.iconSmall)
+            } action: {
+                model.tab = .suggested
+            }
+            .id(StripTab.suggested)
+            .accessibilityIdentifier("suggested-tab")
             ForEach(model.store.pinboards) { board in
                 TabChip(title: board.name, selected: model.tab == .pinboard(board.id), pill: pill) {
                     Circle().fill(Palette.pinboardColor(board.colorIndex)).frame(width: 9, height: 9)

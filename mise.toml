@@ -44,6 +44,10 @@ bin="$(swift build --show-bin-path)/Pastry"
 "$bin" --snapshot build/snapshots/compact-dark.png --compact --dark
 "$bin" --snapshot build/snapshots/multiple-light.png --multiple
 "$bin" --snapshot build/snapshots/multiple-dark.png --multiple --dark
+"$bin" --snapshot build/snapshots/suggested-light.png --suggested
+"$bin" --snapshot build/snapshots/suggested-dark.png --suggested --dark
+"$bin" --snapshot build/snapshots/suggestion-tip-light.png --suggestion-tip
+"$bin" --snapshot build/snapshots/suggestion-tip-dark.png --suggestion-tip --dark
 "$bin" --settings-snapshot build/snapshots/settings
 '''
 

@@ -1788,6 +1788,110 @@
         }
       }
     },
+    "Apple Intelligence can use text near your cursor to suggest clips on this Mac. Requires Accessibility access.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence kann Text am Cursor für Vorschläge auf diesem Mac nutzen. Erfordert Zugriff auf die Bedienungshilfen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence puede usar el texto junto al cursor para sugerir elementos en este Mac. Requiere permiso de Accesibilidad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence peut utiliser le texte près du curseur pour suggérer des éléments sur ce Mac. L’accès à l’accessibilité est requis."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この Mac の Apple Intelligence がカーソル周辺のテキストから項目を提案します。アクセシビリティの許可が必要です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence가 이 Mac에서 커서 주변의 텍스트를 바탕으로 항목을 추천합니다. 손쉬운 사용 권한이 필요합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Apple Intelligence pode usar o texto perto do cursor para sugerir itens neste Mac. Requer permissão de Acessibilidade."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence может предлагать элементы на этом Mac по тексту у курсора. Нужен доступ к функциям универсального доступа."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 智能可以在此 Mac 上根据光标附近的文本推荐剪贴板内容。需要辅助功能权限。"
+          }
+        }
+      }
+    },
+    "Apple Intelligence is unavailable. Suggested still uses recent clips and pastes in this app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence ist nicht verfügbar. Vorschläge basieren weiterhin auf zuletzt kopierten und hier eingefügten Inhalten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence no está disponible. Las sugerencias siguen usando los elementos recientes y los que pegaste en esta app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence est indisponible. Les suggestions utilisent encore les éléments récents et ceux collés dans cette app."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence は利用できません。最近のコピーとこのアプリでのペーストに基づいて提案します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence를 사용할 수 없습니다. 최근 복사한 항목과 이 앱에 붙여넣은 항목을 바탕으로 추천합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Apple Intelligence está indisponível. As sugestões ainda usam itens recentes e os que você colou neste app."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence недоступен. Рекомендации по-прежнему учитывают недавние копирования и вставки в этом приложении."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 智能不可用。推荐仍会参考最近复制的内容和在此应用中的粘贴记录。"
+          }
+        }
+      }
+    },
     "Apps mark copies with types. Add one to skip every copy that carries it, like `com.apple.is-remote-clipboard` for copies from your iPhone.": {
       "localizations": {
         "de": {
@@ -3296,58 +3400,6 @@
         }
       }
     },
-    "Clips that suit the app you're in come first: ones you've pasted there before, code in editors and terminals, colors in design apps. The newest clip always stays first.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Passende Objekte für die aktuelle App kommen zuerst: bereits dort eingesetzte, Code in Editoren und Terminals, Farben in Design-Apps. Das neueste Objekt bleibt immer vorn."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Primero van los elementos que encajan con la app actual: los que ya pegaste allí, código en editores y terminales, colores en apps de diseño. El más reciente siempre queda primero."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les éléments adaptés à l’app active passent en premier : ceux déjà collés dedans, le code dans les éditeurs et terminaux, les couleurs dans les apps de design. Le plus récent reste toujours en tête."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用中のAppに合ったクリップが先頭に並びます。以前そこでペーストしたもの、エディタやターミナルではコード、デザインAppではカラーなどです。最新のクリップは常に先頭に表示されます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "현재 앱에 맞는 클립이 먼저 나옵니다. 그곳에 붙여넣은 적 있는 항목, 편집기와 터미널의 코드, 디자인 앱의 색상 등입니다. 가장 최근 클립은 항상 맨 앞에 둡니다."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Itens que combinam com o app atual vêm primeiro: os que você já colou lá, código em editores e terminais, cores em apps de design. O item mais recente sempre fica em primeiro."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сначала идут клипы, подходящие к текущему приложению: вставлявшиеся туда ранее, код в редакторах и терминалах, цвета в приложениях для дизайна. Самый новый клип всегда первый."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "适合当前 App 的剪贴项会排在前面：你以前在该 App 中粘贴过的内容、编辑器和终端中的代码、设计类 App 中的颜色。最新的剪贴项始终排在第一位。"
-          }
-        }
-      }
-    },
     "Code": {
       "localizations": {
         "de": {
@@ -3708,6 +3760,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "配置"
+          }
+        }
+      }
+    },
+    "Contextual suggestions": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontextbezogene Vorschläge"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugerencias contextuales"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestions contextuelles"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文脈に応じた提案"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "문맥에 맞는 추천"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugestões contextuais"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Контекстные рекомендации"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上下文推荐"
           }
         }
       }
@@ -4649,6 +4753,58 @@
         }
       }
     },
+    "Enable": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktivieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有効にする"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "활성화"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ativar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включить"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用"
+          }
+        }
+      }
+    },
     "Everything you copy, one keystroke away.": {
       "localizations": {
         "de": {
@@ -5065,6 +5221,58 @@
         }
       }
     },
+    "Finding related clips…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ähnliche Einträge werden gesucht …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando elementos relacionados…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche d’éléments associés…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "関連項目を検索中…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "관련 항목 찾는 중…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando itens relacionados…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поиск похожих элементов…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在查找相关内容…"
+          }
+        }
+      }
+    },
     "Forever": {
       "localizations": {
         "de": {
@@ -5321,6 +5529,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "通用"
+          }
+        }
+      }
+    },
+    "Get smarter suggestions": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intelligentere Vorschläge"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugerencias más inteligentes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des suggestions plus ciblées"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "よりスマートな提案"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "더 스마트한 추천"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugestões mais inteligentes"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Умные рекомендации"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获取更智能的推荐"
           }
         }
       }
@@ -7407,6 +7667,58 @@
         }
       }
     },
+    "No suggestions": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Vorschläge"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay sugerencias"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune suggestion"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "おすすめはありません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "추천 항목 없음"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhuma sugestão"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет рекомендаций"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无推荐"
+          }
+        }
+      }
+    },
     "Not installed": {
       "localizations": {
         "de": {
@@ -7455,6 +7767,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "未安装"
+          }
+        }
+      }
+    },
+    "Not now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt nicht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora no"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus tard"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今はしない"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나중에"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agora não"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не сейчас"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂不"
           }
         }
       }
@@ -7663,6 +8027,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开 %@"
+          }
+        }
+      }
+    },
+    "Open Clipboard to see your history.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unter „Zwischenablage“ findest du deinen Verlauf."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre el portapapeles para ver tu historial."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez le presse-papiers pour voir votre historique."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「クリップボード」を開くと履歴が表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "클립보드를 열어 기록을 확인하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra a área de transferência para ver seu histórico."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте буфер обмена, чтобы увидеть историю."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开剪贴板查看历史记录。"
           }
         }
       }
@@ -10893,6 +11309,58 @@
         }
       }
     },
+    "Semantic search": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semantische Suche"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Búsqueda semántica"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche sémantique"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セマンティック検索"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "의미 기반 검색"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busca semântica"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Семантический поиск"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语义搜索"
+          }
+        }
+      }
+    },
     "Separated by Blank Lines": {
       "localizations": {
         "de": {
@@ -11517,6 +11985,58 @@
         }
       }
     },
+    "Show related clips after exact matches using language models on this Mac.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Sprachmodellen auf diesem Mac ähnliche Einträge nach exakten Treffern anzeigen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar elementos relacionados tras las coincidencias exactas con modelos de lenguaje de este Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les éléments associés après les correspondances exactes grâce aux modèles de langue de ce Mac."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この Mac の言語モデルを使い、完全一致の後に関連する項目を表示します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 Mac의 언어 모델을 사용해 정확히 일치하는 항목 다음에 관련 항목을 표시합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar itens relacionados após as correspondências exatas usando modelos de linguagem deste Mac."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показывать похожие элементы после точных совпадений с помощью языковых моделей на этом Mac."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用此 Mac 上的语言模型，在精确匹配项之后显示相关内容。"
+          }
+        }
+      }
+    },
     "Show Selection": {
       "localizations": {
         "de": {
@@ -11929,58 +12449,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "智能操作"
-          }
-        }
-      }
-    },
-    "Smart ordering": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intelligente Sortierung"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Orden inteligente"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tri intelligent"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "スマートな並べ替え"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "스마트 정렬"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ordem inteligente"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Умная сортировка"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "智能排序"
           }
         }
       }
@@ -12553,6 +13021,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "为日期、地址、电话号码和快递单号建议操作。"
+          }
+        }
+      }
+    },
+    "Suggested": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschläge"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugeridos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestions"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "おすすめ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "추천"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugestões"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рекомендации"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "推荐"
           }
         }
       }
@@ -13541,6 +14061,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "关闭后，选择项目只会拷贝它，需要你自己按 ⌘V 粘贴。"
+          }
+        }
+      }
+    },
+    "When you open Suggested, use Apple Intelligence and nearby text from the active field on this Mac. Requires Accessibility access.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Öffnen der Vorschläge nutzt Apple Intelligence auf diesem Mac den Text um die Einfügemarke im aktiven Feld. Erfordert Zugriff auf die Bedienungshilfen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al abrir Sugeridos, Apple Intelligence usa el texto cercano del campo activo en este Mac. Requiere permiso de Accesibilidad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À l’ouverture des suggestions, Apple Intelligence utilise le texte proche du curseur du champ actif sur ce Mac. L’accès à l’accessibilité est requis."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「おすすめ」を開くと、この Mac の Apple Intelligence が入力欄のカーソル周辺のテキストを使用します。アクセシビリティの許可が必要です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "추천을 열면 이 Mac에서 Apple Intelligence가 활성 입력란의 커서 주변 텍스트를 사용합니다. 손쉬운 사용 권한이 필요합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ao abrir Sugestões, o Apple Intelligence usa o texto próximo ao cursor no campo ativo deste Mac. Requer permissão de Acessibilidade."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При открытии рекомендаций Apple Intelligence на этом Mac анализирует текст рядом с курсором в активном поле. Нужен доступ к универсальному доступу."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开“推荐”时，使用此 Mac 上的 Apple 智能分析当前输入框中光标附近的文本。需要辅助功能权限。"
           }
         }
       }

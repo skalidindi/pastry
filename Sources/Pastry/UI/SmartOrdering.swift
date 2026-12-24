@@ -1,13 +1,8 @@
 import Foundation
 
-/// Labs: moves clips that suit the app you're pasting into toward the front.
-///
-/// The newest clip always stays first, so ⌘1 and Return still paste what you just copied.
-/// Among the next clips, ones you've pasted into this app before come first, then ones whose kind
-/// fits the app (code in editors and terminals, colors in design tools), then ones copied from it.
-/// Ties keep newest-first order.
+/// Keep the order of history intact. Rank a bounded recent pool only on the Suggested tab.
 enum SmartOrdering {
-    /// Only the most recent clips are reordered, so old ones don't jump ahead of today's.
+    static let displayCount = 5
     static let window = 50
 
     static let codeApps: Set<String> = [
@@ -32,26 +27,38 @@ enum SmartOrdering {
         return score
     }
 
-    static func order(_ clips: [Clip], app: String?) -> [Clip] {
-        guard let app, clips.count > 2 else { return clips }
-        let head = clips.prefix(window)
-        let rest = clips.dropFirst(window)
-        // Spelled out step by step: one long chained expression took the compiler seconds to type-check.
-        struct Ranked {
-            let offset: Int
-            let score: Int
-            let clip: Clip
-        }
-        var ranked: [Ranked] = []
-        for (offset, clip) in head.dropFirst().enumerated() {
-            ranked.append(Ranked(offset: offset, score: score(clip, app: app), clip: clip))
-        }
-        ranked.sort { lhs, rhs in
-            if lhs.score != rhs.score { return lhs.score > rhs.score }
-            return lhs.offset < rhs.offset
-        }
-        let reordered: [Clip] = ranked.map(\.clip)
-        let tail: [Clip] = Array(rest)
-        return [clips[0]] + reordered + tail
+    static func candidates(_ clips: [Clip], app: String?, ignored: Set<String>) -> [Clip] {
+        if let app, ignored.contains(app) { return [] }
+        return clips.prefix(window).enumerated().compactMap { offset, clip -> (Int, Int, Clip)? in
+            guard eligible(clip, ignored: ignored) else { return nil }
+            return (app.map { score(clip, app: $0) } ?? 0, offset, clip)
+        }.sorted { lhs, rhs in
+            lhs.0 == rhs.0 ? lhs.1 < rhs.1 : lhs.0 > rhs.0
+        }.prefix(20).map(\.2)
+    }
+
+    static func eligible(_ clip: Clip, ignored: Set<String>) -> Bool {
+        if (clip.text?.utf8.count ?? 0) > 64_000 || (clip.recognizedText?.utf8.count ?? 0) > 64_000 { return false }
+        if clip.expiresAt != nil || clip.sensitiveImage == true { return false }
+        if let source = clip.sourceBundleID, ignored.contains(source) { return false }
+        if clip.kind == .image && clip.recognizedText == nil { return false }
+        let fields = [
+            clip.text, clip.recognizedText, clip.customTitle, clip.linkTitle, clip.keyword, clip.sourceURL,
+            clip.sourceAppName,
+        ]
+        return !fields.compactMap { $0 }.contains(where: CapturePolicy.containsSecret)
+            && !(clip.filePaths ?? []).contains(where: CapturePolicy.containsSecret)
+            && !(clip.text.map(PasswordDetector.looksLikePassword) ?? false)
+    }
+
+    static func summary(_ clip: Clip) -> String {
+        let values = [clip.customTitle, clip.linkTitle, clip.text, clip.recognizedText, clip.keyword]
+        return values.compactMap { $0.map { String($0.prefix(240)) } }.joined(separator: " ")
+    }
+
+    static func prioritizing(_ choices: [Int], in ids: [UUID]) -> [UUID] {
+        var seen = Set<UUID>()
+        let selected = choices.compactMap { ids.indices.contains($0) ? ids[$0] : nil }
+        return (selected + ids).filter { seen.insert($0).inserted }
     }
 }

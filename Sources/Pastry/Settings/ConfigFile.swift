@@ -26,7 +26,8 @@ struct PastryConfig: Equatable {
     var forgetQuickly: [String] = []
     var forgetAfter = ExpireAfter.fiveMinutes
     var skipLikelyPasswords = false
-    var smartOrdering = false
+    var contextualSuggestions = false
+    var semanticSearch = true
     var cleanLinks = false
     var optimizeImages = false
 
@@ -57,6 +58,8 @@ struct PastryConfig: Equatable {
 
             [pasting]
             smart_actions = \(smartActions)
+            contextual_suggestions = \(contextualSuggestions)
+            semantic_search = \(semanticSearch)
             # Paste into the front app. When false, Pastry copies and you press cmd-V.
             paste_directly = \(pasteDirectly)
             # Shift-Return does the opposite.
@@ -93,7 +96,6 @@ struct PastryConfig: Equatable {
             forget_after = \(TOML.quote(Self.forgetAfterNames[forgetAfter] ?? "5m"))
 
             [labs]
-            smart_ordering = \(smartOrdering)
             clean_links = \(cleanLinks)
             # Save stored images as HEIC, which is smaller. Existing images are converted too.
             optimize_images = \(optimizeImages)
@@ -188,7 +190,9 @@ struct PastryConfig: Equatable {
                 }
             case "labs.skip_likely_passwords":
                 if !hasPasswordSetting { bool { config.skipLikelyPasswords = $0 } }
-            case "labs.smart_ordering": bool { config.smartOrdering = $0 }
+            case "labs.smart_ordering": break  // Retired. Never treat old ordering preferences as consent to read text.
+            case "pasting.contextual_suggestions": bool { config.contextualSuggestions = $0 }
+            case "pasting.semantic_search": bool { config.semanticSearch = $0 }
             case "labs.clean_links": bool { config.cleanLinks = $0 }
             case "labs.optimize_images": bool { config.optimizeImages = $0 }
             default: warn("Unknown setting \(entry.key).")
@@ -212,7 +216,8 @@ extension Preferences {
             skipSecrets: skipSecrets, clearSecrets: clearSecrets, hideFromScreenSharing: hideFromScreenSharing,
             forgetQuickly: expiringBundleIDs,
             forgetAfter: expireAfter,
-            skipLikelyPasswords: skipLikelyPasswords, smartOrdering: smartOrdering, cleanLinks: cleanLinks,
+            skipLikelyPasswords: skipLikelyPasswords, contextualSuggestions: contextualSuggestions,
+            semanticSearch: semanticSearch, cleanLinks: cleanLinks,
             optimizeImages: optimizeImages)
     }
 
@@ -243,7 +248,8 @@ extension Preferences {
         set(\.expiringBundleIDs, c.forgetQuickly)
         set(\.expireAfter, c.forgetAfter)
         set(\.skipLikelyPasswords, c.skipLikelyPasswords)
-        set(\.smartOrdering, c.smartOrdering)
+        set(\.contextualSuggestions, c.contextualSuggestions)
+        set(\.semanticSearch, c.semanticSearch)
         set(\.cleanLinks, c.cleanLinks)
         set(\.optimizeImages, c.optimizeImages)
     }

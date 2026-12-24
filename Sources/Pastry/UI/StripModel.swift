@@ -1,3 +1,4 @@
+import Carbon
 import Combine
 import SwiftUI
 
@@ -49,7 +50,7 @@ enum SearchToken: Hashable, Identifiable {
 }
 
 enum StripTab: Hashable {
-    case history
+    case history, suggested
     case pinboard(UUID)
 }
 
@@ -83,30 +84,61 @@ final class StripModel: ObservableObject {
         didSet {
             guard query != oldValue else { return }
             suggestionIndex = nil
+            refreshMatches()
             // Typing a snippet keyword selects that snippet so Return pastes it.
             let q = query.trimmingCharacters(in: .whitespaces).lowercased()
             normalizeSelection(resetToFirst: !q.isEmpty && results.first?.keyword == q)
         }
     }
-    @Published var tokens: [SearchToken] = [] { didSet { normalizeSelection() } }
-    @Published var tab: StripTab = .history { didSet { normalizeSelection(resetToFirst: true) } }
+    @Published var tokens: [SearchToken] = [] {
+        didSet {
+            refreshMatches()
+            normalizeSelection()
+        }
+    }
+    @Published var tab: StripTab = .history {
+        didSet {
+            refreshMatches()
+            normalizeSelection(resetToFirst: true)
+        }
+    }
     /// Selected clip ids in selection order. The last one is the cursor.
     @Published var selection: [UUID] = []
-    @Published var showNumbers = false
+    @Published var showNumbers = false { didSet { if showNumbers { freezeRanking() } } }
     /// The card under the pointer, independent of keyboard selection.
-    @Published var hovered: UUID?
+    @Published var hovered: UUID? { didSet { if hovered != nil { freezeRanking() } } }
     /// Smaller cards. Set from Settings each time the strip opens.
     @Published var compact = false
     @Published var position: StripPosition = .bottom
     @Published var suggestionIndex: Int?
     @Published var now = Date()
     @Published var focusRequest = 0
-    @Published var editor: EditorState?
+    @Published var editor: EditorState? { didSet { if editor != nil { freezeRanking() } } }
     @Published var targetAppName = "App"
     /// Bundle id of the app the strip will paste into.
     @Published var targetBundleID: String?
-    /// Labs: put clips that suit the target app first. Set from Settings each time the strip opens.
-    @Published var smartOrdering = false
+    var targetPID: pid_t?
+    var contextualSuggestions = false
+    var claimSuggestionTip: () -> Bool = { false }
+    var enableContextualSuggestions: () -> Void = {}
+    @Published private(set) var showsSuggestionTip = false
+
+    func respondToSuggestionTip(enable: Bool) {
+        guard showsSuggestionTip else { return }
+        showsSuggestionTip = false
+        guard enable else { return }
+        enableContextualSuggestions()
+        contextualSuggestions = true
+        if selection.count <= 1 && selection.first == suggestedIDs.first { refreshMatches() }
+    }
+
+    var semanticSearch = false
+    var excludedApps = Set<String>()
+    private var searchIndex = SemanticSearch()
+    @Published private(set) var findingRelated = false
+    private var ranking: Task<Void, Never>?
+    @Published private var suggestedIDs: [UUID] = []
+    @Published private var relatedIDs: [UUID] = []
     @Published var isCapturePaused = false
 
     let sharing = ShareController()
@@ -124,6 +156,7 @@ final class StripModel: ObservableObject {
     }
 
     func prepareForShow(targetApp: String?) {
+        if tab == .suggested { tab = .history }
         now = Date()
         targetAppName = targetApp ?? "App"
         query = ""
@@ -138,21 +171,33 @@ final class StripModel: ObservableObject {
 
     var hasSearch: Bool { !query.isEmpty || !tokens.isEmpty }
 
+    private func filtered(_ clip: Clip) -> Bool {
+        if case .pinboard(let id) = tab, !clip.pins.contains(id) { return false }
+        for token in tokens {
+            switch token {
+            case .kind(let k): if clip.kind != k { return false }
+            case .app(let b): if clip.sourceBundleID != b { return false }
+            case .date(let d): if !d.contains(clip.date, now: now) { return false }
+            }
+        }
+        return true
+    }
+
     var results: [Clip] {
         let q = query.trimmingCharacters(in: .whitespaces).lowercased()
-        let matches = store.clips.filter { clip in
-            if case .pinboard(let id) = tab, !clip.pins.contains(id) { return false }
-            for token in tokens {
-                switch token {
-                case .kind(let k): if clip.kind != k { return false }
-                case .app(let b): if clip.sourceBundleID != b { return false }
-                case .date(let d): if !d.contains(clip.date, now: now) { return false }
-                }
+        if tab == .suggested {
+            let suggestions = suggestedIDs.compactMap { store.clip($0) }.filter {
+                filtered($0) && (q.isEmpty || $0.searchableText.lowercased().contains(q))
+                    && SmartOrdering.eligible($0, ignored: excludedApps)
             }
-            return q.isEmpty || clip.searchableText.lowercased().contains(q)
+            return Array(suggestions.prefix(SmartOrdering.displayCount))
         }
-        if q.isEmpty, tokens.isEmpty, tab == .history, smartOrdering {
-            return SmartOrdering.order(matches, app: targetBundleID)
+        var matches = store.clips.filter { filtered($0) && (q.isEmpty || $0.searchableText.lowercased().contains(q)) }
+        if !relatedIDs.isEmpty {
+            let literal = Set(matches.map(\.id))
+            matches += relatedIDs.compactMap { store.clip($0) }.filter {
+                !literal.contains($0.id) && filtered($0) && SmartOrdering.eligible($0, ignored: excludedApps)
+            }
         }
         // A snippet whose keyword is exactly the query goes first, so Return pastes it.
         guard !q.isEmpty, let i = matches.firstIndex(where: { $0.keyword == q }), i > 0 else { return matches }
@@ -222,6 +267,82 @@ final class StripModel: ObservableObject {
         tokens = []
     }
 
+    func freezeRanking() {
+        ranking?.cancel()
+        ranking = nil
+        findingRelated = false
+    }
+
+    func endSession() {
+        freezeRanking()
+        showsSuggestionTip = false
+        searchIndex = SemanticSearch()
+        targetPID = nil
+        relatedIDs = []
+        suggestedIDs = []
+    }
+
+    private func refreshMatches() {
+        freezeRanking()
+        relatedIDs = []
+        suggestedIDs = []
+        if tab != .suggested || hasSearch { showsSuggestionTip = false }
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        if tab == .suggested {
+            guard targetPID == nil || !IsSecureEventInputEnabled() else { return }
+            let pool = SmartOrdering.candidates(store.clips, app: targetBundleID, ignored: excludedApps)
+            suggestedIDs = pool.map(\.id)
+            guard !hasSearch, !pool.isEmpty else { return }
+            if !contextualSuggestions {
+                if !showsSuggestionTip { showsSuggestionTip = claimSuggestionTip() }
+                return
+            }
+            guard let pid = targetPID else { return }
+            let summaries = pool.map { $0.kind.rawValue + " " + String(SmartOrdering.summary($0).prefix(96)) }
+            ranking = Task { [weak self] in
+                guard !Task.isCancelled, NSWorkspace.shared.frontmostApplication?.processIdentifier == pid else {
+                    return
+                }
+                let field = await ContextualSuggestions.field(pid: pid)
+                guard !Task.isCancelled, NSWorkspace.shared.frontmostApplication?.processIdentifier == pid else {
+                    return
+                }
+                if case .secure = field {
+                    self?.suggestedIDs = []
+                    self?.normalizeSelection()
+                    return
+                }
+                guard case .text(let context) = field, summaries.count > 1, !IsSecureEventInputEnabled() else { return }
+                let choices = await ContextualSuggestions.choices(context: context, summaries: summaries)
+                guard !Task.isCancelled, let self, !self.sharing.active, !choices.isEmpty,
+                    NSWorkspace.shared.frontmostApplication?.processIdentifier == pid, !IsSecureEventInputEnabled()
+                else { return }
+                self.suggestedIDs = SmartOrdering.prioritizing(choices, in: self.suggestedIDs)
+                self.normalizeSelection(resetToFirst: true)
+            }
+        } else if semanticSearch, (4...160).contains(q.count), !IsSecureEventInputEnabled() {
+            if let targetBundleID, excludedApps.contains(targetBundleID) { return }
+            let excluded = excludedApps
+            let index = searchIndex
+            findingRelated = true
+            ranking = Task { [weak self] in
+                do { try await Task.sleep(for: .milliseconds(250)) } catch { return }
+                guard let pool = self?.searchPool(query: q) else { return }
+                await index.related(to: q, in: pool, ignored: excluded) { [weak self] ids in
+                    guard !Task.isCancelled, let self, !self.sharing.active else { return }
+                    self.relatedIDs = ids
+                    self.normalizeSelection()
+                }
+                if !Task.isCancelled { self?.findingRelated = false }
+            }
+        }
+    }
+
+    private func searchPool(query: String) -> [Clip] {
+        let lower = query.lowercased()
+        return store.clips.filter { filtered($0) && !$0.searchableText.lowercased().contains(lower) }
+    }
+
     // MARK: Selection
 
     func normalizeSelection(resetToFirst: Bool = false) {
@@ -244,6 +365,7 @@ final class StripModel: ObservableObject {
     }
 
     func select(_ id: UUID, extend: Bool = false, toggle: Bool = false) {
+        freezeRanking()
         if toggle {
             if let i = selection.firstIndex(of: id), selection.count > 1 {
                 selection.remove(at: i)
@@ -277,12 +399,13 @@ final class StripModel: ObservableObject {
     }
 
     func selectAll() {
+        freezeRanking()
         selection = results.map(\.id)
     }
 
     // MARK: Tabs
 
-    var tabs: [StripTab] { [.history] + store.pinboards.map { .pinboard($0.id) } }
+    var tabs: [StripTab] { [.history, .suggested] + store.pinboards.map { .pinboard($0.id) } }
 
     func switchTab(_ delta: Int) {
         let all = tabs

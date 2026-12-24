@@ -32,6 +32,12 @@ final class PanelController: NSObject, NSWindowDelegate {
         let host = StripHostingView(rootView: StripView(model: model))
         panel.contentView = Self.glass(around: host)
         panel.delegate = self
+        if store.persists {
+            model.claimSuggestionTip = { [prefs] in
+                prefs.claimSuggestionTip(available: ContextualSuggestions.available)
+            }
+            model.enableContextualSuggestions = { [prefs] in prefs.chooseContextualSuggestions(true) }
+        }
         model.sharing.panel = panel
         model.sharing.onShared = { [weak self] in self?.hide() }
 
@@ -92,13 +98,17 @@ final class PanelController: NSObject, NSWindowDelegate {
         else { return }
         model.compact = prefs.compactStrip
         panel.sharingType = prefs.hideFromScreenSharing ? .none : .readOnly
-        model.smartOrdering = prefs.smartOrdering
-        model.targetBundleID = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
+        let target = NSWorkspace.shared.frontmostApplication
+        model.targetBundleID = target?.bundleIdentifier
+        model.targetPID = target?.processIdentifier
+        model.contextualSuggestions = prefs.contextualSuggestions
+        model.semanticSearch = prefs.semanticSearch
+        model.excludedApps = Set(prefs.ignoredBundleIDs + prefs.expiringBundleIDs)
         model.position = prefs.stripPosition
         let frame = StripLayout.frame(
             position: model.position, height: StripLayout.panelHeight(compact: model.compact),
             screen: screen.frame, visible: screen.visibleFrame)
-        model.prepareForShow(targetApp: NSWorkspace.shared.frontmostApplication?.localizedName)
+        model.prepareForShow(targetApp: target?.localizedName)
         presentation += 1
         isShown = true
         panel.ignoresMouseEvents = false
@@ -126,6 +136,7 @@ final class PanelController: NSObject, NSWindowDelegate {
     func hide(animated: Bool = true, completion: (@MainActor () -> Void)? = nil) {
         guard isShown else { return }
         isShown = false
+        model.endSession()
         model.sharing.dismiss()
         removeKeyMonitor()
         if QLPreviewPanel.sharedPreviewPanelExists(), QLPreviewPanel.shared().isVisible {

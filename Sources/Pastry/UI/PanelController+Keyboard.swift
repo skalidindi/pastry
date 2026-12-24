@@ -40,6 +40,7 @@ extension PanelController {
         let cmd = flags.contains(.command)
         let shift = flags.contains(.shift)
         let searchEmpty = model.query.isEmpty
+        if event.keyCode == 49 || event.keyCode == 36 || event.keyCode == 76 { model.freezeRanking() }
 
         switch event.keyCode {
         case 53:  // Escape

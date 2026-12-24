@@ -15,7 +15,7 @@ enum Snapshot {
         case search
         /// History with compact cards.
         case compact
-        case multiple
+        case multiple, suggested, suggestionTip
     }
 
     static func run(arguments: [String]) {
@@ -28,7 +28,11 @@ enum Snapshot {
             arguments.contains("--multiple")
             ? .multiple
             : arguments.contains("--search") ? .search : arguments.contains("--compact") ? .compact : .history
-        guard let image = render(scene, dark: arguments.contains("--dark")),
+        guard
+            let image = render(
+                arguments.contains("--suggestion-tip")
+                    ? .suggestionTip : arguments.contains("--suggested") ? .suggested : scene,
+                dark: arguments.contains("--dark")),
             let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])
         else {
             print("snapshot: render failed")
@@ -45,11 +49,15 @@ enum Snapshot {
     static func render(_ scene: Scene, dark: Bool) -> CGImage? {
         let store = SampleData.makeStore()
         let model = StripModel(store: store)
-        model.prepareForShow(targetApp: "Mail")
+        model.prepareForShow(targetApp: scene == .suggested || scene == .suggestionTip ? "Xcode" : "Mail")
         switch scene {
         case .search:
             model.tokens = [.kind(.link)]
             model.query = "L"
+        case .suggested, .suggestionTip:
+            model.claimSuggestionTip = { scene == .suggestionTip }
+            model.targetBundleID = "com.apple.dt.Xcode"
+            model.tab = .suggested
         case .multiple:
             model.selection = store.clips.dropFirst().prefix(2).map(\.id)
         case .history, .compact:

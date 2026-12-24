@@ -91,7 +91,7 @@ final class Preferences: ObservableObject {
 
     static let itemLimits = [200, 500, 1000, 2000, 5000]
 
-    private let defaults = UserDefaults.standard
+    private let defaults: UserDefaults
 
     @Published var openShortcut: KeyCombo {
         didSet { defaults.set(try? JSONEncoder().encode(openShortcut), forKey: Key.openShortcut) }
@@ -160,9 +160,27 @@ final class Preferences: ObservableObject {
         didSet { defaults.set(allowHistoryAccess, forKey: Key.allowHistoryAccess) }
     }
 
-    /// Labs: clips that suit the app you're in come first.
-    @Published var smartOrdering: Bool {
-        didSet { defaults.set(smartOrdering, forKey: Key.smartOrdering) }
+    @Published var contextualSuggestions: Bool {
+        didSet { defaults.set(contextualSuggestions, forKey: Key.contextualSuggestions) }
+    }
+
+    /// Like the setup tour, this is per-Mac presentation state. An explicit choice in Settings
+    /// or the tour already writes the preference, even if the user turned it back off.
+    func claimSuggestionTip(available: @autoclosure () -> Bool) -> Bool {
+        guard defaults.object(forKey: Key.contextualSuggestions) == nil,
+            !defaults.bool(forKey: Key.suggestionTipSeen), available()
+        else { return false }
+        defaults.set(true, forKey: Key.suggestionTipSeen)
+        return true
+    }
+
+    func chooseContextualSuggestions(_ enabled: Bool) {
+        contextualSuggestions = enabled
+        if enabled && !PasteService.isTrusted { PasteService.requestTrust() }
+    }
+
+    @Published var semanticSearch: Bool {
+        didSet { defaults.set(semanticSearch, forKey: Key.semanticSearch) }
     }
 
     /// Screen edge the strip slides in from.
@@ -237,7 +255,9 @@ final class Preferences: ObservableObject {
         static let cleanLinks = "labs.cleanLinks"
         static let optimizeImages = "labs.optimizeImages"
         static let stripPosition = "stripPosition"
-        static let smartOrdering = "labs.smartOrdering"
+        static let contextualSuggestions = "contextualSuggestions"
+        static let suggestionTipSeen = "suggestionTipSeen"
+        static let semanticSearch = "semanticSearch"
         static let allowHistoryAccess = "allowHistoryAccess"
         static let saveSourcePages = "saveSourcePages"
         static let expiring = "expiringBundleIDs"
@@ -245,7 +265,8 @@ final class Preferences: ObservableObject {
         static let compactStrip = "compactStrip"
     }
 
-    private init() {
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
         hasCompletedOnboarding = defaults.bool(forKey: Key.onboarded)
         storagePath = defaults.string(forKey: Key.storagePath) ?? ""
         animations = defaults.object(forKey: Key.animations) as? Bool ?? true
@@ -270,7 +291,8 @@ final class Preferences: ObservableObject {
         optimizeImages = defaults.bool(forKey: Key.optimizeImages)
         stripPosition = defaults.string(forKey: Key.stripPosition).flatMap(StripPosition.init(rawValue:)) ?? .bottom
         compactStrip = defaults.bool(forKey: Key.compactStrip)
-        smartOrdering = defaults.bool(forKey: Key.smartOrdering)
+        contextualSuggestions = defaults.bool(forKey: Key.contextualSuggestions)
+        semanticSearch = defaults.object(forKey: Key.semanticSearch) as? Bool ?? true
         allowHistoryAccess = defaults.bool(forKey: Key.allowHistoryAccess)
         saveSourcePages = defaults.object(forKey: Key.saveSourcePages) as? Bool ?? true
         expiringBundleIDs = defaults.stringArray(forKey: Key.expiring) ?? []

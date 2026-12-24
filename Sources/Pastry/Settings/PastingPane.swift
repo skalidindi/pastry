@@ -28,16 +28,36 @@ struct PastingPane: View {
             ) {
                 SettingsToggle(isOn: $prefs.smartActions)
             }
+        }
+        SettingsSection("Suggested") {
+            ContextualSuggestionsRow(prefs: prefs, available: ContextualSuggestions.available)
             SettingsRow(
-                "Smart ordering", icon: "arrow.up.arrow.down",
-                subtitle:
-                    "Clips that suit the app you're in come first: ones you've pasted there before, code in editors and terminals, colors in design apps. The newest clip always stays first."
+                "Semantic search", icon: "magnifyingglass",
+                subtitle: "Show related clips after exact matches using language models on this Mac."
             ) {
-                SettingsToggle(isOn: $prefs.smartOrdering)
+                SettingsToggle(isOn: $prefs.semanticSearch)
             }
         }
         SettingsSection("Permissions") {
             AccessibilityRow()
+        }
+    }
+}
+
+struct ContextualSuggestionsRow: View {
+    @ObservedObject var prefs: Preferences
+    let available: Bool
+
+    var body: some View {
+        SettingsRow(
+            "Contextual suggestions", icon: "sparkles",
+            subtitle: available
+                ? "When you open Suggested, use Apple Intelligence and nearby text from the active field on this Mac. Requires Accessibility access."
+                : "Apple Intelligence is unavailable. Suggested still uses recent clips and pastes in this app."
+        ) {
+            SettingsToggle(isOn: Binding(get: { prefs.contextualSuggestions }, set: prefs.chooseContextualSuggestions))
+                .disabled(!available && !prefs.contextualSuggestions)
+                .accessibilityLabel("Contextual suggestions")
         }
     }
 }

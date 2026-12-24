@@ -55,6 +55,7 @@ struct StripView: View {
             EmptyState(model: model)
         } else if snapshotMode {
             HStack(spacing: Metrics.cardSpacing * StripLayout.cardScale(compact: model.compact)) {
+                if model.showsSuggestionTip { SuggestionTip(model: model) }
                 ForEach(Array(results.prefix(6).enumerated()), id: \.element.id) { i, clip in card(clip, index: i) }
             }
             .padding(.horizontal, 28)
@@ -63,6 +64,12 @@ struct StripView: View {
             ScrollViewReader { proxy in
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(spacing: 0) {
+                        if model.showsSuggestionTip {
+                            SuggestionTip(model: model)
+                                .padding(
+                                    .horizontal, Metrics.cardSpacing * StripLayout.cardScale(compact: model.compact) / 2
+                                )
+                        }
                         ForEach(Array(results.enumerated()), id: \.element.id) { i, clip in
                             card(clip, index: i)
                                 .padding(
@@ -163,5 +170,41 @@ struct StripView: View {
         } preview: {
             DragPreview(clip: clip, store: model.store, now: model.now)
         }
+    }
+}
+
+/// A first-visit invitation beside the clips. It never takes a clipboard selection or a number shortcut.
+private struct SuggestionTip: View {
+    @ObservedObject var model: StripModel
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.s) {
+            HStack(spacing: Space.s) {
+                Image(systemName: "sparkles")
+                    .font(Typography.iconLarge)
+                    .foregroundStyle(Palette.caramel(scheme))
+                Text("Get smarter suggestions").font(Typography.title)
+            }
+            Text(
+                "Apple Intelligence can use text near your cursor to suggest clips on this Mac. Requires Accessibility access."
+            )
+            .font(model.compact ? Typography.subtitle : Typography.body)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: Space.xs)
+            HStack(spacing: Space.s) {
+                Button("Not now") { model.respondToSuggestionTip(enable: false) }
+                    .buttonStyle(PillButtonStyle(prominent: false))
+                Button("Enable") { model.respondToSuggestionTip(enable: true) }
+                    .buttonStyle(PillButtonStyle(prominent: true))
+            }
+        }
+        .padding(model.compact ? Space.m : Space.xl)
+        .frame(
+            width: model.compact ? 332 : 288,
+            height: Metrics.cardHeight * StripLayout.cardScale(compact: model.compact), alignment: .leading
+        )
+        .cardSurface(radius: Radius.panel)
     }
 }

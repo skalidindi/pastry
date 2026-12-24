@@ -7,8 +7,12 @@ struct EmptyState: View {
 
     var body: some View {
         let (icon, title, subtitle): (String, LocalizedStringKey, LocalizedStringKey) =
-            if model.hasSearch {
+            if model.findingRelated {
+                ("magnifyingglass", "Finding related clips…", "")
+            } else if model.hasSearch {
                 ("magnifyingglass", "No matches", "Try other words, or remove a filter.")
+            } else if model.tab == .suggested {
+                ("sparkles", "No suggestions", "Open Clipboard to see your history.")
             } else if case .pinboard = model.tab {
                 (
                     "square.stack.3d.up", "This shelf is empty",

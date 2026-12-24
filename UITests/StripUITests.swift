@@ -27,6 +27,18 @@ final class StripUITests: XCTestCase {
         XCTAssertGreaterThanOrEqual(cards.count, 5)
     }
 
+    func testSuggestedAndBack() {
+        let suggested = app.buttons["suggested-tab"]
+        XCTAssertTrue(suggested.waitForExistence(timeout: 5))
+        suggested.click()
+        XCTAssertTrue(suggested.isSelected)
+        XCTAssertTrue(cards.firstMatch.waitForExistence(timeout: 2))
+        XCTAssertLessThanOrEqual(cards.count, 5)
+        app.typeKey(.leftArrow, modifierFlags: .command)
+        XCTAssertFalse(suggested.isSelected)
+        XCTAssertGreaterThanOrEqual(cards.count, 5)
+    }
+
     func testTypingFiltersCards() {
         let search = app.textFields["search-field"]
         XCTAssertTrue(search.waitForExistence(timeout: 5))

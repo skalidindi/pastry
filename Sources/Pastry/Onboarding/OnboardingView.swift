@@ -237,6 +237,9 @@ private struct ShortcutPage: View {
                     SettingsToggle(isOn: launchAtLogin).disabled(!LaunchAtLogin.isAvailable)
                 }
                 .id(refresh.value)
+                if ContextualSuggestions.available {
+                    ContextualSuggestionsRow(prefs: prefs, available: true)
+                }
             }
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: 520)

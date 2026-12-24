@@ -61,7 +61,8 @@ struct ConfigFileTests {
         config.neverSave = ["com.a", "com.b \"quoted\""]
         config.forgetQuickly = []
         config.forgetAfter = .oneHour
-        config.smartOrdering = true
+        config.contextualSuggestions = true
+        config.semanticSearch = false
         config.smartActions = false
         config.optimizeImages = true
         config.animations = false
@@ -74,6 +75,11 @@ struct ConfigFileTests {
         let (read, warnings) = try PastryConfig.read(config.toml(), base: PastryConfig())
         #expect(warnings.isEmpty)
         #expect(read == config)
+    }
+
+    @Test func legacyOrderingDoesNotGrantContextAccess() throws {
+        let config = try PastryConfig.read("[labs]\nsmart_ordering = true", base: PastryConfig()).config
+        #expect(!config.contextualSuggestions)
     }
 
     @Test func passwordFilterMigratesToPrivacy() throws {
@@ -154,10 +160,10 @@ struct ConfigSyncTests {
         #expect(try String(contentsOf: url, encoding: .utf8).contains("compact_cards = \(!saved.compactCards)"))
 
         // An edit to the file changes Settings, and its comments survive.
-        let edited = "# mine\n[labs]\nsmart_ordering = \(!saved.smartOrdering)\n"
+        let edited = "# mine\n[pasting]\ncontextual_suggestions = \(!saved.contextualSuggestions)\n"
         try edited.write(to: url, atomically: true, encoding: .utf8)
         sync.fileChanged()
-        #expect(prefs.smartOrdering == !saved.smartOrdering)
+        #expect(prefs.contextualSuggestions == !saved.contextualSuggestions)
         #expect(sync.problem == nil)
         sync.settingsChanged()
         #expect(try String(contentsOf: url, encoding: .utf8) == edited)
@@ -165,7 +171,7 @@ struct ConfigSyncTests {
         // A broken file keeps the last good values and explains why.
         try "[labs\nsmart_ordering = true".write(to: url, atomically: true, encoding: .utf8)
         sync.fileChanged()
-        #expect(prefs.smartOrdering == !saved.smartOrdering)
+        #expect(prefs.contextualSuggestions == !saved.contextualSuggestions)
         #expect(sync.problem?.hasPrefix("Line 1:") == true)
     }
 
@@ -195,9 +201,9 @@ struct ConfigSyncTests {
         // And in place again, after the replace.
         let again = try FileHandle(forWritingTo: url)
         try again.seekToEnd()
-        try again.write(contentsOf: Data("[labs]\nsmart_ordering = \(!saved.smartOrdering)\n".utf8))
+        try again.write(contentsOf: Data("[pasting]\ncontextual_suggestions = \(!saved.contextualSuggestions)\n".utf8))
         try again.close()
         try await Task.sleep(for: .milliseconds(600))
-        #expect(prefs.smartOrdering == !saved.smartOrdering)
+        #expect(prefs.contextualSuggestions == !saved.contextualSuggestions)
     }
 }

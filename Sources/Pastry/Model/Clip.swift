@@ -55,7 +55,7 @@ struct Clip: Identifiable, Codable, Hashable {
     /// Name the user gave the clip with Rename.
     var customTitle: String?
     var pinboardIDs: [UUID]?
-    /// Apps this clip was pasted into from Pastry, most recent last. Used by smart ordering.
+    /// Apps this clip was pasted into from Pastry, most recent last. Used by the Suggested tab.
     var pastedInto: [String]?
     /// The web page a text or image copy came from, when the browser said.
     var sourceURL: String?
