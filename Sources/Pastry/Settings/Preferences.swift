@@ -120,6 +120,21 @@ final class Preferences: ObservableObject {
     @Published var plainTextByDefault: Bool {
         didSet { defaults.set(plainTextByDefault, forKey: Key.plainText) }
     }
+    /// Apps that always get plain text, whatever `plainTextByDefault` says. Good for terminals and code editors.
+    @Published var plainTextBundleIDs: [String] {
+        didSet { defaults.set(plainTextBundleIDs, forKey: Key.plainTextApps) }
+    }
+    /// Apps that always keep formatting. Good for word processors and mail when plain text is the default.
+    @Published var formattedBundleIDs: [String] {
+        didSet { defaults.set(formattedBundleIDs, forKey: Key.formattedApps) }
+    }
+
+    /// What Return does for `app`: its own rule if it has one, otherwise `plainTextByDefault`.
+    func plainByDefault(for app: String?) -> Bool {
+        PasteService.defaultIsPlain(
+            app: app, plainApps: plainTextBundleIDs, formattedApps: formattedBundleIDs,
+            plainByDefault: plainTextByDefault)
+    }
 
     @Published var skipSecrets: Bool {
         didSet { defaults.set(skipSecrets, forKey: Key.skipSecrets) }
@@ -249,6 +264,8 @@ final class Preferences: ObservableObject {
         static let pasteDirectly = "pasteDirectly"
         static let smartActions = "smartActions"
         static let plainText = "plainTextByDefault"
+        static let plainTextApps = "plainTextBundleIDs"
+        static let formattedApps = "formattedBundleIDs"
         static let skipSecrets = "skipSecrets"
         // Preserve preferences saved before this setting moved to Privacy.
         static let skipPasswords = "labs.skipLikelyPasswords"
@@ -285,6 +302,8 @@ final class Preferences: ObservableObject {
         pasteDirectly = defaults.object(forKey: Key.pasteDirectly) as? Bool ?? true
         smartActions = defaults.object(forKey: Key.smartActions) as? Bool ?? true
         plainTextByDefault = defaults.bool(forKey: Key.plainText)
+        plainTextBundleIDs = defaults.stringArray(forKey: Key.plainTextApps) ?? []
+        formattedBundleIDs = defaults.stringArray(forKey: Key.formattedApps) ?? []
         skipSecrets = defaults.object(forKey: Key.skipSecrets) as? Bool ?? true
         skipLikelyPasswords = defaults.bool(forKey: Key.skipPasswords)
         cleanLinks = defaults.bool(forKey: Key.cleanLinks)

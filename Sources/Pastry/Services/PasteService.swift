@@ -10,6 +10,17 @@ enum PasteService {
         alternate != plainByDefault
     }
 
+    /// The default for one app: its own rule wins, and "always plain" beats "always formatted" if an app is on both
+    /// lists. Apps on neither list, and pastes with no known target app, use the global setting.
+    nonisolated static func defaultIsPlain(
+        app: String?, plainApps: [String], formattedApps: [String], plainByDefault: Bool
+    ) -> Bool {
+        guard let app else { return plainByDefault }
+        if plainApps.contains(app) { return true }
+        if formattedApps.contains(app) { return false }
+        return plainByDefault
+    }
+
     static func write(_ clips: [Clip], plain: Bool, store: ClipStore, to pb: NSPasteboard = .general) {
         pb.clearContents()
         guard let first = clips.first else { return }

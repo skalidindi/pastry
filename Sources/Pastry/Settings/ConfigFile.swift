@@ -11,6 +11,8 @@ struct PastryConfig: Equatable {
     var compactCards = false
     var pasteDirectly = true
     var plainTextByDefault = false
+    var plainTextApps: [String] = []
+    var formattedApps: [String] = []
     var smartActions = true
     var keepFor = Retention.month
     var keepImagesFor = Retention.forever
@@ -64,6 +66,10 @@ struct PastryConfig: Equatable {
             paste_directly = \(pasteDirectly)
             # Shift-Return does the opposite.
             plain_text_by_default = \(plainTextByDefault)
+            # Apps that always get plain text, or always keep formatting, whatever the setting above says.
+            # Bundle IDs, like "com.apple.Terminal". If an app is on both lists, plain text wins.
+            plain_text_apps = \(list(plainTextApps))
+            formatted_apps = \(list(formattedApps))
 
             [history]
             # "day", "week", "month", "year", or "forever". Cards on a shelf and snippets are kept.
@@ -153,6 +159,8 @@ struct PastryConfig: Equatable {
             case "pasting.smart_actions": bool { config.smartActions = $0 }
             case "pasting.paste_directly": bool { config.pasteDirectly = $0 }
             case "pasting.plain_text_by_default": bool { config.plainTextByDefault = $0 }
+            case "pasting.plain_text_apps": strings { config.plainTextApps = $0 }
+            case "pasting.formatted_apps": strings { config.formattedApps = $0 }
             case "history.keep_for":
                 string("\"day\", \"week\", \"month\", \"year\", or \"forever\"") { v in
                     Retention(rawValue: v).map { config.keepFor = $0 } != nil
@@ -207,7 +215,8 @@ extension Preferences {
         PastryConfig(
             openShortcut: openShortcut, animations: animations, soundEffects: soundEffects,
             stripPosition: stripPosition, compactCards: compactStrip,
-            pasteDirectly: pasteDirectly, plainTextByDefault: plainTextByDefault, smartActions: smartActions,
+            pasteDirectly: pasteDirectly, plainTextByDefault: plainTextByDefault,
+            plainTextApps: plainTextBundleIDs, formattedApps: formattedBundleIDs, smartActions: smartActions,
             keepFor: retention,
             keepImagesFor: keepImagesFor,
             maxItems: maxItems, storagePath: storagePath, allowAITools: allowHistoryAccess,
@@ -234,6 +243,8 @@ extension Preferences {
         set(\.smartActions, c.smartActions)
         set(\.pasteDirectly, c.pasteDirectly)
         set(\.plainTextByDefault, c.plainTextByDefault)
+        set(\.plainTextBundleIDs, c.plainTextApps)
+        set(\.formattedBundleIDs, c.formattedApps)
         set(\.retention, c.keepFor)
         set(\.keepImagesFor, c.keepImagesFor)
         set(\.maxItems, c.maxItems)

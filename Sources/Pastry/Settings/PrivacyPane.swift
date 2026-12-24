@@ -75,7 +75,7 @@ struct PrivacyPane: View {
 }
 
 /// One row per app, with its icon and a remove button.
-private struct AppRows: View {
+struct AppRows: View {
     @Binding var bundleIDs: [String]
     let removeHelp: String
 
@@ -148,7 +148,7 @@ private struct AddTypeRow: View {
 }
 
 /// "Add App…", which opens /Applications.
-private struct AddAppRow: View {
+struct AddAppRow: View {
     @Binding var bundleIDs: [String]
     let prompt: String
 
