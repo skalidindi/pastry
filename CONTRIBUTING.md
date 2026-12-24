@@ -11,6 +11,38 @@ mise run verify   # lint, build, tests, snapshots
 
 Full command list and project layout: [AGENTS.md](AGENTS.md).
 
+## Build and run
+
+```sh
+swift build
+swift run Pastry            # menu bar app, ⇧⌘V to open
+swift run Pastry --demo     # opens with sample data
+swift run Pastry --snapshot out.png [--dark] [--search]   # render the UI to a PNG
+```
+
+Pasting into other apps needs Accessibility access (System Settings → Privacy & Security → Accessibility). Without it, Return copies the item and you press ⌘V yourself.
+
+## Commands and tools
+
+```sh
+mise run e2e       # end-to-end UI tests in the real app
+mise tasks         # every task
+```
+
+| Tool | Job |
+|---|---|
+| mise | Pins tool versions and runs tasks (`mise.toml`) |
+| swift-format | Formatting (`.swift-format`) |
+| SwiftLint | Code smells (`.swiftlint.yml`) |
+| Lefthook | Runs format and lint checks before each commit |
+| Swift Testing | Unit tests |
+| swift-snapshot-testing | Pixel snapshots of the strip, light and dark |
+| Tuist | Generates the Xcode project from `Project.swift` |
+| XCUITest | End-to-end tests that launch the app and drive it |
+| GitHub Actions | CI on every push and pull request |
+
+AI agents: see [AGENTS.md](AGENTS.md) and the verify skill in `.claude/skills/verify/SKILL.md`, which has the agent render the UI and inspect the images.
+
 ## Before you open a pull request
 
 - `mise run verify` passes.
