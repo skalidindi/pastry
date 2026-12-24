@@ -52,3 +52,10 @@ brew update
 brew install --cask skalidindi/tap/pastry
 brew uninstall --cask --zap pastry   # removes the app, history, and settings
 ```
+
+## The website
+
+`site/` is deployed to Cloudflare as a Worker with static assets (`site/wrangler.jsonc`), at
+`https://pastry.santoshk.me`. Cloudflare builds on every push, but **Settings → Build → Build watch paths** includes
+only `site/*`, so changes elsewhere (the app, CI, docs) don't trigger a website build. That setting lives in the
+Cloudflare dashboard, not in this repo.
