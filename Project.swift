@@ -9,7 +9,7 @@ let project = Project(
     name: "Pastry",
     // The same packages as Package.swift.
     packages: [
-        .remote(url: "https://github.com/sindresorhus/KeyboardShortcuts", requirement: .upToNextMajor(from: "2.2.0")),
+        .remote(url: "https://github.com/sindresorhus/KeyboardShortcuts", requirement: .upToNextMajor(from: "3.1.0")),
         .remote(url: "https://github.com/sparkle-project/Sparkle", requirement: .upToNextMajor(from: "2.6.0")),
     ],
     settings: .settings(base: [
