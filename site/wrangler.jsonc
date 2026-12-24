@@ -1,0 +1,8 @@
+{
+    "name": "pastry",
+    "compatibility_date": "2026-12-23",
+    "assets": {
+        "directory": ".",
+    },
+    "routes": [{ "pattern": "pastry.santosh.me", "custom_domain": true }],
+}
