@@ -8,215 +8,204 @@
             name="description"
             content="Pastry is a free, native macOS clipboard manager. Press ⇧⌘V to see everything you copied as a strip of cards. Try it in your browser."
         />
-        <link rel="icon" href="icon.png" />
+        <link rel="icon" href="brand.webp" />
         <link rel="stylesheet" href="style.css" />
     </head>
     <body>
-        <section class="desktop" aria-labelledby="title">
-            <nav class="menubar" aria-label="Site">
-                <a class="brand" href="./"><img src="icon.png" width="20" height="20" alt="" />Pastry</a>
-                <a href="#install">Install</a>
-                <a href="https://github.com/skalidindi/pastry">GitHub</a>
-            </nav>
-
-            <div class="hero">
-                <div class="pitch">
-                    <h1 id="title">Everything you copy, one keystroke away.</h1>
-                    <p>
-                        A free clipboard manager for Mac. Press ⇧⌘V and your history opens as a strip of cards. Pick one
-                        and it pastes where you were.
-                    </p>
-                    <div class="get">
-                        <button
-                            class="brew"
-                            type="button"
-                            data-copy="brew install --cask skalidindi/tap/pastry"
-                            aria-label="Copy the Homebrew install command"
-                        >
-                            <code>brew install --cask skalidindi/tap/pastry</code><span class="copy-state">Copy</span>
-                        </button>
-                        <a class="download" href="https://github.com/skalidindi/pastry/releases/latest"
-                            >Download v0.1.0</a
-                        >
-                    </div>
-                    <p class="fine">macOS 14 or later. Free and open source.</p>
-                </div>
-
-                <div class="window">
-                    <div class="titlebar" aria-hidden="true"><i></i><i></i><i></i><span>Notes</span></div>
-                    <textarea class="note" aria-label="Note to paste into" spellcheck="false">
-Lisbon trip
-</textarea>
-                </div>
-            </div>
-
-            <div id="demo" class="demo">
-                <div class="strip open" role="region" aria-label="Pastry, clipboard history">
-                    <div class="strip-top">
-                        <label class="strip-search">
-                            <svg viewBox="0 0 16 16" aria-hidden="true">
-                                <circle cx="7" cy="7" r="5" />
-                                <path d="m11 11 3.5 3.5" />
-                            </svg>
-                            <input
-                                type="search"
-                                placeholder="Search"
-                                aria-label="Search clipboard history"
-                                aria-controls="cards"
-                            />
-                        </label>
-                        <div class="chips" role="group" aria-label="Shelves"></div>
-                    </div>
-                    <ul id="cards" class="cards" role="listbox" aria-label="Clipboard history" tabindex="0"></ul>
-                    <div class="strip-bar">
-                        <button class="paste-action" type="button">
-                            <span aria-hidden="true">↩</span> Paste to Notes
-                        </button>
-                    </div>
-                </div>
-                <button class="reopen" type="button" hidden>
-                    <span class="keys" aria-hidden="true"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>V</kbd></span> Open Pastry
-                </button>
-            </div>
-            <div class="toast" role="status" aria-live="polite"></div>
-        </section>
-
-        <p class="try">
-            This strip works. Copy any text on this page, or paste something in, and it shows up as a card. Pick a card
-            and press Return to paste it into the note. Nothing leaves this tab.
-        </p>
-
+        <nav class="menubar" aria-label="Site">
+            <a class="brand" href="./"><img src="brand.webp" width="48" height="48" alt="" />Pastry</a>
+            <a href="#features">Features</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="https://github.com/skalidindi/pastry">GitHub</a>
+            <a class="nav-download" href="#install">Download</a>
+        </nav>
         <main>
-            <section class="features" aria-labelledby="features-title">
-                <h2 id="features-title">More in the Mac app</h2>
-                <ul class="feature-list">
-                    <li>
-                        <div>
-                            <h3>Suggested clips</h3>
-                            <p>
-                                Ranks the clips you're likely to want next, based on what you've pasted into the app in
-                                front. With Apple Intelligence, it can also read the field you're typing in, on your
-                                Mac.
-                            </p>
+            <section class="desktop" aria-labelledby="title">
+                <div class="hero">
+                    <div class="pitch">
+                        <h1 id="title">Everything you copy,<br /><em>one keystroke away.</em></h1>
+                        <p>A beautifully simple clipboard manager for Mac.</p>
+                        <a
+                            class="download"
+                            href="https://github.com/skalidindi/pastry/releases/download/v0.2.0/Pastry-0.2.0.zip"
+                            ><svg
+                                aria-hidden="true"
+                                viewBox="0 0 24 24"
+                                width="21"
+                                height="21"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+                            >Download for Mac</a
+                        >
+                        <p class="fine">Free forever · Open source · macOS 14+ on Apple silicon</p>
+                        <a class="guide" href="#first-launch">First launch guide</a>
+                    </div>
+                    <div class="window">
+                        <div class="titlebar" aria-hidden="true"><i></i><i></i><i></i><span>Notes</span></div>
+                        <img class="sticker" src="brand.webp" alt="" />
+                        <label for="note">A weekend in Paris</label>
+                        <img class="attachment" hidden src="croissant.webp" alt="Croissant and coffee" />
+                        <textarea class="note" id="note" spellcheck="false">
+Saturday morning ☕
+</textarea>
+                        <div class="hint">Pick a card to paste here ↓</div>
+                    </div>
+                </div>
+                <div id="demo" class="demo">
+                    <div class="strip open" role="region" aria-label="Pastry, clipboard history">
+                        <div class="strip-top">
+                            <label class="strip-search">
+                                <svg viewBox="0 0 16 16" aria-hidden="true">
+                                    <circle cx="7" cy="7" r="5" />
+                                    <path d="m11 11 3.5 3.5" />
+                                </svg>
+                                <input
+                                    type="search"
+                                    placeholder="Search"
+                                    aria-label="Search clipboard history"
+                                    aria-controls="cards"
+                                />
+                            </label>
+                            <div class="chips" role="group" aria-label="Shelves"></div>
                         </div>
-                        <div class="bit" aria-hidden="true">
-                            <span class="chip on">Suggested</span><span class="chip">Clipboard</span>
+                        <ul id="cards" class="cards" role="listbox" aria-label="Clipboard history" tabindex="0"></ul>
+                        <div class="strip-bar">
+                            <button class="paste-action" type="button">
+                                <span aria-hidden="true">↩</span> Paste to Notes
+                            </button>
                         </div>
-                    </li>
-                    <li>
-                        <div>
-                            <h3>Search that finds it</h3>
-                            <p>
-                                Filter by type, app, and date. Text inside screenshots is searchable, and related
-                                matches show up even when the words differ.
-                            </p>
-                        </div>
-                        <div class="bit" aria-hidden="true">
-                            <span class="chip">Images</span><span class="chip">Safari</span
-                            ><span class="chip">This week</span>
-                        </div>
-                    </li>
-                    <li>
-                        <div>
-                            <h3>Paste your way</h3>
-                            <p>
-                                Return pastes. Shift-Return pastes plain text. ⌘1 through ⌘9 paste without looking.
-                                Merge cards, paste a stack in order, or transform text first.
-                            </p>
-                        </div>
-                        <div class="bit" aria-hidden="true">
-                            <kbd>↩</kbd><kbd>⇧</kbd><kbd>↩</kbd><kbd>⌘</kbd><kbd>1</kbd>
-                        </div>
-                    </li>
-                    <li>
-                        <div>
-                            <h3>Shelves and snippets</h3>
-                            <p>
-                                Keep what you reuse on colored shelves that never expire. Give a card a keyword and type
-                                it to bring that card first.
-                            </p>
-                        </div>
-                        <div class="bit" aria-hidden="true">
-                            <span class="chip"><i style="background: #f5424d"></i>Trip</span
-                            ><span class="chip"><i style="background: #f79429"></i>Launch</span
-                            ><span class="chip"><i style="background: #1a8fff"></i>Swift</span>
-                        </div>
-                    </li>
-                    <li>
-                        <div>
-                            <h3>Private by default</h3>
-                            <p>
-                                Skips password managers, concealed copies, and recognized secrets. Apps you choose are
-                                forgotten in minutes. Your history stays on your Mac.
-                                <a href="privacy.html">What Pastry sends over the network</a>
-                            </p>
-                        </div>
-                        <div class="bit" aria-hidden="true">
-                            <span class="chip">Password managers: never recorded</span>
-                        </div>
-                    </li>
-                    <li>
-                        <div>
-                            <h3>Works with AI tools</h3>
-                            <p>
-                                An optional, read-only <code>pastry</code> command and MCP server let Claude or Cursor
-                                find something you copied. Off until you turn it on.
-                            </p>
-                        </div>
-                        <div class="bit term" aria-hidden="true"><code>$ pastry search "lisbon"</code></div>
-                    </li>
-                </ul>
+                    </div>
+                    <button class="reopen" type="button" hidden>
+                        <span class="keys" aria-hidden="true"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>V</kbd></span> Open Pastry
+                    </button>
+                </div>
+                <div class="toast" role="status" aria-live="polite"></div>
             </section>
 
-            <section id="install" class="install" aria-labelledby="install-title">
-                <h2 id="install-title">Install</h2>
-                <p>With Homebrew:</p>
-                <button
-                    class="brew"
-                    type="button"
-                    data-copy="brew install --cask skalidindi/tap/pastry"
-                    aria-label="Copy the Homebrew install command"
+            <p class="try">
+                Try it here. Select a card and press Return or choose Paste to Notes.
+                <span>On your Mac, open Pastry with <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>V</kbd>.</span>
+            </p>
+            <section id="features" class="content">
+                <h2>Inside Pastry</h2>
+                <div class="gallery">
+                    <article>
+                        <picture
+                            ><source media="(prefers-color-scheme: dark)" srcset="find-dark.webp" />
+                            <img
+                                loading="lazy"
+                                src="find-light.webp"
+                                alt="Link search with date filters and two matching cards"
+                        /></picture>
+                        <h3>Find anything</h3>
+                        <p>
+                            Search by app, date or type, even for words inside screenshots. Semantic search can find
+                            related clips even when you don’t remember the exact words.
+                        </p>
+                    </article>
+                    <article>
+                        <picture
+                            ><source media="(prefers-color-scheme: dark)" srcset="shelves-dark.webp" />
+                            <img
+                                loading="lazy"
+                                src="shelves-light.webp"
+                                alt="Trip, Launch and Swift shelves above clipboard cards"
+                        /></picture>
+                        <h3>Always within reach</h3>
+                        <p>
+                            Pin favorite clips to a shelf so they never expire. Give a snippet a keyword to bring it up
+                            first.
+                        </p>
+                    </article>
+                    <article>
+                        <picture
+                            ><source media="(prefers-color-scheme: dark)" srcset="suggested-dark.webp" />
+                            <img loading="lazy" src="suggested-light.webp" alt="Suggested clips for Xcode"
+                        /></picture>
+                        <h3>A little smarter <small>New in 0.2</small></h3>
+                        <p>
+                            Open Suggested to see up to five clips based on what you usually paste into the current app.
+                            On supported Macs running macOS 26 or later, turn on Contextual suggestions in Settings →
+                            Pasting to use Apple Intelligence on your Mac.
+                        </p>
+                    </article>
+                    <article>
+                        <picture
+                            ><source media="(prefers-color-scheme: dark)" srcset="privacy-dark.webp" />
+                            <img
+                                loading="lazy"
+                                src="privacy-light.webp"
+                                alt="Secret protection controls in Privacy settings"
+                        /></picture>
+                        <h3>Yours alone</h3>
+                        <p>
+                            History stays on your Mac by default. Pastry skips concealed copies and can filter out
+                            recognized secrets. <a href="privacy.html">See how privacy works</a>.
+                        </p>
+                    </article>
+                </div>
+                <details>
+                    <summary>For developers</summary>
+                    <p>
+                        Search from Terminal with <code>pastry search "Paris"</code> or connect an AI tool using
+                        <code>pastry mcp</code>. Both require opting in to read-only history access. You can also manage
+                        settings in <code>config.toml</code>.
+                    </p>
+                    <a href="https://github.com/skalidindi/pastry#readme">Read the documentation</a>
+                </details>
+            </section>
+            <section id="install" class="content">
+                <h2>Get Pastry</h2>
+                <p>Free and open source. No account or subscription.</p>
+                <a
+                    href="https://github.com/skalidindi/pastry/releases/download/v0.2.0/Pastry-0.2.0.zip"
+                    class="download"
+                    >Download for Mac · v0.2.0</a
                 >
-                    <code>brew install --cask skalidindi/tap/pastry</code><span class="copy-state">Copy</span>
-                </button>
+                <p class="fine">Apple silicon · macOS 14 or later</p>
                 <p>
-                    Or <a href="https://github.com/skalidindi/pastry/releases/latest">download the zip</a>, unzip it,
-                    and drag Pastry to Applications.
+                    Unzip the download and drag Pastry to Applications. Pastry isn’t notarized by Apple yet, so macOS
+                    may block the first launch.
                 </p>
-                <h3>The first time you open it</h3>
-                <p>Pastry isn't notarized by Apple yet, so macOS asks before it opens.</p>
-                <ol>
-                    <li>
-                        Open Pastry from Applications. If macOS says it can't verify the developer, close the alert.
-                    </li>
-                    <li>
-                        Open System Settings, then Privacy &amp; Security. Under Security, click Open Anyway for Pastry.
-                    </li>
-                    <li>
-                        Find the croissant in the menu bar and press ⇧⌘V. Allow Accessibility access when asked, so
-                        Pastry can paste for you.
-                    </li>
-                </ol>
-                <p class="fine">
-                    If macOS says the app is damaged or contains malware, delete that copy and download it again from
-                    GitHub.
-                </p>
-            </section>
-
-            <section class="free" aria-labelledby="free-title">
-                <h2 id="free-title">Free, with no account</h2>
-                <p>
-                    No cloud, no subscription, no sign-in. Copies from your iPhone arrive through Universal Clipboard,
-                    and Pastry records them like any other. To keep history on another Mac, point Pastry's storage
-                    folder at iCloud Drive or a sync service you already use.
-                </p>
+                <details id="first-launch">
+                    <summary>Opening Pastry for the first time</summary>
+                    <ol>
+                        <li>Open Pastry from Applications. If macOS can’t verify the developer, close the alert.</li>
+                        <li>
+                            In System Settings → Privacy &amp; Security, choose Open Anyway for Pastry if you trust the
+                            download.
+                        </li>
+                        <li>
+                            Find the croissant in the menu bar and press ⇧⌘V. Allow Accessibility access when prompted
+                            so Pastry can paste into other apps.
+                        </li>
+                    </ol>
+                    <p>
+                        If macOS reports malware or damage, delete that copy and check the
+                        <a href="https://github.com/skalidindi/pastry/releases">official releases</a>.
+                    </p>
+                </details>
+                <details>
+                    <summary>Install with Homebrew</summary>
+                    <button
+                        class="brew"
+                        type="button"
+                        data-copy="brew install --cask skalidindi/tap/pastry"
+                        aria-label="Copy the Homebrew install command"
+                    >
+                        <code>brew install --cask skalidindi/tap/pastry</code><span class="copy-state">Copy</span>
+                    </button>
+                </details>
             </section>
         </main>
-
         <footer>
             <a href="https://github.com/skalidindi/pastry">GitHub</a>
             <a href="https://github.com/skalidindi/pastry/releases">Releases</a>
-            <a href="https://github.com/skalidindi/homebrew-tap">Homebrew tap</a>
             <a href="privacy.html">Privacy</a>
         </footer>
         <script type="module" src="demo.js"></script>

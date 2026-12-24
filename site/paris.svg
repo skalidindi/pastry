@@ -1,0 +1,11 @@
+<svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+<rect width="300" height="170" fill="#eae5da"/>
+<path fill="#bad5a8" d="M0 0h70l40 52-110 43zm205 153 95-91v108h-91z"/>
+<g fill="none" stroke="#fff" stroke-width="5">
+<path d="m-5 112 316-94M50-10l86 191m-58 0L38 9M9 0l41 180M125-5l75 185M218-5l-12 90 94-20M234 0l71 161M0 48l300-65M0 143l217-59L106 0m0 170 82-175M0 78l180-55m-37 148 85-119 82 5"/>
+<path stroke="#84c9eb" stroke-width="22" d="M-6 85Q125 207 305 93"/>
+<path stroke="#fff9cd" stroke-width="9" d="m-10 124 320-90M82-5l75 187"/>
+</g>
+<path fill="#d84932" stroke="white" stroke-width="3" d="M150 110q-27-32-27-48a27 27 0 1 1 54 0q0 16-27 48Z"/>
+<circle cx="150" cy="61" r="10" fill="white"/>
+</svg>

@@ -1,11 +1,5 @@
 // A lite Pastry that runs in the page. Nothing leaves the tab: clips live in memory and vanish on reload.
 //
-// Inputs:  sample clips, plus anything the visitor copies on this page or pastes into it (the app records every copy,
-//          so a paste from another app counts as one).
-// Output:  the strip docked at the bottom of the hero. ⇧⌘V (Ctrl+Shift+V elsewhere) shows and hides it. Return
-//          pastes the selected card into the note and puts it on the real clipboard.
-//
-// Example: select "Free, with no account" and press ⌘C. A Text card from "This page" slides in first.
 const minutes = (m) => Date.now() - m * 60_000;
 
 (() => {
@@ -17,68 +11,52 @@ const minutes = (m) => Date.now() - m * 60_000;
 
     // Header colors per source app, as the app derives them from app icons.
     const APPS = {
-        pages: { name: "Pages", color: "#f08c33" },
-        terminal: { name: "Terminal", color: "#2b2b2b" },
+        photos: { name: "Photos", color: "#d97129" },
+        maps: { name: "Maps", color: "#279663" },
         messages: { name: "Messages", color: "#45b34d" },
         figma: { name: "Figma", color: "#a24dda" },
         finder: { name: "Finder", color: "#387af5" },
         notes: { name: "Notes", color: "#e3b21a" },
-        slack: { name: "Slack", color: "#4a154b" },
         page: { name: "This page", color: "#b56818" },
         elsewhere: { name: "Another app", color: "#2196b0" },
     };
 
     const BOARDS = [
-        { id: "trip", name: "Trip", color: "#f5424d" },
-        { id: "launch", name: "Launch", color: "#f79429" },
-        { id: "swift", name: "Swift", color: "#1a8fff" },
+        { id: "paris", name: "Paris", color: "#e5674c" },
+        { id: "food", name: "Cafés", color: "#e69420" },
+        { id: "ideas", name: "Ideas", color: "#568da1" },
     ];
 
     let nextID = 1;
     const make = (fields) => ({ id: nextID++, boards: [], ...fields });
 
-    // The same history as the app's --demo mode (Sources/Pastry/Debug/SampleData.swift).
     let clips = [
         make({
             kind: "text",
-            app: "pages",
-            date: minutes(240),
-            keyword: "notes",
-            text: "Release notes draft\nPastry 1.2 adds shelves you can share between Macs with AirDrop, a faster search index, and a command for AI tools that reads your history without it ever leaving this machine.",
+            app: "messages",
+            date: minutes(5),
+            boards: ["food"],
+            text: "Breakfast at Café de Flore\nMeet by the terrace at 9. Save room for a croissant!",
         }),
+        make({ kind: "image", app: "photos", date: minutes(18), boards: ["ideas"], text: "Croissant and coffee.jpg" }),
         make({
             kind: "link",
-            app: "messages",
-            date: minutes(2 * 1440),
-            boards: ["trip"],
-            text: "https://maps.apple.com/?address=Lisbon,%20Portugal&q=Time%20Out%20Market",
-            title: "Time Out Market Lisboa",
-            art: "linear-gradient(135deg,#8ec5ff,#4b7bec 55%,#a9c9ff)",
+            app: "maps",
+            date: minutes(37),
+            boards: ["paris", "food"],
+            title: "Pâtisserie du Panthéon",
+            text: "https://maps.apple.com/?q=Pâtisserie+du+Panthéon+Paris",
+            art: "url(paris.svg) center / cover",
         }),
-        make({
-            kind: "code",
-            app: "terminal",
-            date: minutes(14 * 1440),
-            boards: ["swift"],
-            text: "struct Point: Hashable {\n    var x = 0.0\n    var y = 0.0\n\n    var length: Double {\n        (x * x + y * y)\n            .squareRoot()\n    }\n}",
-        }),
-        make({ kind: "file", app: "finder", date: minutes(3 * 1440), text: "2026-receipts.zip" }),
-        make({ kind: "color", app: "figma", date: minutes(4 * 1440), text: "#5E5CE6" }),
+        make({ kind: "color", app: "figma", date: minutes(60), boards: ["ideas"], text: "#FFD27A" }),
+        make({ kind: "file", app: "finder", date: minutes(120), boards: ["paris"], text: "Paris train tickets.pdf" }),
         make({
             kind: "text",
             app: "notes",
-            date: minutes(6 * 1440),
-            boards: ["launch"],
-            text: "Launch checklist\nShip the beta to testers by Thursday at 4 pm, then post the changelog and update the Homebrew cask.",
-        }),
-        make({
-            kind: "link",
-            app: "slack",
-            date: minutes(9 * 1440),
-            boards: ["swift"],
-            text: "https://www.swift.org/documentation/concurrency",
-            title: "Swift Concurrency — Swift.org",
-            art: "linear-gradient(135deg,#f9a03f,#f0565b 60%,#b23a8a)",
+            date: minutes(1440),
+            boards: ["paris"],
+            keyword: "walk",
+            text: "An afternoon in Paris\nLuxembourg Gardens\nShakespeare and Company\nSunset by the Seine",
         }),
     ];
 
@@ -181,11 +159,16 @@ const minutes = (m) => Date.now() - m * 60_000;
         return n;
     }
 
-    const KIND_LABEL = { text: "Text", link: "Link", code: "Code", color: "Color", file: "File" };
+    const KIND_LABEL = { image: "Image", text: "Text", link: "Link", code: "Code", color: "Color", file: "File" };
 
     function body(c) {
         const b = el("div", `card-body ${c.kind}`);
-        if (c.kind === "color") {
+        if (c.kind === "image") {
+            const image = el("img");
+            image.src = "croissant.webp";
+            image.alt = "A croissant and coffee in the morning sun";
+            b.append(image);
+        } else if (c.kind === "color") {
             b.style.background = c.text;
             const n = parseInt(c.text.slice(1).replace(/^(.)(.)(.)$/, "$1$1$2$2$3$3"), 16);
             const [r, g, bl] = [n >> 16, (n >> 8) & 255, n & 255];
@@ -199,7 +182,7 @@ const minutes = (m) => Date.now() - m * 60_000;
         } else if (c.kind === "code") {
             b.append(el("pre", null, c.text));
         } else if (c.kind === "file") {
-            b.append(el("div", "file-icon", "ZIP"), el("span", null, c.text));
+            b.append(el("div", "file-icon", "PDF"), el("span", null, c.text));
         } else {
             const [first, ...rest] = c.text.trim().split("\n");
             if (rest.length) b.append(el("strong", null, first), el("p", null, rest.join("\n")));
@@ -213,7 +196,10 @@ const minutes = (m) => Date.now() - m * 60_000;
         n.id = `clip-${c.id}`;
         n.setAttribute("role", "option");
         n.setAttribute("aria-selected", String(i === state.selected));
-        n.setAttribute("aria-label", `${KIND_LABEL[c.kind]} from ${APPS[c.app].name}, ${ago(c.date)}`);
+        n.setAttribute(
+            "aria-label",
+            `${KIND_LABEL[c.kind]} from ${APPS[c.app].name}, ${ago(c.date)}, ${c.title ?? c.text.slice(0, 100)}`,
+        );
         if (c.id === arrivedID) n.classList.add("new");
         // Like the app: the header takes a pale wash of the source app's color, with the app's badge at the end.
         n.style.setProperty("--app", APPS[c.app].color);
@@ -229,11 +215,12 @@ const minutes = (m) => Date.now() - m * 60_000;
         badge.setAttribute("aria-hidden", "true");
         head.append(badge);
         n.append(head, body(c));
-        if (c.kind !== "color" && c.kind !== "link") n.append(el("div", "card-foot", `From ${APPS[c.app].name}`));
+        if (!["image", "color", "link"].includes(c.kind)) n.append(el("div", "card-foot", `From ${APPS[c.app].name}`));
         if (i < 9) n.append(el("span", "quick", `${MOD}${i + 1}`));
         n.addEventListener("click", () => {
             state.selected = i;
-            render();
+            for (const option of cards.children) option.setAttribute("aria-selected", String(option === n));
+            cards.setAttribute("aria-activedescendant", n.id);
             cards.focus({ preventScroll: true });
         });
         n.addEventListener("dblclick", () => paste(c));
@@ -295,6 +282,7 @@ const minutes = (m) => Date.now() - m * 60_000;
         strip.inert = !open;
         reopen.hidden = open;
         if (open) {
+            $(".hint").textContent = "Pick a card to paste here ↓";
             state.selected = 0;
             render();
             if (focus) cards.focus({ preventScroll: true });
@@ -310,16 +298,16 @@ const minutes = (m) => Date.now() - m * 60_000;
         const { selectionStart: s, selectionEnd: e, value } = note;
         note.value = value.slice(0, s) + text + value.slice(e);
         note.selectionStart = note.selectionEnd = s + text.length;
+        if (note.selectionEnd === note.value.length) note.scrollTop = note.scrollHeight;
     }
 
-    // The demo's own clipboard writes fire no copy event, but guard anyway so a paste never records itself.
-    let ownText = null;
     function paste(c, plain = false) {
         const text = plain ? c.text.replace(/\s+/g, " ").trim() : c.text;
         setOpen(false, { focus: false });
-        insertIntoNote(text);
-        ownText = text;
-        navigator.clipboard?.writeText(text).catch(() => {});
+        if (c.kind === "image" && !plain) $(".attachment").hidden = false;
+        else insertIntoNote(text);
+        $(".hint").textContent = "Open Pastry below to paste another card.";
+        note.scrollIntoView({ block: "nearest" });
         clips = [c, ...clips.filter((x) => x !== c)];
         flash("Pasted into the note");
     }
@@ -327,7 +315,7 @@ const minutes = (m) => Date.now() - m * 60_000;
     let toastTimer;
     function flash(message) {
         toast.textContent = message;
-        toast.style.bottom = open ? "" : "96px";
+
         toast.classList.add("show");
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
@@ -339,13 +327,14 @@ const minutes = (m) => Date.now() - m * 60_000;
     const inStrip = () => strip.contains(document.activeElement);
 
     document.addEventListener("keydown", (e) => {
-        if (isShortcut(e)) {
+        if (isShortcut(e) && root.getBoundingClientRect().bottom > 0) {
             // Also stops "Paste and Match Style" in text fields, so the shortcut means what it means in Pastry.
             e.preventDefault();
             setOpen(!open);
+            if (open) strip.scrollIntoView({ block: "nearest" });
             return;
         }
-        if (!open || !inStrip()) return;
+        if (!open || !inStrip() || e.target.closest("button")) return;
         const list = visible();
         if ((isMac ? e.metaKey : e.ctrlKey) && /^[1-9]$/.test(e.key)) {
             e.preventDefault();
@@ -372,8 +361,8 @@ const minutes = (m) => Date.now() - m * 60_000;
         }
     });
 
-    // What the visitor copies on this page becomes a card.
-    document.addEventListener("copy", () => {
+    // What the visitor copies in the demo becomes a card.
+    root.addEventListener("copy", () => {
         const text =
             document.activeElement === note
                 ? note.value.slice(note.selectionStart, note.selectionEnd)
@@ -382,10 +371,10 @@ const minutes = (m) => Date.now() - m * 60_000;
     });
 
     // A paste brings in something copied elsewhere. In the note it still pastes; anywhere else it only records.
-    document.addEventListener("paste", (e) => {
+    root.addEventListener("paste", (e) => {
         const text = e.clipboardData?.getData("text/plain") ?? "";
         if (e.target !== note && e.target !== search) e.preventDefault();
-        if (text && text !== ownText) addClip(text, "elsewhere");
+        if (text) addClip(text, "elsewhere");
     });
 
     search.addEventListener("input", () => {
@@ -393,21 +382,30 @@ const minutes = (m) => Date.now() - m * 60_000;
         state.selected = 0;
         render();
     });
-    reopen.addEventListener("click", () => setOpen(true));
+    reopen.addEventListener("click", () => {
+        setOpen(true);
+        strip.scrollIntoView({ block: "nearest" });
+    });
     $(".paste-action").addEventListener("click", () => {
         const c = visible()[state.selected];
         if (c) paste(c);
     });
 
+    document.querySelector(".guide").addEventListener("click", () => {
+        document.getElementById("first-launch").open = true;
+    });
     for (const b of document.querySelectorAll("[data-copy]")) {
         b.addEventListener("click", async () => {
             const label = b.querySelector(".copy-state");
             try {
                 await navigator.clipboard.writeText(b.dataset.copy);
                 label.textContent = "Copied";
-                addClip(b.dataset.copy, "page");
             } catch {
-                label.textContent = "Select and copy";
+                const range = document.createRange();
+                range.selectNodeContents(b.querySelector("code"));
+                window.getSelection().removeAllRanges();
+                window.getSelection().addRange(range);
+                label.textContent = "Copy selection";
             }
             setTimeout(() => (label.textContent = "Copy"), 1800);
         });
