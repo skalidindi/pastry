@@ -4,5 +4,4 @@
     "assets": {
         "directory": ".",
     },
-    "routes": [{ "pattern": "pastry.santosh.me", "custom_domain": true }],
 }
