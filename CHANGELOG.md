@@ -4,7 +4,30 @@ All notable changes to Pastry. The format follows [Keep a Changelog](https://kee
 
 ## [Unreleased]
 
-First public release, not yet tagged.
+## [0.3.0] - 2026-12-24
+
+### Added
+
+- Per-app paste rules: Settings → Pasting has "Always plain text" and "Always keep formatting" lists. Return follows the front app's rule, and ⇧Return does the opposite. Also `plain_text_apps` and `formatted_apps` in `config.toml`.
+- An optional Recent list in the menu bar menu (Settings → General, off by default). It shows your last five text clips and copies one when you click it. Also `menu_recent_clips` in `config.toml`.
+- Releases include a disk image (`Pastry-<version>.dmg`) with an Applications shortcut, next to the zip.
+- [Shortcuts and scripts](docs/shortcuts.md): how to read your history from the Shortcuts app with the `pastry` command.
+
+## [0.2.0] - 2026-12-23
+
+### Added
+
+- Suggested clips: open **Suggested** next to Clipboard (⌘→) to see up to five clips ranked by earlier pastes into the front app, the source app, and the kind of content.
+- Semantic search: on-device sentence embeddings add related clips below literal matches.
+- Optional contextual suggestions with the on-device Apple Intelligence model (macOS 26 or later), chosen during setup or the first time Suggested has clips.
+
+### Changed
+
+- Updated KeyboardShortcuts to 3.1.0 and Sparkle to 2.11.1.
+
+## [0.1.0] - 2026-12-23
+
+First public release.
 
 ### Added
 
