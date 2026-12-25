@@ -18,7 +18,7 @@
   </picture>
 </p>
 
-Pastry keeps your clipboard history as a strip of cards at the bottom of the screen. It runs from the menu bar, stores everything on your Mac, and has no account, no server, and no analytics in the app. It is free and open source under the MIT license. Pastry will always be free, and it stays limited in anything that costs money to run, so there is no hosted cloud, cloud storage, or account.
+Pastry keeps your clipboard history as a strip of cards at the bottom of the screen. It runs from the menu bar, stores everything on your Mac, and has no analytics in the app. It is free and open source under the MIT license. Pastry will always be free, and it stays limited in anything that costs money to run, so there is no hosted cloud, cloud storage, or account.
 
 Pastry is inspired by [Paste](https://pasteapp.io/). If you want a polished, supported app with iPhone and iPad versions, buy Paste. Pastry is a free alternative.
 
