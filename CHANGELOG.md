@@ -4,6 +4,8 @@ All notable changes to Pastry. The format follows [Keep a Changelog](https://kee
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
 ### Added
 
 - Per-app paste rules: Settings → Pasting has "Always plain text" and "Always keep formatting" lists. Return follows the front app's rule, and ⇧Return does the opposite. Also `plain_text_apps` and `formatted_apps` in `config.toml`.
