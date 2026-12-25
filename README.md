@@ -33,7 +33,7 @@ Pastry is inspired by [Paste](https://pasteapp.io/). If you want a polished, sup
 - Share any selection with AirDrop and other macOS destinations. See [Sharing](docs/sharing.md).
 - Keyboard control: arrows to move, Return to paste, ⇧Return for the other paste mode, ⌘1 to ⌘9 for quick paste, and Space for Quick Look.
 - A menu bar menu with capture controls, and an optional list of your last five text clips.
-- A read-only `pastry` command and MCP server for AI tools. It is off by default. See [AI search](docs/ai-search.md).
+- A read-only `pastry` command and MCP server for AI tools and scripts. It is off by default. See [AI search](docs/ai-search.md) and [Shortcuts and scripts](docs/shortcuts.md).
 
 ![Search with filter chips](docs/search.png)
 
@@ -107,6 +107,7 @@ Quit Pastry and drag `Pastry.app` to the Trash. To remove its data too, delete t
 - [Privacy and secret protection](docs/privacy.md)
 - [Settings file](docs/configuration.md)
 - [AI search](docs/ai-search.md)
+- [Shortcuts and scripts](docs/shortcuts.md)
 - [Releasing](docs/releasing.md)
 
 ## Contributing
